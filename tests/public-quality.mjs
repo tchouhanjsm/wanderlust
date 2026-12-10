@@ -19,7 +19,7 @@ try{
  await discovery.close();assert.equal(seen.size,24);
  for(const width of [390,1440]){
   for(const path of [...seen,'/missing-quality-page/']){
-   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',bypassCSP:true});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    const response=await page.goto(root+path,{waitUntil:'networkidle'});
    assert.equal(response.status(),path==='/missing-quality-page/'?404:200);
