@@ -20,3 +20,7 @@ Append-only project history. Every update records intent, implementation, files,
 - Source: https://wanderlustcamelsafari.com/ verified on 2026-12-10 (safari types, published operator email, phone, address). Accommodation information and imagery remain subject to verification; no actual property photos assumed.
 - Security: public-only document root, escaped dynamic text, scalar validation, allowlisted routes, POST to prepare a draft only; no mail sent or data persisted. Preview stays noindex.
 - PHP lint, unit/HTTP and responsive Playwright tests configured. Actual results and manual visual review must be recorded after execution.
+
+### PHP QA evidence and design refinement
+- [Run 3](https://github.com/tchouhanjsm/wanderlust/actions/runs/48459706934) passed PHP lint, domain tests, HTTP/browser QA, enquiry handoff, no-JS submission, invalid date handling, source isolation and responsive overflow checks. Produced 36 screenshots across six pages and six viewport widths.
+- Manually inspected the homepage above-the-fold at 1440, 768 and 390px: clear positioning and primary CTA, cohesive palette, mobile navigation remains visible. Tablet finder controls were too narrow despite passing overflow checks; updated to a three-column grid on tablet and refined mobile CTA spacing in public/assets/site.css (404e996). Re-run required on updated source. Approved authentic photography is still the principal visual gap; decorative art is explicitly illustrative.
