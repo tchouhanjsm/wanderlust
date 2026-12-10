@@ -13,10 +13,10 @@ function nomadTrips(bool $homepage=false): void {
    <?php foreach($items as $slug=>$p): $f=safariFacts()[$slug]; ?>
     <article>
      <div class="trip-photo"><?php if(!photoMarkup('safaris/'.$slug.'/card',false,'(max-width: 650px) 100vw, 33vw')){nomadArtwork(str_contains($slug,'overnight')||str_contains($slug,'2-day')?'night':'desert');?><span class="room-art-label">Illustration</span><?php } ?></div>
-     <div class="trip-top"><span class="trip-number" aria-hidden="true"><?= str_pad((string)(array_search($slug,array_keys(catalogue()),true)+1),2,'0',STR_PAD_LEFT) ?></span><p class="study-meta"><?= e($p[2]) ?></p></div>
+     <div class="trip-top"><p class="study-meta"><?= e($p[2]) ?></p></div>
      <h3><?= e($p[1]) ?></h3><p><?= e($p[3]) ?></p>
      <p class="trip-inclusions"><?= $slug==='private-desert-safari'?'Route and timing by arrangement':e($f['night']) ?></p>
-     <a class="textlink" href="/safaris/<?= e($slug) ?>/" aria-label="View experience: <?= e($p[1]) ?>">View experience <span aria-hidden="true">→</span></a>
+     <a class="textlink" href="/safaris/<?= e($slug) ?>/" aria-label="Explore safari: <?= e($p[1]) ?>">Explore safari <span aria-hidden="true">→</span></a>
     </article>
    <?php endforeach; ?>
   </div>

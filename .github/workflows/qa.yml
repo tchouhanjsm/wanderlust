@@ -37,6 +37,20 @@ jobs:
           WANDERLUST_ENABLE_INDEXING=1 WANDERLUST_CANONICAL_ORIGIN=https://wanderlust.example php -S 127.0.0.1:4174 -t public public/router.php > seo-server.log 2>&1 &
           for i in {1..20}; do curl --fail --silent http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
           node tests/seo-http.mjs
+          php bin/website-smoke.php http://127.0.0.1:4173 preview > qa-artifacts/website-smoke-preview.json
+          php bin/website-smoke.php http://127.0.0.1:4174 live https://wanderlust.example > qa-artifacts/website-smoke-live.json
+      - name: Build and verify code-only website package
+        run: |
+          bash bin/package-website.sh release
+          mkdir -p /tmp/wanderlust-release-check
+          unzip -q release/wanderlust-website-*.zip -d /tmp/wanderlust-release-check
+          cd /tmp/wanderlust-release-check
+          php bin/website-preflight.php > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-release
+          path: release/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:

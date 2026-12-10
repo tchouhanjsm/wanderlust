@@ -17,3 +17,6 @@ PR #6 baseline: run 43 green, unmerged at start of PR #7. PR #7 is stacked on th
 
 ## Serenity-inspired visual evolution
 PR #8 restores the tested PR #7 commercial changes missing from main and delivers the newly approved visual direction. Current priority: inspect rendered panorama, typography, page layouts and mobile controls after CI; integrate approved photos and verified room data in the separate content phase. No builder migration or new booking-system development. Review tree contents after merge.
+
+## Final website stage — PR #10
+PR #8 merged; main c06167c tree verified identical to PR #8 head, run 51 passed (54 public page/viewport cases, zero reported failures). Visual inspection identified a desktop panorama width defect missed by earlier overflow checks and duplicate stay artwork; corrected both and added explicit regression checks. Final content, contact/arrival, metadata and date-finder placement refined. Code-only release ZIP/checksum, read-only preview/live HTTP verification and hosting/rollback instructions added; latest CI pending. Remaining are final rendered review and owner/host acceptance, approved photos/room facts and policies, delivery verification and legacy URL export. No booking expansion, no new public route proliferation, no deployment or indexing change.

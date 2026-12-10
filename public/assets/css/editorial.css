@@ -1,5 +1,5 @@
-/* Serenity-inspired Wanderlust editorial direction. One public design, not a theme switch. */
-:root{--ivory:#f6f3eb;--paper:#fffdf8;--ink:#30372d;--earth:#655747;--line:#d2cabb;--sand:#e8dfcd;--clay:#92553b;--forest:#48543f;--serif:'Iowan Old Style',Baskerville,'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--type-h1:clamp(2.6rem,4.7vw,5rem);--type-h2:clamp(2rem,3.4vw,3.6rem);--type-h3:clamp(1.45rem,2.1vw,2.1rem)}
+/* Suna — calm boutique editorial design. */
+:root{--serif:'Iowan Old Style',Baskerville,'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--type-h1:clamp(2.6rem,4.7vw,5rem);--type-h2:clamp(2rem,3.4vw,3.6rem);--type-h3:clamp(1.45rem,2.1vw,2.1rem)}
 body{background:var(--ivory);line-height:1.7}
 .masthead{background:var(--paper);border-bottom:1px solid var(--line)}
 .masthead-inner{min-height:76px}
@@ -7,25 +7,27 @@ body{background:var(--ivory);line-height:1.7}
 .brand small{font-size:.57rem;letter-spacing:.14em;margin-top:.25rem}
 .masthead nav a{font-size:.91rem;font-weight:500}
 .button{font-weight:600;min-height:48px;padding:.8rem 1.35rem;border-radius:2px}
-.button:hover{background:#374330;border-color:#374330;color:var(--paper)}
+.button:hover{background:var(--clay);border-color:var(--clay);color:var(--paper)}
 .button.outline:hover{background:var(--sand);color:var(--ink)}
 .kicker{font-size:.74rem;letter-spacing:.14em;font-weight:600}
-.retreat-hero{position:relative;display:grid;isolation:isolate;background:var(--forest)}
-.panorama-visual{grid-area:1/1;position:relative;min-width:0;overflow:hidden;min-height:clamp(32rem,43vw,46rem);background:#bba483}
+.retreat-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding-block:0;background:var(--ivory)}
+.panorama-visual{position:relative;width:100%;min-width:0;overflow:hidden;height:clamp(15rem,26vw,24rem);background:var(--sand)}
 .panorama-art,.panorama-visual .editorial-photo{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
-.panorama-caption{position:absolute;bottom:.7rem;right:.8rem;background:#30372d;color:#fffdf8;padding:.25rem .65rem;font-size:.74rem}
-.retreat-hero-inner{grid-area:1/1;z-index:1;display:flex;align-items:center;pointer-events:none;padding-block:2rem}
-.retreat-hero-copy{pointer-events:auto;max-width:min(100%,36rem);background:#303a2d;color:#fffdf8;padding:clamp(2rem,4.5vw,4rem)}
-.retreat-hero-copy .kicker{color:#e8dfcd}
-.retreat-hero-copy h1{font-size:clamp(3rem,5.5vw,5.8rem);font-weight:400;line-height:1.03;letter-spacing:-.04em;text-wrap:initial}
-.retreat-hero-copy h1 em{color:#f2dfbf;font-weight:400}
-.retreat-hero-copy p:not(.kicker){font-size:1.08rem;max-width:40ch;margin-top:1.3rem}
-.retreat-hero-copy .button,.retreat-band .button{background:#fffdf8;color:#30372d;border-color:#fffdf8}
-.retreat-hero-copy .button.outline{background:transparent;color:#fffdf8;border-color:#d8ccb5}
-.retreat-hero-copy .button:hover,.retreat-band .button:hover{background:#e8dfcd;color:#30372d}
-.retreat-hero-copy a:focus-visible,.retreat-band a:focus-visible{outline-color:#fffdf8}
-.retreat-welcome{text-align:center;padding-block:clamp(3rem,6vw,5.5rem);max-width:56rem}
-.retreat-welcome h2{font-size:clamp(2.4rem,4.5vw,4.4rem);line-height:1.08;margin-bottom:1.1rem;font-weight:400}
+.panorama-caption{position:absolute;bottom:.7rem;right:.8rem;background:var(--ivory);color:var(--earth);padding:.25rem .65rem;font-size:.74rem}
+.retreat-hero-inner{display:grid;justify-items:center;text-align:center;padding-block:clamp(1.7rem,3vw,2.8rem) 1.8rem}
+.retreat-hero-copy{max-width:min(100%,48rem);background:var(--ivory);color:var(--ink);padding:0}
+.retreat-hero-copy .kicker{color:var(--earth);margin-bottom:.6rem}
+.retreat-hero-copy h1{font-size:clamp(2.9rem,5.1vw,5rem);font-weight:400;line-height:1.05;letter-spacing:-.025em;text-wrap:initial}
+.retreat-hero-copy h1 em{color:var(--ink);font-weight:400}
+.retreat-hero-copy p:not(.kicker){font-size:1.05rem;max-width:55ch;margin:1rem auto 0;color:var(--earth)}
+.retreat-hero-copy .actions{justify-content:center;gap:.7rem 1rem;margin-top:1.1rem}
+.retreat-hero-copy .button,.retreat-band .button{background:var(--primary);color:var(--paper);border-color:var(--primary)}
+.retreat-hero-copy .button.outline{background:transparent;color:var(--ink);border-color:var(--primary)}
+.retreat-hero-copy .button:hover,.retreat-band .button:hover{background:var(--clay);color:var(--paper);border-color:var(--clay)}
+.retreat-hero-copy .button.outline:hover{background:var(--sand);color:var(--ink);border-color:var(--primary)}
+.retreat-hero-copy a:focus-visible,.retreat-band a:focus-visible{outline-color:var(--clay)}
+.retreat-welcome{text-align:center;padding-block:clamp(1.5rem,3vw,2.6rem) clamp(2rem,4vw,3.5rem);max-width:56rem}
+.retreat-welcome h2{font-size:var(--type-h2);line-height:1.08;margin-bottom:1.1rem;font-weight:400}
 .retreat-welcome p{margin-inline:auto;max-width:55ch}
 .retreat-welcome .textlink{margin-top:.65rem}
 .home-trips{border-top:1px solid var(--line);padding-top:clamp(2rem,4vw,3rem)}
@@ -41,18 +43,20 @@ body{background:var(--ivory);line-height:1.7}
 .trip-top{gap:.65rem;margin-bottom:.55rem}
 .trip-number{font-size:1.1rem;font-weight:400}
 .trip-inclusions{color:var(--earth)}
-.retreat-band{background:var(--forest);color:#fffdf8}
+.retreat-band{background:var(--sand);color:var(--ink)}
+.retreat-final{background:var(--ivory);border-top:1px solid var(--line)}
 .retreat-band-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:clamp(2.5rem,4.7vw,4.5rem)}
-.retreat-band .kicker{color:#eee4d2}
+.retreat-band .kicker{color:var(--earth)}
 .retreat-band h2{font-size:var(--type-h2);margin-bottom:.7rem;font-weight:400}
 .retreat-band .actions{margin:0;flex-shrink:0}
-.retreat-band .textlink{color:#fffdf8}
+.retreat-band .textlink{color:var(--ink)}
 .retreat-spread{gap:clamp(2rem,6vw,6rem);padding-block:clamp(3rem,6vw,6rem);align-items:center}
-.retreat-spread h2{font-size:clamp(2.4rem,4.5vw,4.3rem);font-weight:400}
+.retreat-spread h2{font-size:var(--type-h2);font-weight:400}
 .retreat-spread p:not(.kicker){margin-top:1.1rem}
 .retreat-spread .nomad-poster{aspect-ratio:5/4}
 .retreat-spread.commercial-spread .nomad-poster{aspect-ratio:5/4}
-.retreat-plan .finder{background:#ebe6da}
+.retreat-plan .finder{background:var(--sand)}
+.retreat-plan .finder-inner{padding-block:1.5rem 1.8rem}
 .retreat-final .button{flex-shrink:0}
 .nomad-inner-hero h1,.intro h1,.room-hero h1{font-weight:400;letter-spacing:-.025em}
 .nomad-inner-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem)}
@@ -60,24 +64,24 @@ body{background:var(--ivory);line-height:1.7}
 .info-grid article,.booking-panel,.cross,.room-enquiry-empty{background:var(--paper);border:1px solid var(--line)}
 .info-grid article{border:0;border-bottom:1px solid var(--line);background:transparent}
 .booking-panel h2{font-weight:400}
-footer{background:#303a2d;color:#fffdf8;padding-block:3.5rem}
-footer .brand{color:#fffdf8}
+footer{background:var(--deep);color:var(--paper);padding-block:3.5rem}
+footer .brand{color:var(--paper)}
 @media(min-width:851px){.study-catalogue:not(.home-trips .study-catalogue) article:last-child:nth-child(odd){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:transparent}}
-@media(max-width:850px){.retreat-band-inner{display:grid;gap:1.2rem}.retreat-band .actions{justify-content:flex-start}.retreat-hero-copy{max-width:30rem}}
+@media(max-width:850px){.retreat-band-inner{display:grid;gap:1.2rem}.retreat-band .actions{justify-content:flex-start}}
 @media(max-width:650px){
  .masthead-inner{min-height:0}
  .masthead-inner .brand{font-size:clamp(1.55rem,5.5vw,1.95rem)}
  .masthead-inner .brand small{font-size:.45rem;letter-spacing:.06em}
  .retreat-hero{display:flex;flex-direction:column}
- .retreat-hero-inner{order:-1;width:100%;padding:0}
- .retreat-hero-copy{max-width:none;width:100%;padding:1.9rem 1.15rem}
+ .retreat-hero-inner{width:calc(100% - 2rem);padding-block:1.6rem 1.2rem}
+ .retreat-hero-copy{max-width:none;width:100%;padding:0}
  .retreat-hero-copy h1{font-size:clamp(3rem,10.8vw,4.4rem)}
  .retreat-hero-copy p:not(.kicker){font-size:1rem;margin-top:.85rem}
  .retreat-hero-copy .actions{gap:.55rem;margin-top:1.1rem}
  .retreat-hero-copy .button{padding:.65rem .85rem;font-size:.9rem}
- .panorama-visual{min-height:0;aspect-ratio:16/10}
+ .panorama-visual{height:clamp(10rem,43vw,14rem);min-height:0}
  .panorama-caption{font-size:.65rem}
- .retreat-welcome{padding-block:2.6rem}
+ .retreat-welcome{padding-block:1.5rem 2.4rem}
  .retreat-spread,.nomad-inner-hero{grid-template-columns:1fr;gap:1.3rem}
  .retreat-spread{padding-block:2.4rem}
  .retreat-spread h2{font-size:2.5rem}
@@ -88,9 +92,35 @@ footer .brand{color:#fffdf8}
 }
 
 /* Match the quiet landscape artwork and maintain useful body text at mobile sizes. */
-.nomad-poster{background:#d7cab2}
-.nomad-poster>span,.room-art-label{background:#414b3b;color:#fffdf8;font-size:.72rem;letter-spacing:.04em}
-.room-enquiry-empty{border-block:1px solid var(--line);border-inline:0;background:transparent}
+.nomad-poster{background:var(--sand)}
+.nomad-poster>span,.room-art-label{background:var(--ivory);color:var(--earth);font-size:.72rem;letter-spacing:.04em}
+.room-enquiry-empty{border-block:1px solid var(--line);border-inline:0;background:transparent;display:block;max-width:100%}.room-enquiry-empty .actions{margin-top:1rem}.room-enquiry-empty .textlink{margin-left:0}.room-enquiry-empty p{max-width:60ch}
 .study-catalogue article .trip-inclusions{border-top:0;padding-top:0}
 .retreat-welcome h2,.retreat-spread h2,.retreat-band h2{text-wrap:balance}
 @media(max-width:650px){.retreat-hero-copy h1{font-size:clamp(2.85rem,10.8vw,4.4rem)}.retreat-hero-copy .actions .button{min-height:48px}.retreat-welcome p{max-width:55ch}}
+
+/* Final visual QA: full-bleed panorama, no repeated stay hero, more useful contact layout. */
+.contact-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.contact-layout h2{font-size:var(--type-h2);margin-bottom:1rem}
+.contact-details{margin:1.5rem 0;display:grid;gap:.8rem}
+.contact-details>div{border-top:1px solid var(--line);padding-top:.8rem}
+.contact-details dt{font-size:.8rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--earth)}
+.contact-details dd{margin:0;overflow-wrap:anywhere}
+.contact-layout .booking-panel{position:static}
+.arrival-list{display:grid;gap:1.2rem;margin-top:1.5rem}
+.arrival-list h3{font-size:1.45rem;margin-bottom:.4rem}
+.arrival-list article{border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:650px){.contact-layout{grid-template-columns:1fr}.panorama-visual{width:100%}}
+
+/* Restrained gold appears only in nonessential decorative marks. */
+.panorama-caption{border-left:2px solid var(--gold)}
+.brand span{color:var(--clay)}
+footer .brand span{color:var(--sand)}
+
+/* Keep the first screen purposeful; legacy commercial-hero spacing must not leak in. */
+.retreat-hero.commercial-hero{padding-block:0;gap:0}
+.home-trips .study-catalogue article h3{margin-bottom:.5rem}
+.study-catalogue .trip-inclusions{font-size:.9rem!important}
+@media(min-width:1051px){.finder-inner{grid-template-columns:minmax(0,1fr);gap:.85rem}.finder-inner>div{display:flex;align-items:baseline;gap:1.15rem;flex-wrap:wrap}.finder-inner .kicker{margin:0}.finder form{display:flex;gap:.9rem}.finder form label{flex:1 1 10rem;min-width:0}.finder form [data-experience]{flex:2 1 16rem}.finder form label:has([name=guests]){flex:.45 1 5rem}.finder form button{flex:0 0 auto}}
+@media(min-width:651px) and (max-width:1050px){.finder form [data-experience]{grid-column:span 2}}
+@media(max-width:650px){.finder form label:has([name=mode]),.finder form [data-experience]{grid-column:1/-1}.finder form button{width:100%}.finder form label{font-size:.9rem}}
