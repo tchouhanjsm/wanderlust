@@ -4,3 +4,9 @@ qa-artifacts/
 .env*
 
 php-server.log
+
+storage/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
