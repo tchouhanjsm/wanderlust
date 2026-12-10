@@ -16,6 +16,16 @@ try{
  const compare=await browser.newPage();for(const theme of ['shizuka','atlas','expedition','unknown']){await compare.goto(root+'/?theme='+theme);assert.ok(await compare.locator('body.theme-nomad').count());assert.equal(await compare.locator('.theme-switcher').count(),0);}await compare.close();
  const routes=await browser.newPage();await routes.goto(root+'/safaris/');const urls=await routes.locator('.study-catalogue article a').evaluateAll(els=>els.map(a=>a.href));assert.equal(urls.length,5);for(const url of urls){assert.equal((await routes.goto(url)).status(),200);assert.ok(await routes.locator('body.theme-nomad').count());assert.equal(await routes.locator('h1').count(),1);await routes.getByRole('link',{name:'Enquire about this safari'}).click();assert.ok((await routes.locator('[name=experience]').inputValue())!=='flexible');}await routes.close();
  const audit=await browser.newPage({viewport:{width:390,height:844}});const seen=new Set(),queue=['/'];while(queue.length){const path=queue.shift();if(seen.has(path))continue;seen.add(path);const response=await audit.goto(root+path);assert.equal(response.status(),200,path);assert.equal(await audit.locator('h1').count(),1,path);assert.ok(await audit.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' overflow');for(const href of await audit.locator('a[href^="/"]').evaluateAll(els=>els.map(a=>new URL(a.href).pathname)))if(!seen.has(href))queue.push(href);}assert.equal(seen.size,22,'All 22 routes discoverable through site links');for(const path of ['/app/bootstrap.php','/views/pages/home.php','/storage/bookings.sqlite'])assert.equal((await audit.goto(root+path)).status(),404);await audit.close();
+ const security=await browser.newContext();const form=await security.request.get(root+'/enquiry/');const body=await form.text();const tok=body.match(/name="nonce" value="([a-f0-9]+)"/)[1],ct=body.match(/name="csrf" value="([a-f0-9]+)"/)[1];
+ const fields={csrf:ct,nonce:tok,mode:'safari',experience:'flexible',start:'2099-01-10',guests:'2',name:'QA Security',email:'security@example.invalid'};
+ assert.equal((await security.request.post(root+'/enquiry/',{form:{...fields,nonce:'a'.repeat(32)}})).status(),403);
+ assert.equal((await security.request.post(root+'/enquiry/',{form:{...fields,csrf:'invalid'}})).status(),403);
+ const other=await browser.newContext();assert.equal((await other.request.post(root+'/enquiry/',{form:fields})).status(),403);await other.close();
+ const saved=await security.request.post(root+'/enquiry/',{form:fields,maxRedirects:0});assert.equal(saved.status(),303);
+ const retry=await security.request.post(root+'/enquiry/',{form:fields,maxRedirects:0});assert.equal(retry.status(),303);
+ assert.equal((await security.request.post(root+'/enquiry/',{form:{...fields,name:'Changed guest'}})).status(),409);
+ assert.equal((await security.request.post(root+'/enquiry/',{form:{...fields,notes:'x'.repeat(17000)}})).status(),413);
+ assert.equal(form.headers()['x-frame-options'],'DENY');assert.ok(form.headers()['cache-control'].includes('no-store'));await security.close();
  if(process.env.QA_STAFF_PASSWORD){
  const staff=await browser.newPage({viewport:{width:1440,height:900}});
  await staff.goto(root+'/staff/');assert.match(staff.url(),/\/staff\/login\//);
@@ -24,6 +34,8 @@ try{
  await staff.locator('[name=username]').fill('qa-staff');await staff.locator('[name=password]').fill('wrong');await staff.getByRole('button',{name:'Sign in'}).click();assert.equal(await staff.getByRole('alert').count(),1);
  await staff.locator('[name=username]').fill('qa-staff');await staff.locator('[name=password]').fill(process.env.QA_STAFF_PASSWORD);await staff.getByRole('button',{name:'Sign in'}).click();await staff.getByRole('heading',{name:'Booking requests'}).waitFor();
  assert.equal((await staff.request.get(root+'/staff/')).headers()['cache-control'].includes('no-store'),true);
+ assert.equal((await staff.request.get(root+'/staff/logout/')).status(),405);
+ await staff.locator('[name=q]').fill('QA Traveller');await staff.getByRole('button',{name:'Filter'}).click();assert.equal(new URL(staff.url()).search,'');await staff.getByRole('link',{name:'Reset'}).click();
  await staff.screenshot({path:'qa-artifacts/staff-dashboard-1440.jpg',type:'jpeg',quality:90,fullPage:true});
  await staff.goto(root+'/staff/new/');await staff.locator('[name=name]').fill('QA Manual Guest');await staff.locator('[name=phone]').fill('+919999999999');await staff.locator('[name=mode]').selectOption('stay');await staff.locator('[name=start]').fill('2099-01-02');await staff.locator('[name=end]').fill('2099-01-04');await staff.getByRole('button',{name:'Save request'}).click();await staff.getByRole('heading',{name:'QA Manual Guest'}).waitFor();const bookingUrl=staff.url();
  await staff.locator('[name=status]').selectOption('confirmed');await staff.getByRole('button',{name:'Save changes'}).click();await staff.getByRole('alert').waitFor();
