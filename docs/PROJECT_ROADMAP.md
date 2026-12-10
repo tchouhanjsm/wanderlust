@@ -8,6 +8,6 @@ Owner direction (2026-12-10): make the public website excellent and launch it fi
 | 3 | Authentic approved photographs, accommodation specifics, gallery, brand polish and visual QA | Priority; assets needed |
 | 4 | Destination guides, useful FAQs where needed, SEO/AEO/GEO, accessibility and performance | Next |
 | 5 | Production host, verified contact/enquiry delivery, privacy/cancellation terms, redirects, indexing controls, launch review | Pre-launch |
-| Later | Private staff dashboard, room inventory, calendar, amendments, backups and advanced notification automation | Deferred; preserved in PR #2 |
+| Later | Private staff dashboard, room inventory, calendar, amendments, backups and advanced notification automation | Further development deferred; existing PR #2 merged into main |
 
 Keep the existing direct enquiry workflow functioning, without building more booking-system features. Only fix public contact/enquiry blockers necessary for launch. No channel manager or paid subscription requirement. Never merge or deploy without review. Do not invent property facts, prices, photos or policies.

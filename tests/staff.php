@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+$dir=sys_get_temp_dir().'/wanderlust-staff-'.bin2hex(random_bytes(5));putenv('WANDERLUST_DATA_DIR='.$dir);
+$db=bookingDb();$day=today();$start=(new DateTimeImmutable($day))->modify('+2 days')->format('Y-m-d');$end=(new DateTimeImmutable($start))->modify('+2 days')->format('Y-m-d');
+$v=bookingFields(['mode'=>'stay','start'=>$start,'end'=>$end,'guests'=>'2','name'=>'Test Traveller','email'=>'test@example.invalid','nonce'=>str_repeat('b',32)]);
+$legacy=bookingRecord($db,$v);$db=null;$db=operationsDb();
+$r=reservationGet($db,$legacy['reference']);check($r['status']==='pending'&&$r['source']==='website'&&$r['version']===0,'Existing requests preserved without migration rewrite');
+check(!reservationUpdate($db,$r['reference'],0,'confirmed','',false),'Confirmation requires availability verification');
+check(reservationUpdate($db,$r['reference'],0,'confirmed','Agreed',true),'Manual confirmation');
+check(!reservationUpdate($db,$r['reference'],0,'cancelled','',false),'Reject stale update');
+check(!reservationUpdate($db,$r['reference'],1,'declined','',false),'Reject invalid status transition');
+$calendar=reservationCalendar($db,substr($start,0,7));
+check($calendar[$start][0]['status']==='confirmed','Confirmed stay on arrival night');
+if(isset($calendar[$end]))check($calendar[$end]===[],'Checkout excluded from stay nights');
+check(reservationUpdate($db,$r['reference'],1,'cancelled','Guest informed',false),'Cancellation recorded');
+check(reservationCalendar($db,substr($start,0,7))[$start]===[],'Cancelled booking removed from planning calendar');
+check(count(reservationHistory($db,$r['reference']))===2,'Activity audit events');
+$v['nonce']=str_repeat('c',32);$v['email']='';$v['phone']='+919999999999';$manual=reservationCreateManual($db,$v,'phone');
+$r=reservationGet($db,$manual['reference']);check($r['source']==='phone'&&$r['status']==='pending'&&$r['email_state']==='not_applicable'&&$r['whatsapp_state']==='not_applicable','Manual phone-only entry, no provider notifications');
+check(reservationCreateManual($db,$v,'phone')['reference']===$manual['reference'],'Manual entry idempotent');
+check(count(reservationList($db,'pending','Test Traveller'))===1,'Filter status and search');
+for($i=0;$i<5;$i++)check(staffLoginAllowed($db,'127.0.0.1',1000),'Rate limit attempt '.($i+1));
+check(!staffLoginAllowed($db,'127.0.0.1',1001),'Reject repeated login attempts');
+check(staffLoginAllowed($db,'127.0.0.1',1901),'Login window expires');
+$db=null;unlink($dir.'/bookings.sqlite');rmdir($dir);putenv('WANDERLUST_DATA_DIR');

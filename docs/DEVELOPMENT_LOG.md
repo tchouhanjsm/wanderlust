@@ -52,7 +52,22 @@ Append-only project history. Every update records intent, implementation, files,
 - 22 public routes, 16 page templates including 404. Expanded existing safari, stay, package, tour and contact pages; added three tour details, About, Getting here, field guide + two guides, booking information and preview privacy notice. Operator source rechecked 2026-12-10; actual room inventory and cancellation terms not available.
 - Added template/route and footer checks, crawl of all linked public routes, private path isolation, existing booking and notification regression, responsive screenshots. CI run 24 initiated; result pending. Architecture/handover in docs/ARCHITECTURE.md and README. Staff dashboard and production verification remain separate next work.
 
+## 2026-12-10 — P0 staff booking operations
+- PR #1 merged into main; architecture CI runs 24 and 25 passed. New feature branch from merge commit 459bea2.
+- Private staff workspace with configured password hash, HTTPS, separate session, CSRF, persistent login throttling, expiry and rotation invalidation. No default credentials.
+- Additive reservation state/history tables preserve existing website bookings and notification states. Search/filter/pagination, manual phone/email/WhatsApp/walk-in entries, explicit availability verification for confirmation, cancellation/decline, internal note and version checks. Calendar counts active request dates, not available inventory. Staff actions do not send guest messages.
+- Staff services, controller, dedicated templates and CSS follow modular architecture. CI adds legacy migration, status, calendar, throttle and browser workflow tests. Latest CI pending. Production configuration, backup/restore, staff accounts/roles, amendments, inventory, and real provider verification remain outstanding.
+
+## 2026-12-10 — Security and recovery hardening (PR #2)
+- Staff workspace CI run 27 passed before this batch. Reviewed booking and staff controllers, persistence, authentication, notification behavior and hosting assumptions.
+- Session-bound expiring form tokens, changed-payload replay rejection, persisted source/global submission quotas, validation of UTF-8/field lengths, 16 KiB POST cap, browser security headers and fail-closed session initialization. Staff search terms use POST/session rather than URLs; generic operational errors avoid exposing internals. Directory must be private and database sidecars cannot be symlinks. SQLite foreign keys enabled.
+- CLI backup creates consistent verified private SQLite snapshots with row counts and SHA-256. Read-only verification and recovery-isolation tests; no destructive automatic restore. Host scheduling/off-host copy/retention remain deployment steps.
+- Added negative tests covering forged and cross-session tokens, modified replay, bad input, request limits, backup corruption, recovery and permissions, HTTP headers and staff logout/search privacy. Latest regression pending. No changes to live provider credentials or room capacity.
+
 ## 2026-12-10 — Owner pivot: website launch first
 - PR #2 staff/backup/security work remains open and deferred (run 34 passed). Website branch starts from merged main commit 459bea2, independent of staff system. No booking backend changes in this batch.
 - Homepage gives safari and stay content priority over enquiry form; field guide made visible in main navigation, and original Nomad favicon added. All five safari details receive practical published itinerary facts; catalogue replaces duplicate quick-choice links with a useful comparison table. Photography placement documented; approved real assets still needed.
 - Updated roadmap and AGENTS to prevent further staff-system scope drift. Browser tests cover comparison, facts and responsive routes; latest QA pending. Next: authentic photography, visual polish, verified accommodation content, technical SEO and launch review.
+
+## 2026-12-10 — PR #3 reconciliation with main
+- PR #2 was subsequently merged into main (c6906ee); its previous run 34 passed. PR #3 standalone run 35 passed. Reconciled five shared files while preserving staff/security/backup code, both test suites, original documentation history, safari content and public asset routing. No additional booking features. PR #3 remains website-focused. Combined CI must pass before merge.
