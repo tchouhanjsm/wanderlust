@@ -26,3 +26,5 @@
  .finder h2{font-size:1.85rem}
  .intro{padding-block:1.5rem}
 }
+
+@media(max-width:650px){.masthead-inner .brand{font-size:clamp(1.55rem,5.5vw,1.95rem)}.masthead-inner .brand small{letter-spacing:.08em}.nomad-inner-hero h1,.intro h1{font-size:clamp(2.35rem,7.8vw,3.65rem)}}
