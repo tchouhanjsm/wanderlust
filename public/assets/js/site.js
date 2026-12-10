@@ -6,4 +6,3 @@ document.querySelectorAll('[data-journey]').forEach(form=>{
  }
  mode.addEventListener('change',sync);start.addEventListener('change',sync);sync();
 });
-const copy=document.querySelector('#copy');if(copy)copy.addEventListener('click',async()=>{const message=document.querySelector('#message'),status=document.querySelector('#copy-status');try{await navigator.clipboard.writeText(message.value);status.textContent='Draft copied.'}catch{message.select();status.textContent='Select and copy the message manually.'}});
