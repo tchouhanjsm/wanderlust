@@ -42,7 +42,7 @@ function reservationList(PDO $db,string $status='',string $query='',int $page=1)
     $s=$db->prepare($sql);$s->execute($args);return array_map('decodeReservation',$s->fetchAll(PDO::FETCH_ASSOC));
 }
 function reservationUpdate(PDO $db,string $ref,int $version,string $status,string $note,bool $checked): bool {
-    if(!in_array($status,reservationStatuses(),true)||strlen($note)>2000)return false;
+    if(!in_array($status,reservationStatuses(),true)||strlen($note)>2000||!preg_match('//u',$note))return false;
     $db->exec('BEGIN IMMEDIATE');
     try {
         $old=reservationGet($db,$ref);
