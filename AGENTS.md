@@ -15,3 +15,6 @@ Public-facing Nomad Club website is the only active development focus until laun
 
 ## Commercial refinement direction (owner brief, 2026-12-10)
 Photography and room facts are not development blockers: complete responsive presentation and decision workflows using explicitly labelled artwork and private test fixtures. Never publish fixture categories or invented business facts. Preserve Nomad Club, existing enquiry/SQLite/staff/security infrastructure, preview indexing protections and all tests. Treat mobile as a separate commercial experience, connect safari, accommodation and combined journeys, and use focused PRs with rendered before/after evidence. Do not merge or deploy without approval.
+
+## Boutique travel evolution (owner decision)
+Retain one Wanderlust/Nomad Club design system but evolve it toward a calm premium boutique-travel aesthetic inspired by the Serenity Retreat reference. Original design, not a Hostinger template export or a website-builder dependency. Muted cream, olive and warm stone, restrained editorial typography, immersive full-width hero and open image-led layouts. Preserve the commercial flows recovered from PR #7. Photography is a later content operation, never a development blocker. Keep all placeholders explicitly illustrative, with approved photos replacing them in the same frames. No deployment or merge without authorization.

@@ -164,7 +164,7 @@
 .boutique-hero{position:relative;isolation:isolate;min-height:clamp(30rem,66vh,44rem);display:grid;align-items:center;background:var(--forest);color:var(--paper);overflow:hidden}
 .boutique-hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .boutique-hero-media .poster-art,.boutique-hero-media .editorial-photo{width:100%;height:100%;object-fit:cover;display:block}
-.boutique-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(29,37,29,.88),rgba(29,37,29,.70) 46%,rgba(29,37,29,.13) 100%)}
+.boutique-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(29,37,29,.88),rgba(29,37,29,.78) 52%,rgba(29,37,29,.13) 100%)}
 .boutique-hero-inner{padding-block:4rem;display:grid;align-items:center;min-width:0}
 .boutique-hero-copy{max-width:44rem}
 .boutique-hero-copy .kicker{color:#f2e8d5;font-size:.78rem;letter-spacing:.16em;margin-bottom:1.2rem}
@@ -233,3 +233,5 @@
  .home-trips .study-catalogue article .trip-photo{aspect-ratio:16/10}
  .study-catalogue{gap:1.5rem}
 }
+
+@media(min-width:651px) and (max-width:1050px){.boutique-hero:before{background:rgba(29,37,29,.77)}}

@@ -102,3 +102,7 @@ Append-only project history. Every update records intent, implementation, files,
 
 ## Boutique travel design — reconciliation
 PR #7 merged into its feature-branch base after PR #6 had been merged to main. Verified main 6f43771 has identical files to PR #6 head 7ac86a1; the 42-file PR #7 commercial diff is absent from main. Recover the complete tested PR #7 tree (run 47 passed) on the new main-based branch before design changes; no force push or main mutation.
+
+### PR #8 — boutique travel visual redesign
+- PR #7 run 47 passed. Inspected genuine prior homepage desktop/mobile screenshots and full home, safari, stay and detail pages from the CI artifact. Previous look was poster-led and boxed. User approved calmer boutique travel direction inspired by Hostinger Serenity Retreat; listing accessible, interactive template preview not available. Original design, no template copying or builder migration.
+- Full-width panoramic hero, revised wordmark and serif hierarchy, muted cream/olive/stone palette, contrast scrim, centered introduction, open safari cards, alternating stay/package spreads and revised concise copy. New original abstract landscape illustrations in existing photo slots. Existing routes, finder, room infrastructure, comparison, enquiry and staff backend preserved. Moved date finder below editorial content but direct safari/room CTAs remain above the fold. Added first-viewport CTA check at all six widths. Fresh CI and visual review pending. No production deployment or new dependencies.

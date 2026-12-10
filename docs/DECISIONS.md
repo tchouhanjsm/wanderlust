@@ -12,3 +12,5 @@
 - D008: owner selected Nomad Club. Use one design system for all public pages; retire other active previews and remove duplicated CSS/template logic. No changes to booking data or notification adapters in this design batch.
 
 - D009: 2026-12-10 commercial brief. Continue complete commercial presentation without real photographs; labelled artwork and private fixtures only. Approved room registry is intentionally empty until operator supplies facts. Deterministic finder matches published itinerary types, never infers physical suitability or availability. Reuse existing enquiry fields and notes for preferences instead of another booking system. PR #7 stacked on green unmerged PR #6 to preserve quality improvements without merging without authorization.
+
+- D010: Owner approved a Serenity Retreat-inspired boutique travel evolution of Nomad Club. Reimplement the design in existing PHP/CSS, not the proprietary Hostinger builder. Original artwork and approved photo registry; no new theme switch or recurring dependency. Recover PR #7 commercial work on a new main-based PR because the stacked merge missed main.
