@@ -8,3 +8,7 @@ Append-only project history. Every update records intent, implementation, files,
 - Verification: CI configured; no claim of successful browser tests, screenshots, Lighthouse or production acceptance until results are recorded.
 - Decisions: first phase uses dependency-free static rendering and native browser APIs, avoiding external package downloads and server complexity. Photography withheld pending rights/asset verification. No production canonical hostname assumed.
 - Next: inspect CI artifacts at six resolutions, fix visual defects, confirm property assets and room data, then extend catalogue, guide and policy pages.
+
+## 2026-12-10 — QA environment correction
+- Evidence: [Actions run 1](https://github.com/tchouhanjsm/wanderlust/actions/runs/48457229918): all four Node tests passed; build generated 11 pages. Playwright installation failed because ubuntu-latest resolved to unsupported Ubuntu 26.04. No screenshots generated. npm also flagged a high-severity issue in the old QA dependency.
+- Correction: pinned ubuntu-24.04 and updated Playwright to 1.56.1 in .github/workflows/qa.yml. Test and screenshot results for the corrected workflow must be verified independently.
