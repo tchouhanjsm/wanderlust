@@ -42,3 +42,6 @@ Preview remains noindex. Room categories, photos, rates, actual cancellation ter
 - app/Http/StaffController.php: private /staff/ routes, authorization, CSRF, input checks and view selection.
 - views/staff/: separate operational layout and named templates; public/assets/css/staff.css: workspace styles.
 - tests/staff.php and browser.mjs: operation and auth regression. See STAFF_OPERATIONS.md. No changes to public route registry or original booking table.
+
+## Public photo and metadata modules
+`app/Content/photography.php` is the owner-approved asset registry; `views/components/photography.php` renders responsive images, labelled fallback artwork and optional galleries. `app/View/metadata.php` owns public metadata, canonical URLs and launch-gated robots/sitemap. Use stable slot keys and route registry; do not hard-code image paths in individual templates. See PHOTO_ASSETS.md and SEO_STRATEGY.md.
