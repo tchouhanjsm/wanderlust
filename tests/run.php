@@ -33,3 +33,7 @@ ob_start();nomadPoster('desert','Illustration');$poster=ob_get_clean();check(str
 $routes=routes();check(count($routes)===22,'22 public routes');
 foreach($routes as $path=>$route)check(is_file(dirname(__DIR__).'/views/pages/'.$route['view'].'.php'),'Template exists: '.$path);
 foreach(footerLinks() as $path=>$label)check(isset($routes[$path]),'Footer route exists: '.$path);
+
+require __DIR__.'/staff.php';
+
+require __DIR__.'/safety.php';

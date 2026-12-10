@@ -35,3 +35,10 @@ The controller orchestrates validation, storage and notification. Services retai
 
 ## Content and release
 Preview remains noindex. Room categories, photos, rates, actual cancellation terms, privacy retention and provider setup require operator approval. Guides are planning material, not guaranteed itineraries.
+
+## Private staff module
+- app/Services/reservations.php: additive state, events, manual requests and date calendar.
+- app/Services/staff-auth.php: configured authentication, isolated session and persistent login throttling.
+- app/Http/StaffController.php: private /staff/ routes, authorization, CSRF, input checks and view selection.
+- views/staff/: separate operational layout and named templates; public/assets/css/staff.css: workspace styles.
+- tests/staff.php and browser.mjs: operation and auth regression. See STAFF_OPERATIONS.md. No changes to public route registry or original booking table.
