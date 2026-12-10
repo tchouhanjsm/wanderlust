@@ -49,3 +49,6 @@ See docs/PHOTO_ASSETS.md for approved responsive photography and docs/SEO_STRATE
 
 ## Public website quality gate
 Run `php bin/website-preflight.php` for a read-only JSON checklist of structural checks and missing owner/host approvals. `--strict` returns nonzero while any review/blocker remains; it does not approve production. CI additionally runs the all-route axe and static-resource budget audit. No new production package dependency.
+
+## Release and hosting handover
+Follow [Website launch and rollback](docs/WEBSITE_LAUNCH.md). Successful QA runs publish a code-only `website-release` ZIP with commit and checksum. Use `php bin/website-smoke.php https://your-host preview` for read-only checks on staging, or `live` after approved publication. No credentials, private database or runtime dependencies are bundled.
