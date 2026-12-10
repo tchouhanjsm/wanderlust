@@ -17,7 +17,7 @@ function routes(): array {
  ];
  $result=[];foreach($entries as $path=>[$title,$description,$view])$result[$path]=compact('title','description','view');
  foreach(catalogue() as $slug=>$p)$result['/safaris/'.$slug.'/']=['title'=>$p[1],'description'=>$p[3],'view'=>'safari-detail','slug'=>$slug,'safari'=>$p];
- foreach(tourPages() as $slug=>$tour)$result['/tours/'.$slug.'/']=['title'=>$tour['title'],'description'=>$tour['description'],'view'=>'tour-detail','tour'=>$tour];
+ foreach(tourPages() as $slug=>$tour)$result['/tours/'.$slug.'/']=['title'=>$tour['title'],'description'=>$tour['description'],'view'=>'tour-detail','slug'=>$slug,'tour'=>$tour];
  foreach(guidePages() as $slug=>$guide)$result['/guide/'.$slug.'/']=['title'=>$guide['title'],'description'=>$guide['description'],'view'=>'guide-detail','guide'=>$guide];
  return $result;
 }
