@@ -15,7 +15,7 @@ try{
  while(queue.length){
   const path=queue.shift();if(seen.has(path))continue;seen.add(path);
   const response=await discovery.goto(root+path);assert.equal(response.status(),200,path);
-  for(const href of await discovery.locator('a[href^="/"]').evaluateAll(links=>links.map(a=>new URL(a.href).pathname)))if(!seen.has(href))queue.push(href);
+  for(const href of await discovery.locator('a[href^="/"]:not([data-gallery-photo])').evaluateAll(links=>links.map(a=>new URL(a.href).pathname)))if(!seen.has(href))queue.push(href);
  }
  await discovery.close();assert.deepEqual([...seen].sort(),[...publicRoutes].sort());
  for(const width of [390,1440]){
@@ -24,7 +24,7 @@ try{
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    const response=await page.goto(root+path,{waitUntil:'networkidle'});
    assert.equal(response.status(),path==='/missing-quality-page/'?404:200);
-   for(const img of await page.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(i=>i.decode());}
+   for(const img of await page.locator('img:not([data-gallery-image])').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(i=>i.decode());}
    await page.evaluate(()=>scrollTo(0,0));
    const metrics=await page.evaluate(()=>{
     const nav=performance.getEntriesByType('navigation')[0];

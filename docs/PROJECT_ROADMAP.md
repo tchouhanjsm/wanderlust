@@ -20,3 +20,6 @@ PR #8 restores the tested PR #7 commercial changes missing from main and deliver
 
 ## Final website stage — PR #10
 PR #8 merged; main c06167c tree verified identical to PR #8 head, run 51 passed (54 public page/viewport cases, zero reported failures). Visual inspection identified a desktop panorama width defect missed by earlier overflow checks and duplicate stay artwork; corrected both and added explicit regression checks. Final content, contact/arrival, metadata and date-finder placement refined. Code-only release ZIP/checksum, read-only preview/live HTTP verification and hosting/rollback instructions added; latest CI pending. Remaining are final rendered review and owner/host acceptance, approved photos/room facts and policies, delivery verification and legacy URL export. No booking expansion, no new public route proliferation, no deployment or indexing change.
+
+## Suna content integration stage
+PR #10 merged, tree verified and run 59 passed. Next batch completes photo viewer and content handover inventory without a CMS. Continue only with approved content integration, verified visual corrections and host acceptance. No further feature expansion or design variants; missing photos and actual room details remain external dependencies.

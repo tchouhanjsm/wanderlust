@@ -32,3 +32,22 @@ function validatePhotoEntry(?array $entry,string $root): ?array {
     foreach($variants as $width=>$v)if(abs($width/$v['height']-$ratio)>.03)return null;
     return ['alt'=>$entry['alt'],'variants'=>$variants,'width'=>$largest,'height'=>$variants[$largest]['height'],'src'=>$variants[$largest]['url']];
 }
+
+/** Slot inventory used by the content handover and launch checklist. */
+function photographySlots(): array {
+    $slots=['home/hero'=>'Panoramic landscape','home/stay'=>'Guest house','stay/hero'=>'Guest house','brand/social'=>'Social sharing','safaris/hero'=>'Safari collection','tours/hero'=>'Tour collection','packages/hero'=>'Stay and safari'];
+    foreach(array_keys(catalogue()) as $slug){
+        $prefix='safaris/'.$slug.'/';$slots[$prefix.'hero']='Safari hero';$slots[$prefix.'card']='Safari card';
+        foreach(['01','02','03'] as $n)$slots[$prefix.$n]='Safari gallery';
+    }
+    foreach(array_keys(tourPages()) as $slug){
+        $prefix='tours/'.$slug.'/';$slots[$prefix.'hero']='Tour hero';
+        foreach(['01','02','03'] as $n)$slots[$prefix.$n]='Tour gallery';
+    }
+    foreach(['stay','about'] as $prefix)foreach(['01','02','03'] as $n)$slots[$prefix.'/'.$n]='Gallery';
+    foreach(array_keys(approvedRooms()) as $slug){
+        $prefix='rooms/'.$slug.'/';$slots[$prefix.'hero']='Room hero';
+        foreach(['01','02','03'] as $n)$slots[$prefix.$n]='Room gallery';
+    }
+    return $slots;
+}

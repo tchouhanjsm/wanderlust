@@ -22,3 +22,6 @@ PR #6: validated variants are limited to 600 KiB each; cache photo validation pe
 
 ## Commercial phase
 Photography is a later content operation, not a development blocker. Room slots rooms/{approved-slug}/hero and rooms/{approved-slug}/01–03 are supported. Product cards reserve their 16:10 image frames even with illustrations; actual galleries appear only when approved images exist. Do not source stock or publish synthetic property photos.
+
+## Suna content handover
+Run `php bin/content-handover.php` for the actual slot inventory, missing/ready/invalid status, responsive widths, and required room fields. The JSON is included in QA artifacts; it is read-only, not a CMS. A safari card can reuse its own approved hero if no separate card crop is supplied. Gallery slots remain optional, duplicate asset URLs are removed within a gallery, and unknown manifest slots fail preflight. Approved thumbnails open a native dialog with previous/next, keyboard arrows, Escape and return focus; without JavaScript the same links open the original approved image. No external lightbox dependency. The browser test uses intercepted synthetic images, never shipped photo fixtures.
