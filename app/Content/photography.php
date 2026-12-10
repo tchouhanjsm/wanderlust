@@ -35,7 +35,7 @@ function validatePhotoEntry(?array $entry,string $root): ?array {
 
 /** Slot inventory used by the content handover and launch checklist. */
 function photographySlots(): array {
-    $slots=['home/hero'=>'Panoramic landscape','home/stay'=>'Guest house','stay/hero'=>'Guest house','brand/social'=>'Social sharing','safaris/hero'=>'Safari collection','tours/hero'=>'Tour collection','packages/hero'=>'Stay and safari'];
+    $slots=['home/hero'=>'Panoramic landscape','home/stay'=>'Guest house','stay/hero'=>'Guest house','brand/social'=>'Social sharing','safaris/hero'=>'Safari collection','tours/hero'=>'Tour collection','packages/hero'=>'Stay and safari','food/hero'=>'Food and dining','food/01'=>'Food gallery','food/02'=>'Food gallery','food/03'=>'Food gallery'];
     foreach(array_keys(catalogue()) as $slug){
         $prefix='safaris/'.$slug.'/';$slots[$prefix.'hero']='Safari hero';$slots[$prefix.'card']='Safari card';
         foreach(['01','02','03'] as $n)$slots[$prefix.$n]='Safari gallery';

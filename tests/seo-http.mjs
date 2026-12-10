@@ -15,8 +15,8 @@ const sitemap=await get('/sitemap.xml');
 assert.equal(sitemap.status,200);
 assert.match(sitemap.headers.get('content-type'),/application\/xml/);
 const xml=await sitemap.text();
-assert.equal((xml.match(/<loc>/g)||[]).length,publicRoutes.length-2);
-for(const path of ['/staff/','/enquiry/','/privacy/','/missing/']){
+assert.equal((xml.match(/<loc>/g)||[]).length,publicRoutes.length-3);
+for(const path of ['/staff/','/enquiry/','/privacy/','/cancellation-refund-policy/','/missing/']){
  assert.ok(!(xml.includes('https://wanderlust.example'+path)),path);
  const response=await get(path);
  assert.equal(response.headers.get('x-robots-tag'),'noindex,nofollow',path);

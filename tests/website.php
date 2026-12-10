@@ -12,8 +12,8 @@ try {
  putenv('WANDERLUST_CANONICAL_ORIGIN=https://wanderlust.example');
  check(indexingEnabled()&&pageRobots('/safaris/')==='index,follow','Explicit launch opt-in');
  check(canonicalPage('/safaris/')==='https://wanderlust.example/safaris/','Canonical URL from configured origin');
- foreach(['/staff/','/privacy/','/enquiry/','/not-found/'] as $path)check(pageRobots($path)==='noindex,nofollow'&&canonicalPage($path)===null&&!str_contains(sitemapXml(),'https://wanderlust.example'.$path),'Exclude private or non-indexable path '.$path);
- check(substr_count(sitemapXml(),'<loc>')===22+count(approvedRooms())&&str_contains(robotsText(),'Sitemap: https://wanderlust.example/sitemap.xml'),'Sitemap includes only intended public routes');
+ foreach(['/staff/','/privacy/','/cancellation-refund-policy/','/enquiry/','/not-found/'] as $path)check(pageRobots($path)==='noindex,nofollow'&&canonicalPage($path)===null&&!str_contains(sitemapXml(),'https://wanderlust.example'.$path),'Exclude private or non-indexable path '.$path);
+ check(substr_count(sitemapXml(),'<loc>')===23+count(approvedRooms())&&str_contains(robotsText(),'Sitemap: https://wanderlust.example/sitemap.xml'),'Sitemap includes only intended public routes');
  putenv('WANDERLUST_ENABLE_INDEXING=0');check(!indexingEnabled()&&sitemapXml()==='','Disable indexing without deleting origin');
 }finally{
  putenv($oldOrigin===false?'WANDERLUST_CANONICAL_ORIGIN':'WANDERLUST_CANONICAL_ORIGIN='.$oldOrigin);
@@ -40,7 +40,7 @@ ob_start();nomadTrips();$all=ob_get_clean();check(substr_count($all,'<article>')
 
 ob_start();panoramicHero();$panorama=ob_get_clean();check(str_contains($panorama,'panorama-visual')&&(!str_contains($panorama,'panorama-art')||str_contains($panorama,'Original landscape illustration')),'Panoramic hero uses approved asset or labelled illustration');
 
-check(count(photographySlots())===50+4*count(approvedRooms()),'Complete photo slot inventory');
+check(count(photographySlots())===54+4*count(approvedRooms()),'Complete photo slot inventory');
 check(isset(photographySlots()['safaris/sunset-camel-safari/card'],photographySlots()['home/hero'],photographySlots()['about/03']),'Known presentation slots');
 $fixture=['alt'=>'Private test image','variants'=>[160=>['url'=>'/assets/images/test/fixture.jpg','height'=>100]],'width'=>160,'height'=>100,'src'=>'/assets/images/test/fixture.jpg'];
 ob_start();renderPhotoGallery([$fixture],'Test gallery');$gallery=ob_get_clean();check(str_contains($gallery,'data-gallery-dialog')&&str_contains($gallery,'href="/assets/images/test/fixture.jpg"')&&str_contains($gallery,'alt="Private test image"'),'Gallery has native link fallback and dialog enhancement');

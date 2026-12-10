@@ -30,7 +30,7 @@
 </section>
 <section class="wrap section home-local">
  <div><?php kicker('Explore the Golden City'); ?><h2>Beyond the dunes.</h2><p>Wanderlust is based in Artist Colony, near Sunset Point. Discover local sightseeing, village visits and practical travel advice.</p></div>
- <div class="local-links"><h3>Plan your time in Jaisalmer</h3><?php linkTo('/tours/','Sightseeing & village visits','textlink');linkTo('/guide/jaisalmer-two-or-three-days/','Two or three days in Jaisalmer','textlink');linkTo('/guide/','Travel field guide','textlink'); ?></div>
+ <div class="local-links"><h3>Plan your time in Jaisalmer</h3><?php linkTo('/tours/','Sightseeing & village visits','textlink');linkTo('/guide/jaisalmer-two-or-three-days/','Two or three days in Jaisalmer','textlink');linkTo('/guide/','Read the blog','textlink');linkTo('/food/','Food in the desert','textlink'); ?></div>
 </section>
 <section class="wrap home-faq">
  <h2>Good to know.</h2>

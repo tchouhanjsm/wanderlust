@@ -8,7 +8,7 @@ function canonicalOrigin(): ?string {
     return strtolower($origin);
 }
 function publicIndexablePath(string $path): bool {
-    return isset(routes()[$path])&&!in_array($path,['/enquiry/','/privacy/'],true);
+    return isset(routes()[$path])&&!in_array($path,['/enquiry/','/privacy/','/cancellation-refund-policy/'],true);
 }
 function indexingEnabled(): bool {return getenv('WANDERLUST_ENABLE_INDEXING')==='1'&&canonicalOrigin()!==null;}
 function pageRobots(string $path): string {return indexingEnabled()&&publicIndexablePath($path)?'index,follow':'noindex,nofollow';}
