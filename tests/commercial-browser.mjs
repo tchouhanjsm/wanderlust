@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 export async function testCommercial(browser,root){
  const page=await browser.newPage({viewport:{width:390,height:844}});
  await page.goto(root+'/safaris/');
+ assert.equal(await page.locator('.comparison-mobile').isVisible(),true);assert.equal(await page.locator('.comparison-scroll').isVisible(),false);assert.equal(await page.locator('.comparison-mobile article').count(),5);
+ const facts=page.locator('.comparison-mobile article').first();await facts.locator('summary').click();assert.equal(await facts.locator('details').getAttribute('open'),'');assert.match(await facts.locator('details').innerText(),/vegetarian dinner/);
+ await page.screenshot({path:'qa-artifacts/mobile-comparison-refined-390.png',fullPage:true});
+ await page.setViewportSize({width:1440,height:900});assert.equal(await page.locator('.comparison-scroll').isVisible(),true);assert.equal(await page.locator('.comparison-mobile').isVisible(),false);await page.setViewportSize({width:390,height:844});
  const form=page.locator('.decision-form');
  await form.locator('[name=time]').selectOption('night');await form.locator('[name=preference]').selectOption('stars');await form.locator('[name=group]').selectOption('family');
  await form.locator('[name=start]').fill('2099-01-02');await form.locator('[name=guests]').fill('3');

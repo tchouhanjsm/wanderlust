@@ -21,3 +21,5 @@ ob_start();roomCard('fixture',$fixture);$card=ob_get_clean();check(str_contains(
 check(!isset(routes()['/stay/fixture/']),'Test fixture cannot become a public route');
 ob_start();roomCatalogue();$stay=ob_get_clean();check(!str_contains($stay,'Private QA fixture'),'No fixture published');
 ob_start();decisionFinder(['find'=>'1','time'=>'night','preference'=>'stars']);$result=ob_get_clean();check(str_contains($result,'Half-day overnight camel safari'),'Server-side recommendation without JS');
+
+ob_start();safariComparison();$comparison=ob_get_clean();check(substr_count($comparison,'<tr>')===6&&str_contains($comparison,'comparison-mobile')&&substr_count($comparison,'<article>')===5,'Five shared facts in desktop table and mobile disclosure comparison');
