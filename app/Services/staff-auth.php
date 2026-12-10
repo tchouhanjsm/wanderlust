@@ -11,14 +11,15 @@ function staffSecureTransport(): bool {
 }
 function staffSession(): void {
     session_name('wanderlust_staff');
-    session_start(['cookie_path'=>'/staff/','cookie_httponly'=>true,'cookie_samesite'=>'Strict',
-        'cookie_secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off','use_strict_mode'=>true]);
+    if(!session_start(['cookie_path'=>'/staff/','cookie_httponly'=>true,'cookie_samesite'=>'Strict',
+        'cookie_secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off','use_strict_mode'=>true]))throw new RuntimeException('Staff session unavailable');
     $_SESSION['csrf']??=bin2hex(random_bytes(32));
 }
 function staffAuthorized(array $cfg): bool {
     $now=time();
     return isset($_SESSION['auth'],$_SESSION['last'],$_SESSION['issued'])&&
         is_string($_SESSION['auth'])&&hash_equals($cfg['fingerprint'],$_SESSION['auth'])&&
+        is_int($_SESSION['last'])&&is_int($_SESSION['issued'])&&$_SESSION['last']<=$now&&$_SESSION['issued']<=$now&&
         $now-$_SESSION['last']<=1800&&$now-$_SESSION['issued']<=28800;
 }
 function staffLoginAllowed(PDO $db,string $ip,int $now): bool {
@@ -41,7 +42,7 @@ function staffLogin(PDO $db,array $cfg,string $user,string $password): bool {
     if(!staffLoginAllowed($db,$_SERVER['REMOTE_ADDR']??'unknown',time()))return false;
     $valid=password_verify($password,$cfg['hash']);
     if(!$valid||!hash_equals($cfg['user'],$user))return false;
-    session_regenerate_id(true);
+    if(!session_regenerate_id(true))return false;
     $_SESSION=['auth'=>$cfg['fingerprint'],'issued'=>time(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];
     return true;
 }
