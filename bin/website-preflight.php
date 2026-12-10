@@ -14,7 +14,7 @@ foreach($routes as $path=>$route){
 }
 preflightAdd($checks,'route_templates',$routeIssues?'fail':'pass',$routeIssues?implode('; ',$routeIssues):count($routes).' public routes have templates and distinct titles.');
 $assetIssues=[];
-foreach(['/assets/css/base.css','/assets/css/marketing.css','/assets/css/booking.css','/assets/css/responsive.css','/assets/js/site.js','/assets/brand-mark.svg'] as $path){
+foreach(['/assets/css/base.css','/assets/css/marketing.css','/assets/css/booking.css','/assets/css/responsive.css','/assets/css/editorial.css','/assets/js/site.js','/assets/brand-mark.svg'] as $path){
  try{assetUrl($path);}catch(Throwable){$assetIssues[]=$path;}
 }
 preflightAdd($checks,'static_assets',$assetIssues?'fail':'pass',$assetIssues?implode(', ',$assetIssues):'Required static assets exist.');
