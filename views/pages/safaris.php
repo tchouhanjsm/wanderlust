@@ -1,2 +1,2 @@
-<?php nomadIntro('01 / Desert experiences','Camel safaris in Jaisalmer.','Choose a sunset, overnight, longer or private journey in the Thar.','desert','safaris/hero'); ?>
+<?php nomadIntro('Desert experiences · Jaisalmer','Explore the Thar by camel.','Choose a sunset safari with dinner, an open-air overnight journey or a private trip. Compare the published itineraries before you enquire.','desert','safaris/hero'); ?>
 <?php decisionFinder($_GET);nomadTrips();safariComparison(); ?><section class="wrap guide-strip"><div><h2>Before you ride.</h2><p>Plan clothing, overnight comfort and questions for your guide.</p></div><?php linkTo('/guide/desert-preparation/','Read the desert guide','button outline'); ?></section><?php crossSell(); ?>
