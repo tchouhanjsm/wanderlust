@@ -2,11 +2,11 @@
 declare(strict_types=1);
 function routes(): array {
  $entries=[
- '/' => ['Guest house & desert safaris','Explore Jaisalmer accommodation and desert journeys.','home'],
- '/safaris/' => ['Desert safaris','Choose a camel safari in the Thar Desert.','safaris'],
- '/stay/' => ['Accommodation','Enquire about staying in Jaisalmer.','stay'],
- '/packages/' => ['Stay and safari','Coordinate a city stay and desert journey.','packages'],
- '/tours/' => ['Local tours','Explore cultural and sightseeing tours in Jaisalmer.','tours'],
+ '/' => ['Camel safaris & guest house','Explore sunset and overnight camel safaris in the Thar Desert, private journeys and guest house stays in Jaisalmer. Enquire directly with Wanderlust.','home'],
+ '/safaris/' => ['Desert safaris','Compare sunset, overnight, full-day, two-day and private camel safaris in the Thar Desert. See timings, meals, riding and sleeping arrangements.','safaris'],
+ '/stay/' => ['Guest house accommodation','Plan a guest house stay in Jaisalmer before or after a camel safari. Ask about room options, bedding and current rates for your travel dates.','stay'],
+ '/packages/' => ['Stay and safari','Combine your Jaisalmer accommodation and a sunset or overnight camel safari in one direct enquiry. Plan your city and desert journey.','packages'],
+ '/tours/' => ['Local tours','Explore Jaisalmer sightseeing, village visits and private transfers. Discuss routes, travel dates and group arrangements with Wanderlust.','tours'],
  '/contact/' => ['Contact','Contact Wanderlust in Jaisalmer.','contact'],
  '/enquiry/' => ['Enquire','Request a direct booking with Wanderlust.','enquiry'],
  '/about/' => ['About Wanderlust','Meet the local Jaisalmer desert travel operator.','about'],
