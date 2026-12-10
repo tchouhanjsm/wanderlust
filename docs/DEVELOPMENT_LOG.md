@@ -31,3 +31,6 @@ Append-only project history. Every update records intent, implementation, files,
 - Warm paper, ink/moss, muted red accent, quiet landscape illustration and editorial spacing; Jaisalmer identity retained. No invented photography.
 - Private SQLite persists requests first; session CSRF, nonce, throttle and honeypot. PHP mail and Meta template adapter record independent status, no confirmation/delivery claims. Staff CLI retrieval and provider configuration documented.
 - PHP/browser tests updated including JPG capture and mocked notifications. Live credentials, staff operations, backups, abuse controls and actual provider delivery remain launch gates. Latest CI pending.
+
+### Shizuka verification
+[Run 9](https://github.com/tchouhanjsm/wanderlust/actions/runs/48461148204) passed PHP lint, domain/persistence and mocked notification tests, browser QA, no-JS form, invalid dates, receipt reload and six viewport overflow checks. Generated 36 PNG and 6 JPG captures. Reviewed 1440/768/390 homepage crops; restrained palette and dual commercial CTA visible. Mobile artwork crop and approved real photography remain refinement priorities. No live mail or Meta API delivery verified.
