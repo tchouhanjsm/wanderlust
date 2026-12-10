@@ -8,6 +8,23 @@ declare(strict_types=1);
  */
 function approvedPhotography(): array { return []; }
 
+/** Clearly labelled design imagery for preview pages. Approved photographs take precedence. */
+function previewImage(string $slot): ?array {
+    if(indexingEnabled())return null;
+    $entry=match($slot){
+        'home/hero','safaris/hero'=>[
+            'alt'=>'Concept illustration of a camel caravan in the Thar Desert',
+            'variants'=>[480=>'concept/thar-480.webp',960=>'concept/thar-960.webp',1140=>'concept/thar-1140.webp'],
+        ],
+        'home/stay','stay/hero'=>[
+            'alt'=>'Concept illustration of sandstone architecture in Jaisalmer’s old city',
+            'variants'=>[480=>'concept/jaisalmer-480.webp',960=>'concept/jaisalmer-960.webp',1120=>'concept/jaisalmer-1120.webp'],
+        ],
+        default=>null,
+    };
+    return validatePhotoEntry($entry,dirname(__DIR__,2).'/public/assets/images');
+}
+
 function photoAsset(string $slot): ?array {
     static $cache=[];
     if(array_key_exists($slot,$cache))return $cache[$slot];

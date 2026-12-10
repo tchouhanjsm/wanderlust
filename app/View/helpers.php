@@ -14,7 +14,7 @@ function breadcrumbNav(string $path): void {
 /** Version first-party static assets without adding a build step. */
 function assetUrl(string $path): string {
  static $versions=[];
- if(!preg_match('~^/assets/(?:css/[a-z-]+\.css|js/[a-z-]+\.js|brand-mark\.svg)$~D',$path))throw new InvalidArgumentException('Invalid static asset path');
+ if(!preg_match('~^/assets/(?:css/[a-z-]+\.css|js/[a-z-]+\.js|fonts/[a-z-]+\.woff2|brand-mark\.svg)$~D',$path))throw new InvalidArgumentException('Invalid static asset path');
  if(!isset($versions[$path])){
   $file=dirname(__DIR__,2).'/public'.$path;
   if(!is_file($file))throw new RuntimeException('Static asset missing: '.$path);

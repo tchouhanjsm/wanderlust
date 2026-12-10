@@ -1,6 +1,6 @@
 # Product charter — Wanderlust Jaisalmer
 ## Vision
-A locally led boutique hospitality and desert experience brand, positioned as “Stay in the Golden City. Wander into the desert.” Aim for an international $10,000-quality experience without implying luxury facilities that do not exist.
+A locally led hospitality and desert experience brand. The owner selected the Golden City design, with the homepage headline “Stay in the Golden City. Ride into the Thar.” Wanderlust Guest House and Wanderlust Desert Safari each have their own landing page.
 ## Commercial priorities
 1. Direct safari and tour enquiries.
 2. Direct accommodation enquiries.

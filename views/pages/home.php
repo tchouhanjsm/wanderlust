@@ -1,8 +1,33 @@
-
-<section class="wrap nomad-hero"><div class="nomad-copy"><?php kicker('Jaisalmer · Rajasthan · India'); ?><h1>Good days.<br>Wild nights.<br><em>Desert ways.</em></h1><p>Camel safaris through the Thar, nights under the stars and a guest house in Jaisalmer.</p><div class="study-actions"><?php linkTo('/safaris/','Explore desert safaris','button');linkTo('/stay/','Find a place to stay','textlink'); ?></div></div><?php editorialVisual('home/hero','desert',true); ?></section>
-<section class="nomad-ribbon"><div class="wrap"><strong>Stay curious.</strong><span>Sunset rides · Nights under the sky · Private journeys</span><?php linkTo('/tours/','Discover Jaisalmer','textlink'); ?></div></section>
-<?php nomadTrips(true); ?>
-<section class="wrap section study-stay"><?php editorialVisual('home/stay','city'); ?><div><?php kicker('02 / The Golden City'); ?><h2>Somewhere to come back to.</h2><p>Make Jaisalmer your base before or after your desert journey. Ask about a guest house stay for your dates.</p><div class="study-actions"><?php linkTo('/stay/','Explore the stay','textlink');linkTo(urlEnquiry('combined'),'Stay & safari','button outline'); ?></div></div></section>
-<section class="wrap guide-strip"><div><?php kicker('Before you go'); ?><h2>Make time for the Thar.</h2><p>Find practical travel advice and choose the right desert journey.</p></div><?php linkTo('/guide/','Explore the field guide','button outline'); ?></section>
+<section class="wrap home-hero" aria-labelledby="home-title">
+    <div class="home-copy">
+        <?php kicker('Jaisalmer, Rajasthan'); ?>
+        <h1 id="home-title">Stay in the<br>Golden City.<br><em>Ride into <span>the Thar.</span></em></h1>
+        <p>A guest house in Jaisalmer and camel safaris into the Thar Desert.</p>
+        <div class="actions">
+            <?php linkTo('/safaris/','Explore safaris','button');linkTo('/stay/','Explore rooms','textlink'); ?>
+        </div>
+    </div>
+    <?php editorialVisual('home/hero','desert',true); ?>
+</section>
+<div class="wrap home-paths">
+    <section class="home-path home-path-safari" aria-labelledby="home-safari">
+        <?php kicker('The Thar Desert'); ?>
+        <h2 id="home-safari">Wanderlust<br>Desert Safari</h2>
+        <p>Sunset rides, nights under the stars, and private camel safaris.</p>
+        <?php linkTo('/safaris/#compare','Compare safaris','textlink'); ?>
+    </section>
+    <section class="home-path home-path-stay" aria-labelledby="home-stay">
+        <div>
+            <?php kicker('Jaisalmer'); ?>
+            <h2 id="home-stay">Wanderlust<br>Guest House</h2>
+            <p>A base in town before or after your desert trip.</p>
+            <?php linkTo('/stay/','Explore the stay','textlink'); ?>
+        </div>
+        <?php editorialVisual('home/stay','city',false,'(max-width: 650px) 37vw, 18vw'); ?>
+    </section>
+</div>
+<section class="wrap home-combined" aria-labelledby="home-combined">
+    <h2 id="home-combined">Make one trip of it.</h2>
+    <?php linkTo(urlEnquiry('combined'),'Plan a stay + safari','textlink'); ?>
+</section>
 <?php finder(); ?>
-

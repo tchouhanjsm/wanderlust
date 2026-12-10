@@ -1,6 +1,8 @@
 # Wanderlust Jaisalmer
 A locally led desert experience and guest house website. Safari conversion first, accommodation second, combined trips third.
 
+The owner selected the [Golden City design](docs/DESIGN_SYSTEM.md). Wanderlust Guest House lives at `/stay/` and Wanderlust Desert Safari at `/safaris/`. Both lead to the same booking request form at `/enquiry/` with the relevant journey selected.
+
 ## Run (PHP 8.3+)
 ```sh
 php tests/run.php
@@ -10,9 +12,10 @@ Open http://localhost:4173. No Composer or Node runtime needed. PHP requires PDO
 
 ## Browser QA (optional Node 22)
 ```sh
-npm install --no-save --package-lock=false playwright@1.56.1
+npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3
 npx playwright install chromium
 npm run qa
+node tests/public-quality.mjs
 ```
 Run the PHP server first. CI checks lint, domain logic, HTTP and screenshots at six widths.
 

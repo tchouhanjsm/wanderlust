@@ -41,16 +41,19 @@ try{
    await page.close();
   }
  }
- const menu=await browser.newPage({viewport:{width:390,height:844}});
- await menu.goto(root+'/');const toggle=menu.getByRole('button',{name:'Menu'});const nav=menu.locator('#primary-nav');
- await toggle.waitFor();assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await nav.isVisible(),false);
- await toggle.click();assert.equal(await nav.isVisible(),true);assert.equal(await toggle.getAttribute('aria-expanded'),'true');
- await menu.keyboard.press('Escape');assert.equal(await nav.isVisible(),false);assert.equal(await toggle.evaluate(el=>document.activeElement===el),true);
- await toggle.click();await nav.getByRole('link',{name:'Safaris',exact:true}).click();assert.match(menu.url(),/\/safaris\/$/);
- await menu.setViewportSize({width:1440,height:900});assert.equal(await nav.isVisible(),true);assert.equal(await toggle.isVisible(),false);
- await menu.close();
- const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:844}});
- await nojs.goto(root+'/');assert.equal(await nojs.locator('#primary-nav').isVisible(),true);assert.equal(await nojs.locator('.nav-toggle').isVisible(),false);assert.equal(await nojs.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await nojs.close();
+ for(const [width,javaScriptEnabled] of [[390,true],[320,false]]){
+  const page=await browser.newPage({javaScriptEnabled,viewport:{width,height:844}});
+  await page.goto(root+'/');
+  const nav=page.getByRole('navigation',{name:'Main navigation'});
+  await nav.getByRole('link',{name:'Rooms',exact:true}).click();
+  assert.equal(new URL(page.url()).pathname,'/stay/');
+  await nav.getByRole('link',{name:'Desert safari',exact:true}).click();
+  assert.equal(new URL(page.url()).pathname,'/safaris/');
+  await page.waitForLoadState();
+  await page.evaluate(()=>document.fonts.ready.then(()=>undefined));
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Safari page fits at ${width}px`);
+  await page.close();
+ }
  console.log('Audited '+results.length+' page/viewport combinations.');
 }finally{
  await writeFile('qa-artifacts/public-quality.json',JSON.stringify({results,failures},null,2));

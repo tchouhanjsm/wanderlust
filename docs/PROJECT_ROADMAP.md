@@ -3,9 +3,9 @@ Owner direction (2026-12-10): make the public website excellent and launch it fi
 
 | Phase | Deliverable | State |
 |---|---|---|
-| 1 | Nomad Club design and modular PHP public site (22 routes) | Merged; CI passed |
+| 1 | Modular PHP public site | Merged; the owner subsequently selected the Golden City theme |
 | 2 | Guest-first content, safari detail/comparison, navigation, photography structure | PR #3 merged; CI run 37 passed |
-| 3 | Authentic approved photographs, accommodation specifics, gallery, brand polish and visual QA | PR #5 merged; CI run 41 passed; actual approved assets and room specifics still needed |
+| 3 | Golden City homepage, Guest House and Desert Safari landing pages, approved photography, and verified room details | Golden City design selected and implemented locally. Approved photos and room specifics are pending |
 | 4 | Destination guides, useful FAQs where needed, SEO/AEO/GEO, accessibility and performance | PR #6 mobile navigation, automated accessibility/performance budgets, trust and recovery pages; translations deferred until approved |
 | 5 | Production host, verified contact/enquiry delivery, privacy/cancellation terms, redirects, indexing controls, launch review | PR #6 read-only preflight report; external owner/host acceptance pending |
 | Later | Private staff dashboard, room inventory, calendar, amendments, backups and advanced notification automation | Further development deferred; existing PR #2 merged into main |

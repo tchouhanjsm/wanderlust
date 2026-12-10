@@ -1,5 +1,7 @@
 # Developer architecture
-One PHP app, no framework, one Nomad Club brand. Keep the public document root strictly public/. No secret or database file belongs there.
+One PHP app serves the Wanderlust brand in the Golden City design. Keep the document root at `public/` and store secrets and databases outside it.
+
+The homepage links to the Guest House at `/stay/`, the Desert Safari catalogue at `/safaris/`, and the shared form at `/enquiry/` for combined trips. Both landing pages use `urlEnquiry()` with the relevant mode. Safari detail pages also pass the selected catalogue entry.
 
 ```
 app/
