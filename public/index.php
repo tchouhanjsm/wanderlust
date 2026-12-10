@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__).'/app/views.php';
+require_once dirname(__DIR__).'/app/booking.php';
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header('X-Robots-Tag: noindex, nofollow');
@@ -12,8 +13,36 @@ $routes=['/'=>['Guest house & desert safaris','Explore Jaisalmer accommodation a
 $detail=null;$slug='';
 foreach(catalogue() as $key=>$p){$routes['/safaris/'.$key.'/']=[$p[1],$p[3]];if($path==='/safaris/'.$key.'/'){$detail=$p;$slug=$key;}}
 if(!in_array($method,['GET','HEAD'],true)&&!($path==='/enquiry/'&&$method==='POST')){http_response_code(405);header('Allow: '.($path==='/enquiry/'?'GET, HEAD, POST':'GET, HEAD'));exit('Method not allowed');}
-$v=cleanInput($method==='POST'?$_POST:$_GET);$errors=[];$draft=null;
-if($path==='/enquiry/'&&$method==='POST'){header('Cache-Control: no-store');$errors=validateEnquiry($v,today());if(!$errors)$draft=enquiryDraft($v);else http_response_code(422);}
+$v=bookingFields($method==='POST'?$_POST:$_GET);$errors=[];$receipt=null;
+if($path==='/enquiry/'){
+ header('Cache-Control: no-store');
+ session_start(['cookie_httponly'=>true,'cookie_samesite'=>'Lax','cookie_secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off','use_strict_mode'=>true]);
+ $_SESSION['csrf']??=bin2hex(random_bytes(32));
+ if($method==='POST'){
+  if(!hash_equals($_SESSION['csrf'],$v['csrf'])){$errors[]='Your form session expired. Please try again.';http_response_code(403);}
+  else{
+   $errors=bookingErrors($v,today());
+   if($errors)http_response_code(422);
+   else{
+    $recent=array_filter($_SESSION['submissions']??[],fn($time)=>$time>time()-600);
+    if(count($recent)>=5&&!isset($recent[$v['nonce']])){$errors[]='Too many requests. Please try again later or contact us directly.';http_response_code(429);}
+    else{
+     try{$db=bookingDb();$record=bookingRecord($db,$v);}
+     catch(Throwable){$errors[]='We could not save your request. Please try again or contact us directly.';http_response_code(503);}
+     if(isset($record)){
+      $_SESSION['submissions']=$recent+[$v['nonce']=>time()];$_SESSION['receipt']=['reference'=>$record['reference']];
+      session_write_close();
+      try{notifyBooking($db,$record);}catch(Throwable){error_log('Booking notification processing failed: '.$record['reference']);}
+      header('Location: /enquiry/?received=1',true,303);exit;
+     }
+    }
+   }
+  }
+ }
+ if($method!=='POST'&&isset($_GET['received']))$receipt=$_SESSION['receipt']??null;
+ $v['csrf']=$_SESSION['csrf'];if(!preg_match('/^[a-f0-9]{32}$/D',$v['nonce']))$v['nonce']=bin2hex(random_bytes(16));
+ session_write_close();
+}
 if(!isset($routes[$path])){http_response_code(404);layoutStart('Page not found','Return to Wanderlust.',$path);intro('404','A little off the trail.','Return to the homepage to find your next journey.');echo '<div class="wrap section">';linkTo('/','Back to homepage','button');echo '</div>';layoutEnd();exit;}
 layoutStart($routes[$path][0],$routes[$path][1],$path);
 if($path==='/'){home();}
@@ -23,5 +52,5 @@ elseif($path==='/stay/'){intro('Stay','A home in the Golden City.','Enquire abou
 elseif($path==='/packages/'){intro('Stay + explore','Two worlds, one journey.','Arrange accommodation and desert travel together.');?><section class="wrap section local"><div><h2>One enquiry.<br>More possibilities.</h2><p>Tell us your stay dates and preferred safari. We will confirm what can be arranged.</p><?php linkTo(urlEnquiry('combined'),'Plan a combined journey','button'); ?></div><div><p><?php linkTo('/stay/','Explore accommodation','textlink'); ?></p><p><?php linkTo('/safaris/','Compare safaris','textlink'); ?></p></div></section><?php }
 elseif($path==='/tours/'){intro('Discover Jaisalmer','Beyond the dunes.','Ask about sightseeing, cultural tours and visits to desert villages.');?><section class="wrap section local"><div><h2>Travel your way.</h2><p>Discuss your interests, time and preferred itinerary with the local team.</p><?php linkTo(urlEnquiry('tour'),'Enquire about a tour','button'); ?></div><aside class="booking-panel"><h2>Prefer the desert?</h2><?php linkTo('/safaris/','Explore camel safaris','textlink'); ?></aside></section><?php }
 elseif($path==='/contact/'){intro('Contact','Let’s plan your journey.','Speak directly to Wanderlust about dates and preferences.');?><section class="wrap section local"><div><h2>Find Wanderlust.</h2><p>Artist Colony, near Sunset Point<br>Jaisalmer, Rajasthan 345001</p><p><?php linkTo('tel:'.CONTACT_PHONE,CONTACT_PHONE_DISPLAY,'textlink'); ?></p><p><?php linkTo('mailto:'.CONTACT_EMAIL,CONTACT_EMAIL,'textlink'); ?></p></div><?php linkTo('/enquiry/','Prepare an enquiry','button'); ?></section><?php }
-else {intro('Direct enquiries','Your journey starts here.','Choose your dates and travel preferences. No payment or booking confirmation at this stage.');enquiryForm($v,$errors,$draft);}
+else {intro('Direct enquiries','Your journey starts here.','Choose your dates and travel preferences. We confirm availability personally.');enquiryForm($v,$errors,$receipt);}
 layoutEnd();
