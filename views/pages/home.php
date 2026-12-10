@@ -12,13 +12,13 @@
 <section class="wrap retreat-welcome">
  <?php kicker('Welcome to Wanderlust'); ?>
  <h2>Discover the quiet beauty of the Thar.</h2>
- <p>An afternoon on camelback, dinner in the dunes, a night beneath the open sky. Explore Jaisalmer at your own pace.</p>
+ <p>From sunset rides to open-air overnight journeys, explore the desert at your own pace with our Jaisalmer-based team.</p>
  <?php linkTo('/about/','Meet Wanderlust','textlink'); ?>
 </section>
 <section class="retreat-plan" aria-label="Plan your dates"><?php finder(); ?></section>
 <?php nomadTrips(true); ?>
 <section class="retreat-band">
- <div class="wrap retreat-band-inner"><div><?php kicker('Find your safari'); ?><h2>How much time do you have?</h2><p>Compare sunset rides, open-air nights and private journeys, then choose an experience that fits your travel plans.</p></div><div class="actions"><?php linkTo('/safaris/#find-safari','Find my safari','button');linkTo('/safaris/#compare-heading','Compare journeys','textlink'); ?></div></div>
+ <div class="wrap retreat-band-inner"><div><?php kicker('Find your safari'); ?><h2>Not sure which safari to choose?</h2><p>Match your available time, travelling group and preferred experience.</p></div><div class="actions"><?php linkTo('/safaris/#find-safari','Find my safari','button');linkTo('/safaris/#compare-heading','Compare journeys','textlink'); ?></div></div>
 </section>
 <section class="wrap section study-stay retreat-spread">
  <?php editorialVisual('home/stay','city'); ?>
@@ -36,4 +36,4 @@
  <h2>Good to know.</h2>
  <?php foreach([['Where do we sleep on an overnight safari?','The published overnight itineraries describe sleeping outdoors on cots with bedding. Ask the team about weather arrangements.'],['Can I return to Jaisalmer on the same day?','The sunset safari returns to Jaisalmer in the evening, after dinner. Confirm the return time for your date.'],['Does an enquiry confirm my booking?','No. The team confirms availability, arrangements, rates and terms directly.']] as [$q,$a]): ?><details><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details><?php endforeach; ?>
 </section>
-<section class="retreat-band retreat-final"><div class="wrap retreat-band-inner"><div><h2>Make Jaisalmer your next journey.</h2><p>Share your dates and preferences with our team.</p></div><?php linkTo('/enquiry/','Plan your trip','button'); ?></div></section>
+<section class="retreat-band retreat-final"><div class="wrap retreat-band-inner"><div><h2>Let’s plan your visit.</h2><p>Share your dates and preferences with our team.</p></div><?php linkTo('/enquiry/','Plan your trip','button'); ?></div></section>

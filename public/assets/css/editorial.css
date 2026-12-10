@@ -10,7 +10,7 @@ body{background:var(--ivory);line-height:1.7}
 .button:hover{background:var(--clay);border-color:var(--clay);color:var(--paper)}
 .button.outline:hover{background:var(--sand);color:var(--ink)}
 .kicker{font-size:.74rem;letter-spacing:.14em;font-weight:600}
-.retreat-hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--ivory)}
+.retreat-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding-block:0;background:var(--ivory)}
 .panorama-visual{position:relative;width:100%;min-width:0;overflow:hidden;height:clamp(15rem,26vw,24rem);background:var(--sand)}
 .panorama-art,.panorama-visual .editorial-photo{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
 .panorama-caption{position:absolute;bottom:.7rem;right:.8rem;background:var(--ivory);color:var(--earth);padding:.25rem .65rem;font-size:.74rem}
@@ -26,8 +26,8 @@ body{background:var(--ivory);line-height:1.7}
 .retreat-hero-copy .button:hover,.retreat-band .button:hover{background:var(--clay);color:var(--paper);border-color:var(--clay)}
 .retreat-hero-copy .button.outline:hover{background:var(--sand);color:var(--ink);border-color:var(--primary)}
 .retreat-hero-copy a:focus-visible,.retreat-band a:focus-visible{outline-color:var(--clay)}
-.retreat-welcome{text-align:center;padding-block:clamp(2rem,4vw,3.5rem);max-width:56rem}
-.retreat-welcome h2{font-size:clamp(2.4rem,4.5vw,4.4rem);line-height:1.08;margin-bottom:1.1rem;font-weight:400}
+.retreat-welcome{text-align:center;padding-block:clamp(1.5rem,3vw,2.6rem) clamp(2rem,4vw,3.5rem);max-width:56rem}
+.retreat-welcome h2{font-size:var(--type-h2);line-height:1.08;margin-bottom:1.1rem;font-weight:400}
 .retreat-welcome p{margin-inline:auto;max-width:55ch}
 .retreat-welcome .textlink{margin-top:.65rem}
 .home-trips{border-top:1px solid var(--line);padding-top:clamp(2rem,4vw,3rem)}
@@ -51,11 +51,12 @@ body{background:var(--ivory);line-height:1.7}
 .retreat-band .actions{margin:0;flex-shrink:0}
 .retreat-band .textlink{color:var(--ink)}
 .retreat-spread{gap:clamp(2rem,6vw,6rem);padding-block:clamp(3rem,6vw,6rem);align-items:center}
-.retreat-spread h2{font-size:clamp(2.4rem,4.5vw,4.3rem);font-weight:400}
+.retreat-spread h2{font-size:var(--type-h2);font-weight:400}
 .retreat-spread p:not(.kicker){margin-top:1.1rem}
 .retreat-spread .nomad-poster{aspect-ratio:5/4}
 .retreat-spread.commercial-spread .nomad-poster{aspect-ratio:5/4}
 .retreat-plan .finder{background:var(--sand)}
+.retreat-plan .finder-inner{padding-block:1.5rem 1.8rem}
 .retreat-final .button{flex-shrink:0}
 .nomad-inner-hero h1,.intro h1,.room-hero h1{font-weight:400;letter-spacing:-.025em}
 .nomad-inner-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem)}
@@ -80,7 +81,7 @@ footer .brand{color:var(--paper)}
  .retreat-hero-copy .button{padding:.65rem .85rem;font-size:.9rem}
  .panorama-visual{height:clamp(10rem,43vw,14rem);min-height:0}
  .panorama-caption{font-size:.65rem}
- .retreat-welcome{padding-block:2.6rem}
+ .retreat-welcome{padding-block:1.5rem 2.4rem}
  .retreat-spread,.nomad-inner-hero{grid-template-columns:1fr;gap:1.3rem}
  .retreat-spread{padding-block:2.4rem}
  .retreat-spread h2{font-size:2.5rem}
@@ -115,3 +116,11 @@ footer .brand{color:var(--paper)}
 .panorama-caption{border-left:2px solid var(--gold)}
 .brand span{color:var(--clay)}
 footer .brand span{color:var(--sand)}
+
+/* Keep the first screen purposeful; legacy commercial-hero spacing must not leak in. */
+.retreat-hero.commercial-hero{padding-block:0;gap:0}
+.home-trips .study-catalogue article h3{margin-bottom:.5rem}
+.study-catalogue .trip-inclusions{font-size:.9rem!important}
+@media(min-width:1051px){.finder-inner{grid-template-columns:minmax(0,1fr);gap:.85rem}.finder-inner>div{display:flex;align-items:baseline;gap:1.15rem;flex-wrap:wrap}.finder-inner .kicker{margin:0}.finder form{display:flex;gap:.9rem}.finder form label{flex:1 1 10rem;min-width:0}.finder form [data-experience]{flex:2 1 16rem}.finder form label:has([name=guests]){flex:.45 1 5rem}.finder form button{flex:0 0 auto}}
+@media(min-width:651px) and (max-width:1050px){.finder form [data-experience]{grid-column:span 2}}
+@media(max-width:650px){.finder form label:has([name=mode]),.finder form [data-experience]{grid-column:1/-1}.finder form button{width:100%}.finder form label{font-size:.9rem}}
