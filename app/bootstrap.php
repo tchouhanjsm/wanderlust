@@ -11,4 +11,7 @@ require_once __DIR__.'/View/helpers.php';
 require_once __DIR__.'/View/layout.php';
 foreach(['poster','intro','finder','cross-sell','safari-catalogue','booking-form'] as $component)require_once dirname(__DIR__).'/views/components/'.$component.'.php';
 require_once __DIR__.'/Http/BookingController.php';
+require_once __DIR__.'/Services/reservations.php';
+require_once __DIR__.'/Services/staff-auth.php';
+require_once __DIR__.'/Http/StaffController.php';
 require_once __DIR__.'/Http/Router.php';
