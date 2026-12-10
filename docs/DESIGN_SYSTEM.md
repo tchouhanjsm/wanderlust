@@ -11,3 +11,6 @@ Japanese-inspired negative space, warm paper #F5F3ED, ink #292C26, moss #353C35,
 
 ## Selected identity — Nomad Club (supersedes Shizuka)
 Owner selected the retro adventure lifestyle direction. Wanderlust remains the public brand; Nomad Club is the internal design name. Clay #A44A31, forest #3E4B3D, sand #E8D3A8, parchment #F3E9D7, ink #3D392C. Bold italic serif wordmark, expressive typography, original travel-poster graphics, consistent numbered safari catalogue, clear enquiry controls. Prior concepts are retained in Git history, not public theme switches. No illustrative artwork implies real property photography.
+
+## Commercial evolution — Nomad Club
+Maintain clay/forest/parchment palette and square-edged editorial type. Two equal visual paths in the hero (primary forest Explore safaris, outline Discover rooms), finder directly after hero, curated signature journeys, asymmetric decision and city/desert spreads, trust and useful answers. Stable 16:10 product/room photo frames retain a clearly labelled illustration until approved assets are available. Room and safari details use reusable facts, timeline, gallery, contextual actions and readable request review; no intrusive mobile sticky overlay. Prefer local assets and native controls.

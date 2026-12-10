@@ -11,3 +11,6 @@ Owner direction (2026-12-10): make the public website excellent and launch it fi
 | Later | Private staff dashboard, room inventory, calendar, amendments, backups and advanced notification automation | Further development deferred; existing PR #2 merged into main |
 
 Keep the existing direct enquiry workflow functioning, without building more booking-system features. Only fix public contact/enquiry blockers necessary for launch. No channel manager or paid subscription requirement. Never merge or deploy without review. Do not invent property facts, prices, photos or policies.
+
+## Commercial refinement (owner brief supersedes earlier asset sequencing)
+PR #6 baseline: run 43 green, unmerged at start of PR #7. PR #7 is stacked on the PR #6 feature branch; review/merge #6 first and then retarget #7 to main if necessary. This batch implements safari matching, approved-only room catalogue/detail infrastructure, home and package flow, comparison and contextual enquiry review. Photography insertion is explicitly deferred to a later content phase, not a development gate. Real room facts, actual rates/policies, host profiles and guest stories remain approval dependencies before publication. Remaining engineering: review after screenshots and CI, refine any visual issues, independently verify live hosting and delivery, then further approved content and translations.
