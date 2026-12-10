@@ -16,7 +16,7 @@ function nomadTrips(bool $homepage=false): void {
      <div class="trip-top"><p class="study-meta"><?= e($p[2]) ?></p></div>
      <h3><?= e($p[1]) ?></h3><p><?= e($p[3]) ?></p>
      <p class="trip-inclusions"><?= $slug==='private-desert-safari'?'Route and timing by arrangement':e($f['night']) ?></p>
-     <a class="textlink" href="/safaris/<?= e($slug) ?>/" aria-label="View experience: <?= e($p[1]) ?>">Explore safari <span aria-hidden="true">→</span></a>
+     <a class="textlink" href="/safaris/<?= e($slug) ?>/" aria-label="Explore safari: <?= e($p[1]) ?>">Explore safari <span aria-hidden="true">→</span></a>
     </article>
    <?php endforeach; ?>
   </div>
