@@ -1,9 +1,13 @@
-# Roadmap
+# Website-first roadmap
+Owner direction (2026-12-10): make the public website excellent and launch it first. Defer reservation management until the site is running. Do not make public website delivery depend on staff booking software.
+
 | Phase | Deliverable | State |
 |---|---|---|
-| 1 | Editorial homepage, catalogue, enquiry, project records, QA | First PR / review |
-| 2 | Approved photography, room inventory and detail pages, private/tour catalogue, package journeys | Pending content |
-| 3 | Operational enquiry tracking, provider adapters, availability and optional payment | Pending business decisions |
-| 4 | Original destination guides, journal, author/guide information, verified policies, SEO/GEO/AEO | Pending |
-| 5 | Accessibility, performance, security, analytics and deployment acceptance | Pending |
-Gate each phase with evidence. Do not add routes solely for SEO. Prioritize visual QA and business truth over feature count.
+| 1 | Nomad Club design and modular PHP public site (22 routes) | Merged; CI passed |
+| 2 | Guest-first content, safari detail/comparison, navigation, photography structure | In progress |
+| 3 | Authentic approved photographs, accommodation specifics, gallery, brand polish and visual QA | Priority; assets needed |
+| 4 | Destination guides, useful FAQs where needed, SEO/AEO/GEO, accessibility and performance | Next |
+| 5 | Production host, verified contact/enquiry delivery, privacy/cancellation terms, redirects, indexing controls, launch review | Pre-launch |
+| Later | Private staff dashboard, room inventory, calendar, amendments, backups and advanced notification automation | Further development deferred; existing PR #2 merged into main |
+
+Keep the existing direct enquiry workflow functioning, without building more booking-system features. Only fix public contact/enquiry blockers necessary for launch. No channel manager or paid subscription requirement. Never merge or deploy without review. Do not invent property facts, prices, photos or policies.

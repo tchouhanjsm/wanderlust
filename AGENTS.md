@@ -9,3 +9,6 @@ Latest owner decision overrides earlier theme directions: Nomad Club is the sole
 
 ## Current architecture (supersedes older flat app paths)
 Read docs/ARCHITECTURE.md first. Register routes in app/Http/routes.php; one named template under views/pages/; shared UI in views/components/; domain data/validation in app/Domain/; tour and guide content in app/Content/; booking persistence and email/WhatsApp in app/Services/. Use public/assets/css/base.css, marketing.css, booking.css, responsive.css and public/assets/js/site.js. Do not duplicate routes, headers, forms, booking logic or catalogue data. Update docs and tests in every batch. Never expose app/, views/, storage/ or provider secrets publicly.
+
+## Current owner priority — website first (2026-12-10)
+Public-facing Nomad Club website is the only active development focus until launch: page completeness, authentic photography, responsive UI, navigation, concise content, SEO/AEO/GEO, accessibility and performance. Preserve direct enquiry; defer all staff reservation/inventory/calendar/dashboard expansions. PR #2 has since been merged into main; preserve its existing safeguards and tests but do not extend staff operations or make staff workspace configuration a prerequisite for website launch. Read the updated roadmap before selecting the next task.

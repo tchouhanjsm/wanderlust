@@ -5,3 +5,6 @@ Asset backlog: authorized landscape hero, actual dunes/camels/overnight cots, ea
 
 ## Bulk page expansion — 2026-12-10
 Operator source rechecked: https://wanderlustcamelsafari.com/ (published private safari, cultural sightseeing, desert village visits, transfers/excursions, address and accommodation arrangements). Added separate tour pages, about, arrival information, field guide and direct booking information. Planning guides are practical editorial guidance; no specific pickup, guaranteed itinerary, fare or room detail inferred. Privacy information describes the implemented data flow and remains a preview requiring operator approval of actual hosting/provider arrangements and retention. Cancellation/refund terms still unconfirmed; booking information does not invent a policy. All illustrations remain brand artwork, not actual photographs.
+
+## Website-first safari detail batch
+Operator source rechecked: https://wanderlustcamelsafari.com/ (2026-12-10). `app/Content/safari-facts.php` records published seasonal departure times, returns, riding, meals and outdoor cot arrangements, paraphrased with confirmation caveats. Private arrangements remain individually confirmed. `docs/PHOTO_ASSETS.md` defines image organization; real approved images have not yet been added. Reconfirm timings and accommodation specifics with operator before release.
