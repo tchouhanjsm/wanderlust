@@ -3,9 +3,9 @@ declare(strict_types=1);
 /** Original, abstract landscape graphics for development. Not property photography. */
 function nomadArtwork(string $kind='desert'): void {
  $palette=match($kind){
-  'night'=>['#384942','#d3c6a5','#c1b596','#869080','#626f60','#455347'],
-  'city'=>['#e3d7c1','#e9ddc7','#c8af87','#bba27e','#927d60','#716a55'],
-  default=>['#d7cab2','#e9dcc3','#d2b381','#c6a77d','#a28d70','#766d56']
+  'night'=>['#4a3726','#e9d8bc','#c79a52','#ab8560','#856343','#62472f'],
+  'city'=>['#e9d8bc','#f5e5c6','#d8b67e','#c79a52','#a17b50','#725336'],
+  default=>['#e1cba9','#f5e5c6','#d9b77f','#c79a52','#aa8151','#89633d']
  };
  ?>
  <svg class="poster-art" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

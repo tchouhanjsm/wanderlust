@@ -21,3 +21,6 @@ Evolve Nomad Club into a quiet, premium boutique-travel editorial identity inspi
 
 ## Final-stage priorities
 Verify actual main tree and CI artifacts after merge; do not infer deployment or successful visual rendering from PR status. Preserve the Serenity-inspired editorial design and complete the release checklist in docs/WEBSITE_LAUNCH.md. Use approved data/photos only and keep the production database outside release directories. Do not enable indexing or deploy without owner authorization. No extra features unless they resolve a genuine guest/launch blocker.
+
+## Current colour direction
+Owner approved Jaisalmer sandstone as the public palette, replacing the earlier olive/green direction. Keep the Serenity-inspired editorial layout and use shared palette tokens in base.css; do not reintroduce separate green overrides or theme switching. Keep error/status semantics and readable contrast. Staff workspace is out of scope.

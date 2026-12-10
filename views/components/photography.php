@@ -19,14 +19,14 @@ function panoramicHero(): void { ?>
  <div class="panorama-visual">
   <?php if(!photoMarkup('home/hero',true,'100vw')): ?>
   <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="panorama-art">
-   <rect width="1600" height="800" fill="#d8c6a8"/>
-   <circle cx="1195" cy="203" r="105" fill="#f5e3bb"/>
-   <path d="M0 407Q310 332 615 407T1220 386T1600 359V800H0Z" fill="#bca17e"/>
-   <path d="M0 496Q380 329 755 469T1600 400V800H0Z" fill="#a8825b"/>
-   <path d="M0 588Q360 408 792 590T1600 504V800H0Z" fill="#93724f"/>
-   <path d="M0 702Q400 507 870 695T1600 597V800H0Z" fill="#705c43"/>
-   <path d="M0 752Q400 557 870 745T1600 647" stroke="#c2a980" fill="none" stroke-width="2" opacity=".7"/>
-   <path d="M0 774Q400 579 870 767T1600 669" stroke="#c2a980" fill="none" stroke-width="2" opacity=".55"/>
+   <rect width="1600" height="800" fill="#e9d8bc"/>
+   <circle cx="1195" cy="203" r="105" fill="#f7e4b9"/>
+   <path d="M0 407Q310 332 615 407T1220 386T1600 359V800H0Z" fill="#d2b17e"/>
+   <path d="M0 496Q380 329 755 469T1600 400V800H0Z" fill="#c79a52"/>
+   <path d="M0 588Q360 408 792 590T1600 504V800H0Z" fill="#aa8050"/>
+   <path d="M0 702Q400 507 870 695T1600 597V800H0Z" fill="#8c6a43"/>
+   <path d="M0 752Q400 557 870 745T1600 647" stroke="#e0c28a" fill="none" stroke-width="2" opacity=".7"/>
+   <path d="M0 774Q400 579 870 767T1600 669" stroke="#e0c28a" fill="none" stroke-width="2" opacity=".55"/>
   </svg>
   <span class="panorama-caption">Original landscape illustration</span>
   <?php endif; ?>
