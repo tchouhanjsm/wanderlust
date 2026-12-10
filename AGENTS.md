@@ -18,3 +18,6 @@ Photography and room facts are not development blockers: complete responsive pre
 
 ## Current visual direction (owner-approved Serenity reference)
 Evolve Nomad Club into a quiet, premium boutique-travel editorial identity inspired by Hostinger Serenity Retreat, not a second theme or a builder migration. Preserve all commercial workflows and PHP structure. The editorial stylesheet is the shared final presentation layer; retain accessible responsive layouts, original labelled illustrations until approved photos arrive, and no external font dependency. Do not copy proprietary template code, assets or Bali content.
+
+## Final-stage priorities
+Verify actual main tree and CI artifacts after merge; do not infer deployment or successful visual rendering from PR status. Preserve the Serenity-inspired editorial design and complete the release checklist in docs/WEBSITE_LAUNCH.md. Use approved data/photos only and keep the production database outside release directories. Do not enable indexing or deploy without owner authorization. No extra features unless they resolve a genuine guest/launch blocker.
