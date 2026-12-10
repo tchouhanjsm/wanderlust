@@ -30,7 +30,7 @@ $db=null;unlink($dir.'/bookings.sqlite');rmdir($dir);putenv('WANDERLUST_DATA_DIR
 
 ob_start();nomadPoster('desert','Illustration');$poster=ob_get_clean();check(str_contains($poster,'poster-art'),'Nomad poster rendering');
 
-$routes=routes();check(count($routes)===22,'22 public routes');
+$routes=routes();check(count($routes)===24,'24 public routes');
 foreach($routes as $path=>$route)check(is_file(dirname(__DIR__).'/views/pages/'.$route['view'].'.php'),'Template exists: '.$path);
 foreach(footerLinks() as $path=>$label)check(isset($routes[$path]),'Footer route exists: '.$path);
 
@@ -41,3 +41,5 @@ require __DIR__.'/safety.php';
 check(array_keys(safariFacts())===array_keys(catalogue()),'Every safari has practical facts');
 
 require __DIR__.'/website.php';
+
+require __DIR__.'/content-launch.php';
