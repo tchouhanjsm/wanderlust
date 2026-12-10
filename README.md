@@ -46,3 +46,6 @@ Run `php bin/backup.php` from the project root to create a private, integrity-ch
 
 ## Website launch readiness
 See docs/PHOTO_ASSETS.md for approved responsive photography and docs/SEO_STRATEGY.md for explicit indexing controls. Default is non-indexed preview; /robots.txt and /sitemap.xml are served dynamically. Do not set WANDERLUST_ENABLE_INDEXING=1 before owner launch approval and a verified HTTPS canonical origin.
+
+## Public website quality gate
+Run `php bin/website-preflight.php` for a read-only JSON checklist of structural checks and missing owner/host approvals. `--strict` returns nonzero while any review/blocker remains; it does not approve production. CI additionally runs the all-route axe and static-resource budget audit. No new production package dependency.
