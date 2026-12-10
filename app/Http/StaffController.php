@@ -32,8 +32,12 @@ function staffDispatch(string $path,string $method): void {
     }
     try{$db=operationsDb();}catch(Throwable){http_response_code(503);staffRender('error',['message'=>'Booking storage unavailable. Contact the administrator.']);return;}
     if($path==='/staff/'){
-        if($method==='POST'){http_response_code(405);header('Allow: GET, HEAD');return;}
-        $status=staffString($_GET,'status',20);$query=trim(staffString($_GET,'q',120));
+        if($method==='POST'){
+            $_SESSION['staff_filter']=['status'=>staffString($_POST,'status',20),'query'=>trim(staffString($_POST,'q',120))];
+            staffRedirect('/staff/');
+        }
+        if(isset($_GET['reset']))unset($_SESSION['staff_filter']);
+        $status=$_SESSION['staff_filter']['status']??'';$query=$_SESSION['staff_filter']['query']??'';
         $page=max(1,min(10001,(int)staffString($_GET,'page',8)));
         $rows=reservationList($db,$status,$query,$page);$more=count($rows)>50;if($more)array_pop($rows);
         staffRender('dashboard',compact('rows','status','query','page','more'));return;
@@ -52,7 +56,10 @@ function staffDispatch(string $path,string $method): void {
             $errors=manualReservationErrors($v,today());
             if(!in_array($source,['phone','email','whatsapp','walk-in','other'],true))$errors[]='Choose a booking source.';
             if(!hash_equals($_SESSION['manual_nonce'],$v['nonce']))$errors[]='Form expired. Please reload.';
-            if(!$errors){$r=reservationCreateManual($db,$v,$source);unset($_SESSION['manual_nonce']);staffRedirect('/staff/booking/?ref='.rawurlencode($r['reference']));}
+            if(!$errors){
+                try{$r=reservationCreateManual($db,$v,$source);unset($_SESSION['manual_nonce']);staffRedirect('/staff/booking/?ref='.rawurlencode($r['reference']));}
+                catch(DomainException){$errors[]='This form was already used with different details. Reload and try again.';$_SESSION['manual_nonce']=bin2hex(random_bytes(16));}
+            }
             http_response_code(422);
         }
         $v['nonce']=$_SESSION['manual_nonce'];staffRender('new',compact('v','source','errors'));return;
