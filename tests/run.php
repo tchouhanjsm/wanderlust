@@ -39,3 +39,5 @@ require __DIR__.'/staff.php';
 require __DIR__.'/safety.php';
 
 check(array_keys(safariFacts())===array_keys(catalogue()),'Every safari has practical facts');
+
+require __DIR__.'/website.php';
