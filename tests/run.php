@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once dirname(__DIR__).'/app/views.php';
+require_once dirname(__DIR__).'/app/bootstrap.php';
 function check(bool $condition,string $message): void {if(!$condition){fwrite(STDERR,"FAIL: $message\n");exit(1);}echo "PASS: $message\n";}
 $v=cleanInput(['mode'=>'safari','experience'=>'overnight-camel-safari','start'=>'2027-01-02','guests'=>'2']);
 check(validateEnquiry($v,'2027-01-01')===[],'Valid safari');
@@ -13,7 +13,7 @@ check(str_starts_with(enquiryDraft($v)['href'],'mailto:'.CONTACT_EMAIL.'?'),'Pub
 check(str_contains(enquiryDraft($v)['message'],'Please confirm availability'),'No false confirmation');
 check(e('<script>')==='&lt;script&gt;','Escape dynamic input');
 
-require_once dirname(__DIR__).'/app/booking.php';
+
 $recordInput=bookingFields(array_replace($v,['name'=>'QA Traveller','email'=>'qa@example.invalid','nonce'=>str_repeat('a',32)]));
 check(bookingErrors($recordInput,'2027-01-01')===[],'Valid booking request');
 check(bookingErrors(array_replace($recordInput,['email'=>"bad\r\nBcc: other@example.invalid"]),'2027-01-01')!==[],'Reject header injection');
@@ -29,3 +29,7 @@ check($payload['type']==='template'&&count($payload['template']['components'][0]
 $db=null;unlink($dir.'/bookings.sqlite');rmdir($dir);putenv('WANDERLUST_DATA_DIR');
 
 ob_start();nomadPoster('desert','Illustration');$poster=ob_get_clean();check(str_contains($poster,'poster-art'),'Nomad poster rendering');
+
+$routes=routes();check(count($routes)===22,'22 public routes');
+foreach($routes as $path=>$route)check(is_file(dirname(__DIR__).'/views/pages/'.$route['view'].'.php'),'Template exists: '.$path);
+foreach(footerLinks() as $path=>$label)check(isset($routes[$path]),'Footer route exists: '.$path);

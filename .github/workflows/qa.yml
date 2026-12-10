@@ -15,7 +15,7 @@ jobs:
           php-version: '8.3'
           coverage: none
           extensions: pdo_sqlite, curl
-      - run: find app public tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: find app public tests views bin -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php tests/run.php
       - uses: actions/setup-node@v4
         with:

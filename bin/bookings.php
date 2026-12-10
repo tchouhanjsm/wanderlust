@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
-require_once dirname(__DIR__).'/app/booking.php';
+require_once dirname(__DIR__).'/app/bootstrap.php';
 $db=bookingDb();
 if(isset($argv[1])){
  $s=$db->prepare('SELECT reference,created_at,details,email_state,whatsapp_state FROM bookings WHERE reference=?');$s->execute([$argv[1]]);

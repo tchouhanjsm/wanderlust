@@ -1,0 +1,3 @@
+<?php
+declare(strict_types=1);
+function nomadTrips(bool $homepage=false): void { ?><section class="wrap section nomad-trips" id="journeys"><?php if($homepage): ?><div class="study-heading"><?php kicker('01 / Into the Thar'); ?><h2>Journeys worth taking.</h2><p>Choose the time you want to spend in the desert.</p></div><?php endif; ?><div class="study-catalogue"><?php $i=0;foreach(catalogue() as $slug=>$p): $i++; ?><article><div class="trip-top"><span class="trip-number"><?= str_pad((string)$i,2,'0',STR_PAD_LEFT) ?></span><p class="study-meta"><?= e($p[2]) ?></p></div><h3><?= e($p[1]) ?></h3><p><?= e($p[3]) ?></p><?php linkTo('/safaris/'.$slug.'/','View experience','textlink'); ?></article><?php endforeach; ?></div></section><?php }
