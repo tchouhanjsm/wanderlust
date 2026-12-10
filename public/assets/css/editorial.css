@@ -18,7 +18,7 @@ body{background:var(--ivory);line-height:1.7}
 .retreat-hero-copy{pointer-events:auto;max-width:min(100%,36rem);background:var(--deep);color:var(--paper);padding:clamp(2rem,4.5vw,4rem)}
 .retreat-hero-copy .kicker{color:var(--sand)}
 .retreat-hero-copy h1{font-size:clamp(3rem,5.5vw,5.8rem);font-weight:400;line-height:1.03;letter-spacing:-.04em;text-wrap:initial}
- .retreat-hero-copy h1 em{color:var(--gold);font-weight:400}
+.retreat-hero-copy h1 em{color:var(--gold);font-weight:400}
 .retreat-hero-copy p:not(.kicker){font-size:1.08rem;max-width:40ch;margin-top:1.3rem}
 .retreat-hero-copy .button,.retreat-band .button{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .retreat-hero-copy .button.outline{background:transparent;color:var(--paper);border-color:var(--sand)}
@@ -110,5 +110,6 @@ footer .brand{color:var(--paper)}
 
 /* Warm sandstone identity: gold and lighter clay are decorative accents only. */
 .retreat-band .button{border-color:var(--paper)}
+.panorama-caption{border-left:3px solid var(--clay-accent)}
 .brand span{color:var(--clay)}
 footer .brand span{color:var(--gold)}
