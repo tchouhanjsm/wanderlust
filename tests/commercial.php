@@ -17,6 +17,7 @@ $fixture['approved']=true;
 check(validateRoom('fixture',$fixture)!==null,'Complete approved room schema accepted');
 check(validateRoom('../fixture',$fixture)===null,'Unsafe room slug rejected');
 check(validateRoom('fixture',array_replace($fixture,['occupancy'=>0]))===null,'Invalid occupancy rejected');
+check(validateRoom('fixture',array_replace($fixture,['description'=>chr(255)]))===null,'Reject malformed UTF-8 room content');
 ob_start();roomCard('fixture',$fixture);$card=ob_get_clean();check(str_contains($card,'room-visual')&&str_contains($card,'Private QA fixture'),'Room card supports validated fixture');
 check(!isset(routes()['/stay/fixture/']),'Test fixture cannot become a public route');
 ob_start();roomCatalogue();$stay=ob_get_clean();check(!str_contains($stay,'Private QA fixture'),'No fixture published');

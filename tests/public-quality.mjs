@@ -47,7 +47,7 @@ try{
  await toggle.waitFor();assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await nav.isVisible(),false);
  await toggle.click();assert.equal(await nav.isVisible(),true);assert.equal(await toggle.getAttribute('aria-expanded'),'true');
  await menu.keyboard.press('Escape');assert.equal(await nav.isVisible(),false);assert.equal(await toggle.evaluate(el=>document.activeElement===el),true);
- await toggle.click();await nav.getByRole('link',{name:'Safaris',exact:true}).click();assert.match(menu.url(),/\/safaris\/$/);
+ await toggle.click();await nav.getByRole('link',{name:'Safari',exact:true}).click();assert.match(menu.url(),/\/safaris\/$/);
  await menu.setViewportSize({width:1440,height:900});assert.equal(await nav.isVisible(),true);assert.equal(await toggle.isVisible(),false);
  await menu.close();
  const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:844}});

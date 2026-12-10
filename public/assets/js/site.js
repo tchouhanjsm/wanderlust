@@ -1,10 +1,14 @@
 document.querySelectorAll('[data-journey]').forEach(form=>{
  const f=form.elements,mode=f.mode,end=f.end,start=f.start;let previous=mode.value;
+ const dates={stay:['stay','combined'].includes(previous)?start.value:'',safari:previous==='safari'?start.value:(f.safari_date?.value||''),tour:previous==='tour'?start.value:''};
+ const dateKey=value=>['stay','combined'].includes(value)?'stay':value;
  function sync(){
   const stay=['stay','combined'].includes(mode.value),safari=['safari','combined'].includes(mode.value),combined=mode.value==='combined';
-  if(f.safari_date&&previous!==mode.value){
-   if(previous==='safari'&&combined){if(!f.safari_date.value)f.safari_date.value=start.value;start.value='';}
-   else if(previous==='combined'&&mode.value==='safari'){start.value=f.safari_date.value;}
+  if(previous!==mode.value){
+   dates[dateKey(previous)]=start.value;
+   if(previous==='combined'&&f.safari_date)dates.safari=f.safari_date.value;
+   if(combined&&f.safari_date)f.safari_date.value=dates.safari;
+   start.value=dates[dateKey(mode.value)]||'';
   }
   previous=mode.value;
   for(const [selector,show] of [['[data-end]',stay],['[data-experience]',safari],['[data-combined]',combined]]){
@@ -14,7 +18,7 @@ document.querySelectorAll('[data-journey]').forEach(form=>{
   if(startLabel)startLabel.textContent=stay?(combined?'First accommodation arrival':'Arrival date'):'Departure date';
   if(endLabel)endLabel.textContent=combined?'Final accommodation checkout':'Checkout date';
   let next=start.min;
-  if(start.value){const date=new Date(start.value+'T00:00:00Z');date.setUTCDate(date.getUTCDate()+1);next=date.toISOString().slice(0,10);}
+  if(/^\d{4}-\d{2}-\d{2}$/.test(start.value)){const date=new Date(start.value+'T00:00:00Z');if(!Number.isNaN(date.getTime())){date.setUTCDate(date.getUTCDate()+1);next=date.toISOString().slice(0,10);}}
   end.min=next;end.required=stay&&form.method.toLowerCase()==='post';
  }
  mode.addEventListener('change',sync);start.addEventListener('input',sync);sync();

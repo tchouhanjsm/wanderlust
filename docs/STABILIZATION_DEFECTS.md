@@ -14,3 +14,6 @@ Baseline: main ebcff0a (tree identical to PR #10 tested head 2816c18); PR #11 op
 | External gates | Photo registry and room registry empty; no approved hosting or policy evidence | Not defects; intentional content/preview limitations | Owner supplies factual content and authorization; staging host operator verifies config/delivery |
 
 Actual test status is recorded in DEVELOPMENT_LOG and PR checks. No fabricated data or production changes.
+
+## Follow-up after merged PR #12
+Run 64 completed all QA successfully. Main f00ae33 tree matches tested head 2eea7ee. Source review identified D08: homepage/package finder lacks a separate safari departure field; changing journey mode can relabel the existing date as a different event. Enquiry mode switching also preserves a stale safari date and loses previously entered accommodation arrival on repeated switches. Correct using separate in-memory arrival/departure context and an optional combined safari date in the finder. Regression: switch safari → combined → safari → combined, edit departure, preserve arrival separately, and verify GET handoff. No data schema changes.

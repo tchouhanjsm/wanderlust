@@ -55,6 +55,7 @@ jobs:
           kill "$QA_PID"
           wait "$QA_PID" || true
           rmdir "$QA_UNSAFE"
+          node tests/content-browser.mjs
           node tests/public-quality.mjs
           WANDERLUST_ENABLE_INDEXING=1 WANDERLUST_CANONICAL_ORIGIN=https://wanderlust.example php -S 127.0.0.1:4174 -t public public/router.php > seo-server.log 2>&1 &
           for i in {1..20}; do curl --fail --silent http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done

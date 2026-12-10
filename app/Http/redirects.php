@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /** Only explicitly reviewed legacy aliases; do not invent old WordPress URLs. */
-function legacyRedirects(): array {return ['/index.php'=>'/'];}
+function legacyRedirects(): array {return ['/index.php'=>'/','/blog'=>'/guide/','/blog/'=>'/guide/'];}
 
 /** Resolve safe, local redirects for GET/HEAD only. Preserve query on known public routes. */
 function publicRedirect(string $rawPath,string $query,string $method): ?string {

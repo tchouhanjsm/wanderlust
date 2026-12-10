@@ -30,8 +30,9 @@ $db=null;unlink($dir.'/bookings.sqlite');rmdir($dir);putenv('WANDERLUST_DATA_DIR
 
 ob_start();nomadPoster('desert','Illustration');$poster=ob_get_clean();check(str_contains($poster,'poster-art'),'Nomad poster rendering');
 
-$routes=routes();check(count($routes)===24+count(approvedRooms()),'Base public routes plus approved rooms');
+$routes=routes();check(count($routes)===26+count(approvedRooms()),'Base public routes plus approved rooms');
 foreach($routes as $path=>$route)check(is_file(dirname(__DIR__).'/views/pages/'.$route['view'].'.php'),'Template exists: '.$path);
+check(array_values(mainNavigation())===['About us','Stay','Food','Safari','Tours','Blog','Contact us'],'Exact owner-requested primary navigation');
 foreach(footerLinks() as $path=>$label)check(isset($routes[$path]),'Footer route exists: '.$path);
 
 require __DIR__.'/staff.php';
