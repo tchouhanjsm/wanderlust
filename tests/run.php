@@ -35,3 +35,5 @@ foreach($routes as $path=>$route)check(is_file(dirname(__DIR__).'/views/pages/'.
 foreach(footerLinks() as $path=>$label)check(isset($routes[$path]),'Footer route exists: '.$path);
 
 require __DIR__.'/staff.php';
+
+require __DIR__.'/safety.php';
