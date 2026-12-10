@@ -1,10 +1,10 @@
-@media(max-width:1050px){.wrap{width:calc(100% - 3rem)}.masthead-inner{flex-wrap:wrap;gap:.65rem}.masthead nav{order:3;width:100%;border-top:1px solid var(--line);justify-content:space-between}.finder-inner{grid-template-columns:1fr;gap:1rem}.finder form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.footer-grid{grid-template-columns:1fr 1fr}.nomad-copy h1{font-size:clamp(3.2rem,8vw,6rem)}}
-@media(max-width:650px){.wrap{width:calc(100% - 2rem)}.masthead-inner{min-height:0;padding:12px 0}.brand{font-size:1.95rem}.brand small{font-size:.49rem;letter-spacing:.09em}.nav-cta{font-size:.75rem;padding:.65rem;min-height:44px}.masthead nav{gap:.3rem}.masthead nav a{font-size:.82rem}.nomad-hero,.nomad-inner-hero,.study-catalogue,.study-stay,.local,.detail,.enquiry-grid,.footer-grid{grid-template-columns:1fr}.nomad-hero{padding:2.2rem 0;gap:1.7rem}.nomad-copy h1{font-size:clamp(3.5rem,12.5vw,5.5rem)}.nomad-poster{aspect-ratio:5/4}.nomad-inner-hero{gap:1rem;padding-block:2rem}.nomad-inner-hero h1{font-size:clamp(3rem,10vw,5rem)}.nomad-inner-hero .nomad-poster{aspect-ratio:16/9}.nomad-ribbon .wrap{gap:.5rem 1rem}.study-actions,.actions{gap:.65rem 1rem}.finder form{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.finder form [data-experience],.finder form button{grid-column:1/-1}.study-catalogue{gap:.8rem}.study-catalogue article:last-child:nth-child(odd){grid-column:auto}.study-stay .nomad-poster{aspect-ratio:16/9}.cross{display:grid;gap:1rem}.booking-panel{position:static}.footer-grid{gap:1.25rem}.section{padding-block:2.8rem}}
+@media(max-width:1050px){.wrap{width:calc(100% - 3rem)}.masthead-inner{flex-wrap:wrap;gap:.65rem}.masthead nav{order:3;width:100%;border-top:1px solid var(--line);justify-content:space-between}.finder-inner{grid-template-columns:1fr;gap:1rem}.finder form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.footer-grid{grid-template-columns:1fr 1fr}.nomad-copy h1{font-size:clamp(3rem,6.9vw,5.7rem)}}
+@media(max-width:650px){.wrap{width:calc(100% - 2rem)}.masthead-inner{min-height:0;padding:12px 0}.brand{font-size:1.95rem}.brand small{font-size:.49rem;letter-spacing:.09em}.nav-cta{font-size:.75rem;padding:.65rem;min-height:44px}.masthead nav{gap:.3rem}.masthead nav a{font-size:.92rem}.nomad-hero,.nomad-inner-hero,.study-catalogue,.study-stay,.local,.detail,.enquiry-grid,.footer-grid{grid-template-columns:1fr}.nomad-hero{padding:2.2rem 0;gap:1.7rem}.nomad-poster{aspect-ratio:5/4}.nomad-inner-hero{gap:1rem;padding-block:2rem}.nomad-inner-hero .nomad-poster{aspect-ratio:16/9}.nomad-ribbon .wrap{gap:.5rem 1rem}.study-actions,.actions{gap:.65rem 1rem}.finder form{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.finder form [data-experience],.finder form button{grid-column:1/-1}.study-catalogue{gap:.8rem}.study-catalogue article:last-child:nth-child(odd){grid-column:auto}.study-stay .nomad-poster{aspect-ratio:16/9}.cross{display:grid;gap:1rem}.booking-panel{position:static}.footer-grid{gap:1.25rem}.section{padding-block:2.1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 @media(max-width:900px){.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.info-grid{grid-template-columns:1fr}.guide-strip{display:grid}.choice-grid{gap:.5rem}}
 
-@media(max-width:650px){.nomad-hero{padding-block:1.7rem;gap:1.35rem}.nomad-copy h1{font-size:clamp(3.15rem,11vw,5rem)}.nomad-copy p:not(.kicker){margin-top:1rem;font-size:1rem}.nomad-copy .study-actions{margin-top:1rem}.nomad-inner-hero h1,.intro h1{font-size:clamp(2.4rem,8.5vw,4.2rem)}.nomad-trips,.comparison,.study-stay,.detail{padding-block:2rem}.nomad-inner-hero{padding-block:1.6rem}}
+@media(max-width:650px){.nomad-hero{padding-block:1.7rem;gap:1.35rem}.nomad-copy h1{font-size:clamp(3rem,10.3vw,4.3rem)}.nomad-copy p:not(.kicker){margin-top:1rem;font-size:1.05rem}.nomad-copy .study-actions{margin-top:1rem}.nomad-inner-hero h1,.intro h1{font-size:clamp(2.35rem,7.5vw,3.65rem)}.nomad-trips,.comparison,.study-stay,.detail{padding-block:2rem}.nomad-inner-hero{padding-block:1.6rem}}
 
 @media(max-width:650px){
  .masthead-inner{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.45rem;align-items:center}
@@ -17,3 +17,12 @@
  .masthead nav a:last-child{border-bottom:0}
 }
 @media(max-width:350px){.masthead-inner .brand small{display:none}.masthead-inner .nav-cta{font-size:.7rem}}
+
+@media(max-width:650px){
+ .commercial-hero .study-actions .button{font-size:.91rem;padding:.7rem .9rem}
+ .decision-form select,.decision-form input,.finder select,.finder input,.enquiry-grid input,.enquiry-grid select,.enquiry-grid textarea{font-size:1rem}
+ .decision-form label,.finder label,.enquiry-grid label{font-size:.94rem}
+ .finder-inner{padding-block:1.3rem}
+ .finder h2{font-size:1.85rem}
+ .intro{padding-block:1.5rem}
+}
