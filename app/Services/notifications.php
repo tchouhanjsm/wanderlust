@@ -9,7 +9,7 @@ function sendBookingEmail(array $record): string {
  return @mail($to,'Wanderlust booking request '.$record['reference'],notificationMessage($record),['From'=>$from,'Reply-To'=>$record['details']['email'],'Content-Type'=>'text/plain; charset=UTF-8'])?'accepted':'failed';
 }
 function whatsappPayload(array $record,string $to,string $template,string $language): array {
- $v=$record['details'];return ['messaging_product'=>'whatsapp','to'=>$to,'type'=>'template','template'=>['name'=>$template,'language'=>['code'=>$language],'components'=>[['type'=>'body','parameters'=>array_map(fn($t)=>['type'=>'text','text'=>$t],[$record['reference'],$v['mode'],$v['start'],(string)$v['guests']])]]]];
+ $v=$record['details'];return ['messaging_product'=>'whatsapp','to'=>$to,'type'=>'template','template'=>['name'=>$template,'language'=>['code'=>$language],'components'=>[['type'=>'body','parameters'=>array_map(fn($t)=>['type'=>'text','text'=>$t],[$record['reference'],$v['mode'],($v['mode']==='combined'&&!empty($v['safari_date'])?$v['start'].' to '.$v['end'].'; safari '.$v['safari_date']:$v['start']),(string)$v['guests']])]]]];
 }
 function sendBookingWhatsApp(array $record): string {
  $token=getenv('WA_ACCESS_TOKEN')?:'';$id=getenv('WA_PHONE_NUMBER_ID')?:'';$to=getenv('WA_STAFF_RECIPIENT')?:'';$template=getenv('WA_BOOKING_TEMPLATE')?:'';$lang=getenv('WA_TEMPLATE_LANGUAGE')?:'en';$version=getenv('WA_GRAPH_VERSION')?:'';

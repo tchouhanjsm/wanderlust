@@ -53,7 +53,10 @@ function recommendationDetail(string $slug,array $input): string {
 }
 function recommendationEnquiry(string $slug,array $input,string $mode='safari'): string {
  if(!isset(catalogue()[$slug]))throw new InvalidArgumentException('Unknown safari');
- $query=['mode'=>$mode==='combined'?'combined':'safari','experience'=>$slug]+tripContext($input);$note=recommendationNote($input);
+ $query=['mode'=>$mode==='combined'?'combined':'safari','experience'=>$slug]+tripContext($input);
+ // A finder date is a safari departure, never an assumed hotel arrival.
+ if($mode==='combined'&&isset($query['start'])){$query['safari_date']=$query['start'];unset($query['start'],$query['end']);}
+ $note=recommendationNote($input);
  if($note!=='')$query['notes']=$note;
  return '/enquiry/?'.http_build_query($query,'','&',PHP_QUERY_RFC3986);
 }

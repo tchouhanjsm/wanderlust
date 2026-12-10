@@ -21,3 +21,13 @@ This is a PHP website release, not a database installation or a migration into H
 - Set WANDERLUST_CANONICAL_ORIGIN to the verified production HTTPS origin; enable WANDERLUST_ENABLE_INDEXING=1 only after launch approval. Verify `php bin/website-smoke.php https://PRODUCTION-HOST live`; ensure actual production hostname and canonical agree. No automatic indexing or deployment in CI.
 - Submit sitemap in Search Console after successful cutover. Review real 404s and redirects and test live delivery separately. Measure Core Web Vitals with real traffic; local CI budgets are not field measurements.
 - If verification fails, disable indexing and restore the previous document-root target; keep the persistent database untouched. Do not restore an old database unless explicitly required by a tested recovery procedure.
+
+## Production approval record
+Default preflight is preview engineering readiness: missing content/configuration/manual acceptance is visible but does not fail development. `--production` (legacy `--strict` alias) requires every check to pass. Run preview preflight to obtain release_fingerprint. Create a private 0600 JSON record in a 0700 directory outside all releases and document roots; set WANDERLUST_LAUNCH_APPROVALS to its path. Example structure (not approvals):
+
+```json
+{"origin":"https://YOUR-APPROVED-HOST","release_fingerprint":"COPY-FROM-PREFLIGHT","approvals":{"room_information":{"approved":false,"approved_by":"","approved_at":"","evidence":""}}}
+```
+Repeat for policy_approval, legacy_urls, hosting_and_delivery, visual_and_accessibility_acceptance and launch_authorization. Only the operator records true after the relevant work is accepted; use ISO 8601 timestamp with offset (e.g. 2026-12-10T12:00:00+05:30) and specific evidence reference. Never commit the file or put guest information or secrets in evidence. Re-approve changed releases/origins. These are trusted local attestations, not cryptographic proof or substitute for host verification. CLI does not turn on indexing, send messages or write bookings. Before cutover, run production preflight with actual persistent storage, provider configuration, approved content and signed-off evidence. Production may pass with indexing off; only enable after authorization.
+
+Host smoke additionally verifies actual HTTP session persistence (same CSRF, new nonce), HttpOnly and SameSite=Lax; Secure and HSTS are required on HTTPS. Loopback HTTP is QA only. Inspect PHP error logging and filesystem ownership under the actual web user, run backup/restore drill and controlled delivery before recording hosting approval. The CLI does not establish these by itself.

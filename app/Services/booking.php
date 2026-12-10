@@ -41,6 +41,11 @@ function bookingRecord(PDO $db,array $v): array {
  $details=array_intersect_key($v,array_flip(['mode','experience','start','end','guests','name','email','phone','notes']));
  if(!in_array($v['mode'],['stay','combined'],true))$details['end']='';
  if(!in_array($v['mode'],['safari','combined'],true))$details['experience']='flexible';
+ // Optional combined fields are appended only when meaningful; legacy records and exact replay stay byte-compatible.
+ if($v['mode']==='combined'){
+  if(($v['safari_date']??'')!=='')$details['safari_date']=$v['safari_date'];
+  if(($v['stay_position']??'flexible')!=='flexible')$details['stay_position']=$v['stay_position'];
+ }
  $ref='WL-'.strtoupper(bin2hex(random_bytes(8)));
  $s=$db->prepare('INSERT OR IGNORE INTO bookings(reference,nonce,created_at,details) VALUES(?,?,?,?)');$s->execute([$ref,$v['nonce'],gmdate('c'),json_encode($details,JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE)]);
  if($s->rowCount()===1)return ['reference'=>$ref,'details'=>$details,'new'=>true];

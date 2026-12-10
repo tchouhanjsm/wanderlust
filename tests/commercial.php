@@ -9,7 +9,7 @@ check(safariRecommendation(['privacy'=>'private'])['matches']===['private-desert
 check(safariRecommendation(['group'=>'family'])['consult'],'Family suitability confirmation');
 check(safariPreferences(['time'=>['bad'],'privacy'=>'<script>'])['time']==='any','Malformed preference safely defaults');
 $link=recommendationEnquiry('overnight-camel-safari',['group'=>'family','start'=>'2099-01-02','guests'=>'3'],'combined');
-check(str_contains($link,'mode=combined')&&str_contains($link,'start=2099-01-02')&&str_contains($link,'guests=3')&&str_contains($link,'experience=overnight-camel-safari'),'Preserve product, date and guests in combined enquiry');
+check(str_contains($link,'mode=combined')&&str_contains($link,'safari_date=2099-01-02')&&!str_contains($link,'start=')&&str_contains($link,'guests=3')&&str_contains($link,'experience=overnight-camel-safari'),'Preserve product, date and guests in combined enquiry');
 check(tripContext(['start'=>'not-a-date','end'=>'2099-01-01','guests'=>'31'])===[],'Invalid trip context rejected');
 $fixture=['approved'=>false,'name'=>'Private QA fixture','description'=>'Fixture only, never published.','beds'=>'Fixture beds','bathroom'=>'Fixture bath','check_in'=>'Fixture check-in','check_out'=>'Fixture check-out','policies'=>'Fixture policy','occupancy'=>2,'amenities'=>['Fixture amenity'],'size'=>'Fixture size','seasonal_pricing'=>'Fixture pricing'];
 check(validateRoom('fixture',$fixture)===null,'Unapproved rooms rejected');

@@ -22,9 +22,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox
       - run: |
           export WANDERLUST_ENABLE_INDEXING=0
+          # No real provider credentials or public handoff number in test servers.
+          unset WANDERLUST_MAIL_FROM WA_ACCESS_TOKEN WA_PUBLIC_CHAT_NUMBER
           unset WANDERLUST_CANONICAL_ORIGIN
           export WANDERLUST_STAFF_USER=qa-staff
           export QA_STAFF_PASSWORD=$(openssl rand -hex 20)
@@ -33,6 +35,26 @@ jobs:
           php -S 127.0.0.1:4173 -t public public/router.php > php-server.log 2>&1 &
           for i in {1..20}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           npm run qa
+          for engine in chromium firefox; do
+            QA_DATA=$(mktemp -d)
+            WANDERLUST_DATA_DIR="$QA_DATA" php -S 127.0.0.1:4175 -t public public/router.php > "stabilization-$engine.log" 2>&1 &
+            QA_PID=$!
+            for i in {1..20}; do curl --fail --silent http://127.0.0.1:4175/ >/dev/null && break; sleep 1; done
+            node tests/stabilization-browser.mjs "$engine" http://127.0.0.1:4175 || { kill "$QA_PID"; exit 1; }
+            kill "$QA_PID"
+            wait "$QA_PID" || true
+            rm -rf "$QA_DATA"
+          done
+          QA_UNSAFE=$(mktemp -d)
+          chmod 0755 "$QA_UNSAFE"
+          WANDERLUST_DATA_DIR="$QA_UNSAFE" php -S 127.0.0.1:4176 -t public public/router.php > stabilization-storage.log 2>&1 &
+          QA_PID=$!
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:4176/ >/dev/null && break; sleep 1; done
+          node tests/storage-recovery.mjs http://127.0.0.1:4176 || { kill "$QA_PID"; exit 1; }
+          test ! -e "$QA_UNSAFE/bookings.sqlite"
+          kill "$QA_PID"
+          wait "$QA_PID" || true
+          rmdir "$QA_UNSAFE"
           node tests/public-quality.mjs
           WANDERLUST_ENABLE_INDEXING=1 WANDERLUST_CANONICAL_ORIGIN=https://wanderlust.example php -S 127.0.0.1:4174 -t public public/router.php > seo-server.log 2>&1 &
           for i in {1..20}; do curl --fail --silent http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
@@ -64,4 +86,5 @@ jobs:
           path: |
             php-server.log
             seo-server.log
+            stabilization-*.log
           if-no-files-found: warn

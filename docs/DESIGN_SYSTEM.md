@@ -23,7 +23,7 @@ The owner selected the Hostinger Serenity Retreat reference (https://www.hosting
 
 Consolidated follow-up: use Iowan Old Style/Baskerville/Palatino local serif fallbacks; original muted panoramic desert, night and city artwork across all existing image frames, not the previous saturated posters. Test both primary commercial actions within the first viewport across the six supported widths. PR #8 is the single selected implementation; no separate theme variants.
 
-## Jaisalmer sandstone — current palette (owner-approved)
+## Historical Jaisalmer sandstone palette (superseded by Suna)
 Retain the Serenity-inspired layout and typography; replace the olive/green public brand palette with warm desert stone. Single public palette declaration in base.css: ivory #FAF6EF, paper #FFFDF8, ink #30251C, earth #685039, border #D8C8B0, dune #E9D8BC, primary sandstone #8C6A43, deep desert brown #4A3726, honey gold #C79A52, clay accent #B86B43, accessible clay hover #965431. Primary buttons use sandstone and paper text (4.85:1 contrast); hover uses darker clay (5.72:1). Deep brown is used for hero, dark bands and footer; gold only as a decorative accent or large text on dark brown. Use the same tones in original illustration and favicon artwork. Staff workspace remains separate. No new fonts, layout changes or photos.
 
 ## Suna (砂) — selected public direction

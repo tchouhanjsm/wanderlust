@@ -1,10 +1,23 @@
 document.querySelectorAll('[data-journey]').forEach(form=>{
- const mode=form.elements.mode, end=form.elements.end, start=form.elements.start;
- function sync(){const stay=['stay','combined'].includes(mode.value), safari=['safari','combined'].includes(mode.value);
- for(const [selector,show] of [['[data-end]',stay],['[data-experience]',safari]]){const label=form.querySelector(selector);label.hidden=!show;label.querySelector('input,select').disabled=!show;}
- end.min=start.value||start.min;end.required=stay&&form.method.toLowerCase()==='post';
+ const f=form.elements,mode=f.mode,end=f.end,start=f.start;let previous=mode.value;
+ function sync(){
+  const stay=['stay','combined'].includes(mode.value),safari=['safari','combined'].includes(mode.value),combined=mode.value==='combined';
+  if(f.safari_date&&previous!==mode.value){
+   if(previous==='safari'&&combined){if(!f.safari_date.value)f.safari_date.value=start.value;start.value='';}
+   else if(previous==='combined'&&mode.value==='safari'){start.value=f.safari_date.value;}
+  }
+  previous=mode.value;
+  for(const [selector,show] of [['[data-end]',stay],['[data-experience]',safari],['[data-combined]',combined]]){
+   const field=form.querySelector(selector);if(!field)continue;field.hidden=!show;field.querySelectorAll('input,select').forEach(input=>input.disabled=!show);
+  }
+  const startLabel=form.querySelector('[data-start-label]'),endLabel=form.querySelector('[data-end-label]');
+  if(startLabel)startLabel.textContent=stay?(combined?'First accommodation arrival':'Arrival date'):'Departure date';
+  if(endLabel)endLabel.textContent=combined?'Final accommodation checkout':'Checkout date';
+  let next=start.min;
+  if(start.value){const date=new Date(start.value+'T00:00:00Z');date.setUTCDate(date.getUTCDate()+1);next=date.toISOString().slice(0,10);}
+  end.min=next;end.required=stay&&form.method.toLowerCase()==='post';
  }
- mode.addEventListener('change',sync);start.addEventListener('change',sync);sync();
+ mode.addEventListener('change',sync);start.addEventListener('input',sync);sync();
 });
 
 /* Progressive mobile menu: without JS the complete navigation remains visible. */
@@ -27,9 +40,11 @@ if(requestForm){
  function reviewRequest(){
   const f=requestForm.elements,parts=[f.mode.options[f.mode.selectedIndex]?.text||'Journey'];
   if(['safari','combined'].includes(f.mode.value))parts.push(f.experience.options[f.experience.selectedIndex]?.text||'Help me choose');
-  if(f.start.value)parts.push(f.start.value+(['stay','combined'].includes(f.mode.value)&&f.end.value?' to '+f.end.value:''));
+  if(f.start.value)parts.push((['stay','combined'].includes(f.mode.value)?'Stay: ':'Departure: ')+f.start.value+(['stay','combined'].includes(f.mode.value)&&f.end.value?' to '+f.end.value:''));
+  if(f.mode.value==='combined'){if(f.safari_date.value)parts.push('Safari departure: '+f.safari_date.value);parts.push(f.stay_position.options[f.stay_position.selectedIndex].text);}
   if(f.guests.value)parts.push(f.guests.value+' traveller(s)');
   review.textContent=parts.join(' · ');
+  const wa=document.querySelector('[data-public-whatsapp]');if(wa){const url=new URL(wa.href);url.searchParams.set('text','Namaste Wanderlust, I would like to enquire about: '+parts.join(' · ')+'. Please confirm availability, rates and terms.');wa.href=url.href;}
  }
  requestForm.addEventListener('input',reviewRequest);requestForm.addEventListener('change',reviewRequest);reviewRequest();
  const error=requestForm.querySelector('[data-error-summary]');if(error)error.focus();

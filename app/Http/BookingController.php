@@ -31,7 +31,9 @@ function bookingContext(string $method): array {
     if(isset($record)){
      $_SESSION['submissions']=$recent+[$v['nonce']=>$now];$_SESSION['receipt']=['reference'=>$record['reference']];
      session_write_close();
+     $notificationStart=hrtime(true);
      try{notifyBooking($db,$record);}catch(Throwable){error_log('Booking notification processing failed: '.$record['reference']);}
+     $elapsed=(int)((hrtime(true)-$notificationStart)/1000000);if($elapsed>=1000)error_log('Booking notification processing duration_ms='.$elapsed);
      header('Location: /enquiry/?received=1',true,303);exit;
     }
    }
