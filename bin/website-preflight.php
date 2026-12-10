@@ -23,7 +23,7 @@ preflightAdd($checks,'static_assets',$assetIssues?'fail':'pass',$assetIssues?imp
 $critical=['home/hero','home/stay','stay/hero','brand/social'];
 foreach(array_keys(catalogue()) as $slug)$critical[]='safaris/'.$slug.'/hero';
 $missing=array_values(array_filter($critical,fn($slot)=>photoAsset($slot)===null));
-$invalid=[];foreach(array_keys(approvedPhotography()) as $slot)if(photoAsset($slot)===null)$invalid[]=$slot;
+$invalid=[];$known=photographySlots();foreach(array_keys(approvedPhotography()) as $slot)if(!isset($known[$slot])||photoAsset($slot)===null)$invalid[]=$slot;
 preflightAdd($checks,'approved_photographs',$invalid?'fail':($missing?'blocked':'pass'),$invalid?'Invalid manifest slots: '.implode(', ',$invalid):($missing?'Owner-approved assets needed: '.implode(', ',$missing):'All priority photographic slots validated; rights still require owner approval.'));
 $invalidRooms=[];foreach(roomEntries() as $slug=>$entry)if(is_array($entry)&&($entry['approved']??false)===true&&!isset(approvedRooms()[$slug]))$invalidRooms[]=(string)$slug;
 preflightAdd($checks,'approved_room_data',$invalidRooms?'fail':(approvedRooms()?'pass':'blocked'),$invalidRooms?'Invalid approved categories: '.implode(', ',$invalidRooms):(approvedRooms()?count(approvedRooms()).' validated categories; owner must still verify their facts.':'No approved room categories. Public enquiry-only accommodation page remains available.'));

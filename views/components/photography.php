@@ -21,7 +21,7 @@ function renderPhotoGallery(array $photos,string $heading): void {
     static $sequence=0;$id='photo-gallery-'.(++$sequence);
     ?><section class="wrap section photo-gallery" aria-labelledby="<?= e($id) ?>" data-photo-gallery>
     <h2 id="<?= e($id) ?>"><?= e($heading) ?></h2><div class="photo-grid">
-    <?php foreach($photos as $photo): ?><figure><a href="<?= e($photo['src']) ?>" class="gallery-photo" data-gallery-photo aria-label="<?= e('View larger photo: '.$photo['alt']) ?>"><?php renderApprovedPhoto($photo,false,'(max-width: 650px) 100vw, (max-width: 850px) 50vw, 33vw'); ?><span aria-hidden="true" class="gallery-expand">View photo ↗</span></a></figure><?php endforeach; ?>
+    <?php foreach($photos as $photo): ?><figure><a href="<?= e($photo['src']) ?>" class="gallery-photo" data-gallery-photo aria-label="<?= e('View photo: '.$photo['alt']) ?>"><?php renderApprovedPhoto($photo,false,'(max-width: 650px) 100vw, (max-width: 850px) 50vw, 33vw'); ?><span aria-hidden="true" class="gallery-expand">View photo ↗</span></a></figure><?php endforeach; ?>
     </div><dialog class="gallery-dialog" aria-label="Photo viewer" data-gallery-dialog><div class="gallery-dialog-inner"><button type="button" class="gallery-close" data-gallery-close autofocus>Close <span aria-hidden="true">×</span></button><img data-gallery-image alt=""><div class="gallery-toolbar"><button type="button" data-gallery-prev>Previous</button><p data-gallery-status role="status"></p><button type="button" data-gallery-next>Next</button></div></div></dialog></section><?php
 }
 
