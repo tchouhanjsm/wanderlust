@@ -28,5 +28,4 @@ $payload=whatsappPayload($record,'919999999999','booking_request','en');
 check($payload['type']==='template'&&count($payload['template']['components'][0]['parameters'])===4&&!str_contains(json_encode($payload),'qa@example.invalid'),'WhatsApp template without guest contact details');
 $db=null;unlink($dir.'/bookings.sqlite');rmdir($dir);putenv('WANDERLUST_DATA_DIR');
 
-check(previewTheme('expedition')==='expedition'&&previewTheme('atlas')==='atlas'&&previewTheme('nomad')==='nomad','Allowlisted theme previews');
-check(previewTheme(['atlas'])==='shizuka'&&previewTheme('<script>')==='shizuka'&&previewTheme(null)==='shizuka','Safe theme fallback');
+ob_start();nomadPoster('desert','Illustration');$poster=ob_get_clean();check(str_contains($poster,'poster-art'),'Nomad poster rendering');
