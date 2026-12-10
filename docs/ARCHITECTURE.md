@@ -45,3 +45,6 @@ Preview remains noindex. Room categories, photos, rates, actual cancellation ter
 
 ## Public photo and metadata modules
 `app/Content/photography.php` is the owner-approved asset registry; `views/components/photography.php` renders responsive images, labelled fallback artwork and optional galleries. `app/View/metadata.php` owns public metadata, canonical URLs and launch-gated robots/sitemap. Use stable slot keys and route registry; do not hard-code image paths in individual templates. See PHOTO_ASSETS.md and SEO_STRATEGY.md.
+
+## Guest content and launch audit
+`app/Content/experience.php` owns each safari's fit, timeline, practical answer and related experience, plus stay planning. `views/components/experience.php` renders these using shared styles. `app/Content/journeys.php` is the registry for four guides and three tour pages. `app/Http/redirects.php` owns explicit public aliases; do not use a wildcard redirect. Structured data remains in the launch-gated metadata module. Tests: content-launch.php, seo-http.mjs and browser.mjs. Public booking services are unchanged.

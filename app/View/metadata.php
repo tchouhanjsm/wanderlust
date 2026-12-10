@@ -35,3 +35,24 @@ function pageMetadata(string $title,string $description,string $path): void {
 <?php if($canonical&&($photo=photoAsset('brand/social'))): ?><meta property="og:image" content="<?= e(canonicalOrigin().$photo['src']) ?>"><meta property="og:image:alt" content="<?= e($photo['alt']) ?>"><?php endif; ?>
 <?php
 }
+
+/** Visible, verified facts only; no ratings, lodging inventory or offers. */
+function structuredPageData(string $path): array {
+ if(!indexingEnabled()||!publicIndexablePath($path))return [];
+ $origin=canonicalOrigin();$all=routes();$graph=[];
+ if($path==='/'){
+  $graph[]=['@type'=>'Organization','@id'=>$origin.'/#organization','name'=>'Wanderlust Camel Safari','url'=>$origin.'/','email'=>CONTACT_EMAIL,'telephone'=>CONTACT_PHONE,'address'=>['@type'=>'PostalAddress','streetAddress'=>'Artist Colony, near Sunset Point','addressLocality'=>'Jaisalmer','addressRegion'=>'Rajasthan','postalCode'=>'345001','addressCountry'=>'IN']];
+  $graph[]=['@type'=>'WebSite','@id'=>$origin.'/#website','name'=>'Wanderlust Jaisalmer','url'=>$origin.'/','publisher'=>['@id'=>$origin.'/#organization'],'inLanguage'=>'en'];
+ }else{
+  $items=[['@type'=>'ListItem','position'=>1,'name'=>'Home','item'=>$origin.'/']];
+  $parts=explode('/',trim($path,'/'));$parent='/'.$parts[0].'/';
+  if($parent!==$path&&isset($all[$parent]))$items[]=['@type'=>'ListItem','position'=>count($items)+1,'name'=>$all[$parent]['title'],'item'=>$origin.$parent];
+  $items[]=['@type'=>'ListItem','position'=>count($items)+1,'name'=>$all[$path]['title'],'item'=>$origin.$path];
+  $graph[]=['@type'=>'BreadcrumbList','itemListElement'=>$items];
+ }
+ return ['@context'=>'https://schema.org','@graph'=>$graph];
+}
+function renderStructuredData(string $path): void {
+ $data=structuredPageData($path);
+ if($data)echo '<script type="application/ld+json">'.json_encode($data,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_SLASHES).'</script>';
+}
