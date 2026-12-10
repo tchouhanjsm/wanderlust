@@ -16,6 +16,13 @@ npm run qa
 ```
 Run the PHP server first. CI checks lint, domain logic, HTTP and screenshots at six widths.
 
+## Developer handover
+- Start with [Architecture and page workflow](docs/ARCHITECTURE.md).
+- One route registry: `app/Http/routes.php`; templates: `views/pages/`; shared components: `views/components/`.
+- Catalogue and validation: `app/Domain/`; tours and guides: `app/Content/`; persistence and provider adapters: `app/Services/`.
+- CSS layers: `public/assets/css/`; browser script: `public/assets/js/`. Only `public/` is exposed to the web.
+- Run `find app public views tests bin -name '*.php' -print0 | xargs -0 -n1 php -l` for syntax checks.
+
 ## Project record
 - [Development log](docs/DEVELOPMENT_LOG.md)
 - [Product charter](docs/PRODUCT_REQUIREMENTS.md)
