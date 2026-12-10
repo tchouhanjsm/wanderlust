@@ -16,6 +16,14 @@ function guidePages(): array {
  'choose-your-safari'=>['label'=>'Field notes / 02','title'=>'Choose your desert journey','description'=>'Match your time and travel preferences to the different safari options.','sections'=>[
  ['A shorter escape','The sunset itinerary returns to Jaisalmer after the evening meal. Ask about seasonal departure times and your onward plans.'],
  ['A night under the sky','Half-day and full-day overnight trips both include an open-air night; the full-day option starts earlier. Compare the amount of riding and rest with the team.'],
- ['More time or a private route','The two-day trip spends more time in the desert. Private arrangements can be discussed around your group and interests.']]]
+ ['More time or a private route','The two-day trip spends more time in the desert. Private arrangements can be discussed around your group and interests.']]],
+ 'jaisalmer-two-or-three-days'=>['label'=>'Field notes / 03','title'=>'Jaisalmer in two or three days','description'=>'A flexible plan for the Golden City and a journey into the Thar.','sections'=>[
+ ['Day one · The city','Allow time for Jaisalmer Fort, Patwon Ki Haveli and Gadisar Lake. Explore at your own pace, with breaks between visits. Check local opening hours before setting out.'],
+ ['Day two · The desert','Choose an afternoon safari returning that evening if you have limited time, or stay in the desert overnight if your next departure allows it. Discuss a morning start for a longer journey.'],
+ ['An extra day · Slow down','Keep the third day flexible for your return, sightseeing you missed, or a private village visit. Leave a buffer for your onward train, flight or road journey.']], 'related'=>['/stay/'=>'Find accommodation','/tours/cultural-sightseeing/'=>'Explore cultural tours','/safaris/'=>'Compare desert safaris'],'source'=>['https://www.tourism.rajasthan.gov.in/jaisalmer.html','Rajasthan Tourism: Jaisalmer']],
+ 'travelling-thoughtfully'=>['label'=>'Field notes / 04','title'=>'Travel thoughtfully in the Thar','description'=>'Simple ways to respect people, animals and the landscape during a desert journey.','sections'=>[
+ ['Respect village life','Ask permission before photographing people or entering private spaces. Follow local guidance on dress and visiting religious sites.'],
+ ['Look after the landscape','Carry your rubbish back, avoid leaving plastic in the dunes and keep a respectful distance from wildlife. Take only photographs, not souvenirs from the landscape.'],
+ ['Care for the camels','Discuss riding comfort, breaks and animal welfare with the guide before setting out. Speak up if you feel uncomfortable; ask about alternatives that fit your group.']], 'related'=>['/tours/desert-villages/'=>'Explore village visits','/guide/desert-preparation/'=>'Prepare for the desert','/safaris/private-desert-safari/'=>'Discuss a private route']]
  ];
 }
