@@ -34,3 +34,9 @@ Append-only project history. Every update records intent, implementation, files,
 
 ### Shizuka verification
 [Run 9](https://github.com/tchouhanjsm/wanderlust/actions/runs/48461148204) passed PHP lint, domain/persistence and mocked notification tests, browser QA, no-JS form, invalid dates, receipt reload and six viewport overflow checks. Generated 36 PNG and 6 JPG captures. Reviewed 1440/768/390 homepage crops; restrained palette and dual commercial CTA visible. Mobile artwork crop and approved real photography remain refinement priorities. No live mail or Meta API delivery verified.
+
+## 2026-12-10 — Owner review: distinct brand options
+- Owner felt Shizuka resembled Garh Jaisal Haveli and requested more premium alternatives. Garh's public homepage is heritage-stay-led; Wanderlust must lead with desert travel and adventure rather than another heritage-hotel identity.
+- Added three independent homepage studies: Thar Expedition (cinematic landscape/oversized serif), Desert Atlas (travel editorial/masthead and split spread), Nomad Club (retro travel poster/strong typography and warm clay). Each changes section rhythm, graphic identity and product composition, not just palette.
+- Explicit allowlisted previews at /?theme=expedition, /?theme=atlas and /?theme=nomad; /?theme=shizuka retains prior baseline. Default and inner routes remain Shizuka pending owner selection. No public default theme switcher. Shared catalogue, booking form and integrations preserved.
+- No new photography, prices, reviews or room details invented; all artwork is illustrative. Browser tests capture viewport and full-page JPGs at desktop, tablet and mobile and test each finder. Latest CI evidence pending.
