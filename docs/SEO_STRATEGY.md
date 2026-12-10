@@ -6,3 +6,16 @@ Default deployment remains noindex/nofollow, robots disallow, and /sitemap.xml r
 
 ## Launch audit and migration
 Added opt-in Organization/WebSite and BreadcrumbList JSON-LD using visible operator contact and route data. No offers, reviews, inventory or unsupported accommodation schema. Redirect only known trailing-slash public aliases and /index.php to the homepage, preserving query strings and leaving POST untouched. Existing operator homepage accessible; robots.txt, wp-sitemap.xml and sitemap.xml were not accessible during the audit. No speculative WordPress slug redirects. Before cutover obtain the legacy URL export/Search Console coverage/access logs, map each URL to the closest page and test on the production host. Keep genuine 404 responses for unknown URLs.
+
+## Keyword-to-page architecture (commercial phase)
+Search intent, not claimed volume or rankings:
+| Cluster | Primary destination | Supporting destinations |
+|---|---|---|
+| Jaisalmer camel/desert safaris | /safaris/ | Five existing experience detail pages; safari selection guide |
+| Sunset and overnight | Relevant existing /safaris/{slug}/ | Desert preparation and two/three-day guide |
+| Private and non-touristic desert travel | /safaris/private-desert-safari/ | Village visits and thoughtful travel guide; do not claim exclusive or non-touristic routes without evidence |
+| Jaisalmer guest house and rooms | /stay/ | /stay/{approved-slug}/ only after room verification |
+| Stay and safari packages | /packages/ | Accommodation and safari detail cross-links |
+| Jaisalmer sightseeing and transport | /tours/ | Three tour detail pages, arrival guide |
+| Responsible travel and practical planning | /guide/ | Four original guides |
+Finder query variants use the safari canonical, not separate indexable routes. No speculative prices, fake author/guide entities, ratings or keyword volume. FAQs are visible and directly supported; avoid claiming rich-result eligibility. Existing robots/sitemap/structured-data launch gates remain unchanged.

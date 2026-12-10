@@ -19,6 +19,7 @@ function routes(): array {
  foreach(catalogue() as $slug=>$p)$result['/safaris/'.$slug.'/']=['title'=>$p[1],'description'=>$p[3],'view'=>'safari-detail','slug'=>$slug,'safari'=>$p];
  foreach(tourPages() as $slug=>$tour)$result['/tours/'.$slug.'/']=['title'=>$tour['title'],'description'=>$tour['description'],'view'=>'tour-detail','slug'=>$slug,'tour'=>$tour];
  foreach(guidePages() as $slug=>$guide)$result['/guide/'.$slug.'/']=['title'=>$guide['title'],'description'=>$guide['description'],'view'=>'guide-detail','guide'=>$guide];
+ foreach(approvedRooms() as $slug=>$room)$result['/stay/'.$slug.'/']=['title'=>$room['name'].' in Jaisalmer','description'=>$room['description'],'view'=>'room-detail','slug'=>$slug,'room'=>$room];
  return $result;
 }
 function footerLinks(): array {return ['/safaris/'=>'Safaris','/stay/'=>'Accommodation','/tours/'=>'Tours','/packages/'=>'Stay & safari','/about/'=>'About','/guide/'=>'Field guide','/getting-here/'=>'Getting here','/contact/'=>'Contact','/booking-information/'=>'Booking information','/privacy/'=>'Privacy information'];}
