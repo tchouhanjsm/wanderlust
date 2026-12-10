@@ -23,6 +23,8 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: |
+          export WANDERLUST_ENABLE_INDEXING=0
+          unset WANDERLUST_CANONICAL_ORIGIN
           export WANDERLUST_STAFF_USER=qa-staff
           export QA_STAFF_PASSWORD=$(openssl rand -hex 20)
           export WANDERLUST_STAFF_PASSWORD_HASH=$(php -r 'echo password_hash(getenv("QA_STAFF_PASSWORD"), PASSWORD_DEFAULT);')
@@ -30,6 +32,9 @@ jobs:
           php -S 127.0.0.1:4173 -t public public/router.php > php-server.log 2>&1 &
           for i in {1..20}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           npm run qa
+          WANDERLUST_ENABLE_INDEXING=1 WANDERLUST_CANONICAL_ORIGIN=https://wanderlust.example php -S 127.0.0.1:4174 -t public public/router.php > seo-server.log 2>&1 &
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
+          node tests/seo-http.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
