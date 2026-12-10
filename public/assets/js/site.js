@@ -19,3 +19,20 @@ if(navToggle&&nav){
  mobile.addEventListener('change',()=>{const wasInside=nav.contains(document.activeElement);sync();if(mobile.matches&&wasInside)navToggle.focus();});
  sync();
 }
+
+/* Review and submit state are enhancements; backend validation/nonce remain authoritative. */
+const requestForm=document.querySelector('#enquiry');
+if(requestForm){
+ const review=requestForm.querySelector('[data-request-review]'),submit=requestForm.querySelector('[data-submit-request]'),status=requestForm.querySelector('[data-submit-status]');
+ function reviewRequest(){
+  const f=requestForm.elements,parts=[f.mode.options[f.mode.selectedIndex]?.text||'Journey'];
+  if(['safari','combined'].includes(f.mode.value))parts.push(f.experience.options[f.experience.selectedIndex]?.text||'Help me choose');
+  if(f.start.value)parts.push(f.start.value+(['stay','combined'].includes(f.mode.value)&&f.end.value?' to '+f.end.value:''));
+  if(f.guests.value)parts.push(f.guests.value+' traveller(s)');
+  review.textContent=parts.join(' · ');
+ }
+ requestForm.addEventListener('input',reviewRequest);requestForm.addEventListener('change',reviewRequest);reviewRequest();
+ const error=requestForm.querySelector('[data-error-summary]');if(error)error.focus();
+ requestForm.addEventListener('submit',event=>{if(submit.disabled){event.preventDefault();return;}submit.disabled=true;status.hidden=false;});
+ window.addEventListener('pageshow',()=>{submit.disabled=false;status.hidden=true;});
+}
