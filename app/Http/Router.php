@@ -7,10 +7,12 @@ header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
 if(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')header('Strict-Transport-Security: max-age=31536000');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
-$path=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)?:'/';
+$rawPath=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)?:'/';
+$path=$rawPath;
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 $path=$path==='/'?'/':rtrim($path,'/').'/';
 header('X-Robots-Tag: '.pageRobots($path));
+if(($redirect=publicRedirect($rawPath,$_SERVER['QUERY_STRING']??'',$method))!==null){header('Location: '.$redirect,true,301);return;}
 if(in_array($path,['/robots.txt/','/sitemap.xml/'],true)){
  if(!in_array($method,['GET','HEAD'],true)){http_response_code(405);header('Allow: GET, HEAD');return;}
  if($path==='/robots.txt/'){header('Content-Type: text/plain; charset=utf-8');echo robotsText();return;}
