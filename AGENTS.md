@@ -15,3 +15,6 @@ Public-facing Nomad Club website is the only active development focus until laun
 
 ## Commercial refinement direction (owner brief, 2026-12-10)
 Photography and room facts are not development blockers: complete responsive presentation and decision workflows using explicitly labelled artwork and private test fixtures. Never publish fixture categories or invented business facts. Preserve Nomad Club, existing enquiry/SQLite/staff/security infrastructure, preview indexing protections and all tests. Treat mobile as a separate commercial experience, connect safari, accommodation and combined journeys, and use focused PRs with rendered before/after evidence. Do not merge or deploy without approval.
+
+## Current visual direction (owner-approved Serenity reference)
+Evolve Nomad Club into a quiet, premium boutique-travel editorial identity inspired by Hostinger Serenity Retreat, not a second theme or a builder migration. Preserve all commercial workflows and PHP structure. The editorial stylesheet is the shared final presentation layer; retain accessible responsive layouts, original labelled illustrations until approved photos arrive, and no external font dependency. Do not copy proprietary template code, assets or Bali content.

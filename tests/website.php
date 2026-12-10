@@ -37,3 +37,5 @@ try {
 }
 ob_start();nomadTrips(true);$home=ob_get_clean();check(substr_count($home,'<article>')===3&&str_contains($home,'Explore all five safaris'),'Homepage curates three journeys');
 ob_start();nomadTrips();$all=ob_get_clean();check(substr_count($all,'<article>')===5,'All five safaris remain on catalogue');
+
+ob_start();panoramicHero();$panorama=ob_get_clean();check(str_contains($panorama,'panorama-visual')&&(!str_contains($panorama,'panorama-art')||str_contains($panorama,'Original landscape illustration')),'Panoramic hero uses approved asset or labelled illustration');
