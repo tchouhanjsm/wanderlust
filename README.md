@@ -37,3 +37,6 @@ Run the PHP server first. CI checks lint, domain logic, HTTP and screenshots at 
 Forms save booking requests for manual confirmation, not confirmed reservations. No invented accommodation details, prices, photos or ratings.
 
 See [Booking operations](docs/BOOKING_OPERATIONS.md) for mail, WhatsApp, secure storage and staff retrieval.
+
+## Private staff workspace
+Visit `/staff/` after setting the staff username and password hash, with HTTPS on production. See [Staff operations and setup](docs/STAFF_OPERATIONS.md). Existing requests remain intact; the calendar is a planning view, not an inventory engine.
