@@ -1,0 +1,5 @@
+# Decision record
+- 2026-12-10 / D001: use static Node generation, CSS and native JS for first milestone rather than Next.js/Tailwind. Rationale: no runtime inventory, zero dependencies, easy inspection and hosting, semantic HTML and low maintenance. Re-evaluate Next.js if operational integrations justify it. This is a deliberate deviation from the preferred stack in the brief.
+- D002: no remote or generated photos without rights; abstract motif in preview, no fake property visuals.
+- D003: use operator-published email handoff; no automated delivery or confirmation claim.
+- D004: keep entire preview noindex until launch review and canonical domain decision.

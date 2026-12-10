@@ -1,0 +1,2 @@
+# SEO / AEO / GEO
+Static HTML, page-specific titles/descriptions, semantic landmarks, one H1, meaningful route links, custom 404. Preview uses noindex and robots disallow; no public sitemap or canonical domain until deployment hostname and content approved. Then enable indexing of substantial verified pages only, generate sitemap/canonicals, add Open Graph images and verified Organization/TouristTrip/LodgingBusiness data, validate redirects from legacy URLs. Answer real traveller questions from verified information; no fake ratings, offers or mass-generated content.

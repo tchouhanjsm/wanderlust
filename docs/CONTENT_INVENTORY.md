@@ -1,0 +1,4 @@
+# Content and asset inventory
+Source: https://wanderlustcamelsafari.com/ reviewed 2026-12-10. Published there: sunset/dinner, half-day overnight, full-day overnight, two-day/one-night safaris, private trips and cultural tours; local operator; email padam_jsa@hotmail.com; Jaisalmer, Rajasthan.
+This preview paraphrases four published safari experiences and uses the published email. Reconfirm before launch. No price, rating, award or numerical experience claim. Accommodation is requested by product brief, but room names, facilities, occupancy, photography, rates, location details and policies need operator approval.
+Asset backlog: authorized landscape hero, actual dunes/camels/overnight cots, each room and bathroom, exterior/common areas, guides, local scenes; record owner, rights, consent, capture location, alt text and responsive crops. No competitor imagery. No AI or stock photos presented as real. Illustrative linework is decorative only.
