@@ -24,3 +24,10 @@ Append-only project history. Every update records intent, implementation, files,
 ### PHP QA evidence and design refinement
 - [Run 3](https://github.com/tchouhanjsm/wanderlust/actions/runs/48459706934) passed PHP lint, domain tests, HTTP/browser QA, enquiry handoff, no-JS submission, invalid date handling, source isolation and responsive overflow checks. Produced 36 screenshots across six pages and six viewport widths.
 - Manually inspected the homepage above-the-fold at 1440, 768 and 390px: clear positioning and primary CTA, cohesive palette, mobile navigation remains visible. Tablet finder controls were too narrow despite passing overflow checks; updated to a three-column grid on tablet and refined mobile CTA spacing in public/assets/site.css (404e996). Re-run required on updated source. Approved authentic photography is still the principal visual gap; decorative art is explicitly illustrative.
+
+## 2026-12-10 — Shizuka visual direction + direct booking
+- Prior PHP run 5 passed: https://github.com/tchouhanjsm/wanderlust/actions/runs/48459953813.
+- Owner requested Japanese-inspired design, JPG preview, no channel manager and email/WhatsApp API.
+- Warm paper, ink/moss, muted red accent, quiet landscape illustration and editorial spacing; Jaisalmer identity retained. No invented photography.
+- Private SQLite persists requests first; session CSRF, nonce, throttle and honeypot. PHP mail and Meta template adapter record independent status, no confirmation/delivery claims. Staff CLI retrieval and provider configuration documented.
+- PHP/browser tests updated including JPG capture and mocked notifications. Live credentials, staff operations, backups, abuse controls and actual provider delivery remain launch gates. Latest CI pending.
