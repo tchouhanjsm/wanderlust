@@ -14,11 +14,12 @@ if(!$parts||(!$local&&($parts['scheme']??'')!=='https')||empty($parts['host'])||
 $live=$argv[2]==='live';$canonical=$argv[3]??$origin;
 if($live&&!preg_match('~^https://[a-z0-9.-]+\.[a-z]{2,63}$~iD',$canonical)){fwrite(STDERR,"A verified HTTPS canonical origin is required in live mode.\n");exit(2);}
 if(!function_exists('curl_init')){fwrite(STDERR,"PHP cURL is required.\n");exit(2);}
-function smokeGet(string $origin,string $path): array {
+function smokeGet(string $origin,string $path,string $cookie=''): array {
  $headers=[];$ch=curl_init($origin.$path);
  curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>12,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS|CURLPROTO_HTTP,CURLOPT_HEADERFUNCTION=>function($ch,string $line)use(&$headers): int{
   if(str_contains($line,':')){[$key,$value]=explode(':',$line,2);$headers[strtolower(trim($key))]=trim($value);}return strlen($line);
  }]);
+ if($cookie!=='')curl_setopt($ch,CURLOPT_COOKIE,$cookie);
  $body=curl_exec($ch);$status=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE);curl_close($ch);
  return ['status'=>$status,'headers'=>$headers,'body'=>is_string($body)?$body:''];
 }
@@ -29,7 +30,16 @@ foreach(routes() as $path=>$route){
  smokeCheck($results,$path.' status, security headers and robots',$r['status']===200&&($h['x-content-type-options']??'')==='nosniff'&&($h['x-frame-options']??'')==='DENY'&&isset($h['content-security-policy'])&&($h['x-robots-tag']??'')===($index?'index,follow':'noindex,nofollow'));
  smokeCheck($results,$path.' page identity',str_contains($body,'<main id="main"')&&preg_match_all('~<h1(?:\s[^>]*)?>~i',$body)===1&&str_contains($body,e($route['title'].' | Wanderlust Jaisalmer')));
  if($index)smokeCheck($results,$path.' canonical',str_contains($body,'href="'.e($canonical.$path).'"'));
- if($path==='/enquiry/')smokeCheck($results,'Enquiry privacy and form',str_contains($h['cache-control']??'','no-store')&&str_contains($body,'name="csrf"')&&str_contains($body,'name="nonce"'));
+ if($path==='/enquiry/'){
+  smokeCheck($results,'Enquiry privacy and form',str_contains($h['cache-control']??'','no-store')&&str_contains($body,'name="csrf"')&&str_contains($body,'name="nonce"'));
+  $cookie=$h['set-cookie']??'';$tls=str_starts_with($origin,'https://');
+  smokeCheck($results,'Session cookie flags',stripos($cookie,'HttpOnly')!==false&&stripos($cookie,'SameSite=Lax')!==false&&(!$tls||preg_match('/;\s*Secure(?:;|$)/i',$cookie)));
+  $pair=explode(';',$cookie,2)[0];$second=$pair!==''?smokeGet($origin,$path,$pair):['status'=>0,'body'=>''];
+  preg_match('/name="csrf" value="([a-f0-9]+)"/',$body,$firstToken);preg_match('/name="csrf" value="([a-f0-9]+)"/',$second['body'],$secondToken);
+  preg_match('/name="nonce" value="([a-f0-9]+)"/',$body,$firstNonce);preg_match('/name="nonce" value="([a-f0-9]+)"/',$second['body'],$secondNonce);
+  smokeCheck($results,'Session persists across requests with fresh form nonce',$second['status']===200&&!empty($firstToken[1])&&($secondToken[1]??null)===$firstToken[1]&&!empty($firstNonce[1])&&!empty($secondNonce[1])&&$firstNonce[1]!==$secondNonce[1]);
+ }
+ if(str_starts_with($origin,'https://'))smokeCheck($results,$path.' HTTPS transport security',isset($h['strict-transport-security']));
 }
 foreach(['/assets/css/base.css','/assets/css/marketing.css','/assets/css/booking.css','/assets/css/responsive.css','/assets/css/editorial.css','/assets/js/site.js','/assets/brand-mark.svg'] as $asset){
  $r=smokeGet($origin,assetUrl($asset));$expected=match(pathinfo($asset,PATHINFO_EXTENSION)){'css'=>'text/css','js'=>'javascript','svg'=>'image/svg+xml'};

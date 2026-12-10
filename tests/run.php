@@ -49,3 +49,5 @@ check(preg_match('~^/assets/css/base\\.css\\?v=[a-f0-9]{12}$~',assetUrl('/assets
 require __DIR__.'/commercial.php';
 
 require __DIR__.'/stabilization.php';
+
+require __DIR__.'/launch-preflight.php';

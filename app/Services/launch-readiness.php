@@ -26,7 +26,7 @@ function launchFingerprint(string $root): string {
 }
 function readLaunchApprovals(string $path,string $root): array {
  if($path==='')return [];
- $real=realpath($path);$release=realpath($root);
+ clearstatcache(true,$path);$real=realpath($path);$release=realpath($root);
  if(!$real||!$release||is_link($path)||!is_file($real)||str_starts_with($real,$release.DIRECTORY_SEPARATOR)||($mode=fileperms($real))===false||($mode&0077)!==0||filesize($real)>65536)throw new RuntimeException('Approval file must be private, regular and outside the release.');
  $parent=dirname($real);
  if((fileperms($parent)&0077)!==0)throw new RuntimeException('Approval directory must be private.');
@@ -40,7 +40,7 @@ function launchApprovalStates(array $record,string $fingerprint,?string $origin,
  foreach(launchApprovalRequirements() as $id=>$description){
   $entry=$record['approvals'][$id]??null;
   $date=is_array($entry)&&is_string($entry['approved_at']??null)?$entry['approved_at']:'';
-  $at=DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:sP',$date);
+  $at=preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/D',$date)?DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:sP',$date):false;
   $validDate=$at&&$at->format('Y-m-d\TH:i:sP')===$date&&$at->getTimestamp()<=$now;
   $valid=$bound&&is_array($entry)&&($entry['approved']??null)===true&&$validDate
    &&is_string($entry['approved_by']??null)&&trim($entry['approved_by'])!==''&&strlen($entry['approved_by'])<=120

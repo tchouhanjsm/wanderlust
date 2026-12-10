@@ -24,7 +24,7 @@ try{
  await publicUX.close();
  await import('./commercial-browser.mjs').then(m=>m.testCommercial(browser,root));
  await import('./gallery-browser.mjs').then(m=>m.testGallery(browser,root));
- await import('./stabilization-browser.mjs').then(m=>m.testStabilization(browser,root));
+
  const security=await browser.newContext();const form=await security.request.get(root+'/enquiry/');const body=await form.text();const tok=body.match(/name="nonce" value="([a-f0-9]+)"/)[1],ct=body.match(/name="csrf" value="([a-f0-9]+)"/)[1];
  const fields={csrf:ct,nonce:tok,mode:'safari',experience:'flexible',start:'2099-01-10',guests:'2',name:'QA Security',email:'security@example.invalid'};
  assert.equal((await security.request.post(root+'/enquiry/',{form:{...fields,nonce:'a'.repeat(32)}})).status(),403);

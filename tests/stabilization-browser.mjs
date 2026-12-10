@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import {chromium,firefox} from 'playwright';
 const date=days=>{const d=new Date();d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)};
 export async function testStabilization(browser,root){
  const page=await browser.newPage({viewport:{width:390,height:844}});
  try{
-  await page.goto(root+'/stay/');await page.getByRole('link',{name:'Ask about rooms'}).click();
+  await page.goto(root+'/stay/');await page.getByRole('link',{name:'Enquire about a stay'}).click();
   const form=page.locator('#enquiry');await form.locator('[name=start]').fill(date(15));await form.locator('[name=end]').fill(date(19));await form.locator('[name=guests]').fill('3');
   await form.locator('[name=mode]').selectOption('combined');assert.equal(await form.locator('[name=start]').inputValue(),date(15));
   await form.locator('[name=experience]').selectOption('overnight-camel-safari');await form.locator('[name=safari_date]').fill(date(16));await form.locator('[name=stay_position]').selectOption('both');
@@ -23,6 +24,15 @@ export async function testStabilization(browser,root){
   r=await page.request.post(root+'/enquiry/',{form:fields,maxRedirects:0});assert.equal(r.status(),422);html=await r.text();assert.match(html,/Checkout must be after arrival/);
   fields.end=date(24);r=await page.request.post(root+'/enquiry/',{form:fields,maxRedirects:0});assert.equal(r.status(),303);
   await page.goto(root+'/enquiry/?received=1');await page.locator('.receipt').waitFor();
-  console.log('PASS: realistic safari and combined journeys, mode switch, expired session recovery and corrected submission');
+  await page.goto(root+'/');await page.getByRole('button',{name:'Menu'}).click();await page.locator('#primary-nav').getByRole('link',{name:'Tours',exact:true}).click();
+  await page.goto(root+'/tours/cultural-sightseeing/');await page.getByRole('link',{name:'Enquire about this tour'}).click();
+  assert.equal(await page.locator('[name=mode]').inputValue(),'tour');assert.match(await page.locator('[name=notes]').inputValue(),/Interested in:/);
+  await page.locator('[name=start]').fill(date(25));await page.locator('[name=name]').fill('QA Tour Journey');await page.locator('[name=email]').fill('qa-tour@example.invalid');await page.getByRole('button',{name:'Send booking request'}).click();await page.locator('.receipt').waitFor();
+  await page.goto(root+'/');await page.getByRole('link',{name:'Discover rooms',exact:true}).first().click();await page.getByRole('link',{name:'Enquire about a stay'}).click();await page.locator('[name=start]').fill(date(26));await page.locator('[name=end]').fill(date(28));await page.locator('[name=guests]').fill('2');await page.locator('[name=name]').fill('QA Stay Journey');await page.locator('[name=email]').fill('qa-stay@example.invalid');await page.getByRole('button',{name:'Send booking request'}).click();await page.locator('.receipt').waitFor();
+  console.log('PASS: realistic safari, stay, combined and tour journeys, mobile navigation, mode switch, expired session recovery and corrected submission');
  }catch(error){await page.screenshot({path:'qa-artifacts/stabilization-failure.png',fullPage:true});throw error;}finally{await page.close();}
 }
+
+const engine=process.argv[2]||'chromium';const root=process.argv[3]||'http://127.0.0.1:4175';
+const browser=await (engine==='firefox'?firefox:chromium).launch();
+try{await testStabilization(browser,root);}finally{await browser.close();}
