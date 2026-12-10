@@ -1,10 +1,13 @@
 document.querySelectorAll('[data-journey]').forEach(form=>{
- const f=form.elements,mode=f.mode,end=f.end,start=f.start;let previous=mode.value;
+ const f=form.elements,mode=f.mode,end=f.end,start=f.start;let previous=mode.value;let stayStart=['stay','combined'].includes(previous)?start.value:'',departure=['safari','tour'].includes(previous)?start.value:'';
  function sync(){
   const stay=['stay','combined'].includes(mode.value),safari=['safari','combined'].includes(mode.value),combined=mode.value==='combined';
-  if(f.safari_date&&previous!==mode.value){
-   if(previous==='safari'&&combined){if(!f.safari_date.value)f.safari_date.value=start.value;start.value='';}
-   else if(previous==='combined'&&mode.value==='safari'){start.value=f.safari_date.value;}
+  if(previous!==mode.value){
+   const wasStay=['stay','combined'].includes(previous);
+   if(wasStay)stayStart=start.value;else departure=start.value;
+   if(f.safari_date&&previous==='safari'&&combined)f.safari_date.value=departure;
+   if(f.safari_date&&previous==='combined'&&mode.value==='safari')departure=f.safari_date.value;
+   if(wasStay!==stay)start.value=stay?stayStart:departure;
   }
   previous=mode.value;
   for(const [selector,show] of [['[data-end]',stay],['[data-experience]',safari],['[data-combined]',combined]]){
@@ -14,7 +17,7 @@ document.querySelectorAll('[data-journey]').forEach(form=>{
   if(startLabel)startLabel.textContent=stay?(combined?'First accommodation arrival':'Arrival date'):'Departure date';
   if(endLabel)endLabel.textContent=combined?'Final accommodation checkout':'Checkout date';
   let next=start.min;
-  if(start.value){const date=new Date(start.value+'T00:00:00Z');date.setUTCDate(date.getUTCDate()+1);next=date.toISOString().slice(0,10);}
+  if(/^\d{4}-\d{2}-\d{2}$/.test(start.value)){const date=new Date(start.value+'T00:00:00Z');if(!Number.isNaN(date.getTime())){date.setUTCDate(date.getUTCDate()+1);next=date.toISOString().slice(0,10);}}
   end.min=next;end.required=stay&&form.method.toLowerCase()==='post';
  }
  mode.addEventListener('change',sync);start.addEventListener('input',sync);sync();

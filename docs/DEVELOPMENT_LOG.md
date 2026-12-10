@@ -132,3 +132,6 @@ Read owner corrective brief, current main and PR #11 directly. Main ebcff0a equa
 - Added date/legacy/notification/approval and browser recovery regressions, current-state and room owner data template. Fresh CI pending; no merge, deployment or indexing change.
 
 - Corrective run 62: PHP lint, entire PHP test suite (including full production-mode fixture pass and stale approval rejection), preview preflight and content inventory passed. New follow-up hardens CI isolation by clearing provider credentials before server startup, adds HTTP storage-failure recovery and staff retrieval for the combined journey, and records category-specific readiness counters. Browser/Firefox and final release checks pending for latest head.
+
+## Final context follow-up
+PR #12 merged; verified main f00ae33 identical to head 2eea7ee; run 64 complete success including Chromium, Firefox, storage recovery, accessibility and code-only release. Remaining D08 confirmed by source: date finder omits preferred safari departure and mode switches can relabel or overwrite dates. Add separate optional combined departure in finder and maintain independent arrival/departure state during toggles. New regression and isolated room fixture coverage pending. No theme changes or production access.
