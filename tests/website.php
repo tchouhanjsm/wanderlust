@@ -13,7 +13,7 @@ try {
  check(indexingEnabled()&&pageRobots('/safaris/')==='index,follow','Explicit launch opt-in');
  check(canonicalPage('/safaris/')==='https://wanderlust.example/safaris/','Canonical URL from configured origin');
  foreach(['/staff/','/privacy/','/enquiry/','/not-found/'] as $path)check(pageRobots($path)==='noindex,nofollow'&&canonicalPage($path)===null&&!str_contains(sitemapXml(),'https://wanderlust.example'.$path),'Exclude private or non-indexable path '.$path);
- check(substr_count(sitemapXml(),'<loc>')===22&&str_contains(robotsText(),'Sitemap: https://wanderlust.example/sitemap.xml'),'Sitemap includes only intended public routes');
+ check(substr_count(sitemapXml(),'<loc>')===22+count(approvedRooms())&&str_contains(robotsText(),'Sitemap: https://wanderlust.example/sitemap.xml'),'Sitemap includes only intended public routes');
  putenv('WANDERLUST_ENABLE_INDEXING=0');check(!indexingEnabled()&&sitemapXml()==='','Disable indexing without deleting origin');
 }finally{
  putenv($oldOrigin===false?'WANDERLUST_CANONICAL_ORIGIN':'WANDERLUST_CANONICAL_ORIGIN='.$oldOrigin);

@@ -39,9 +39,21 @@ function recommendationNote(array $input): string {
  foreach($p as $key=>$value)if($value!=='any')$parts[]=ucfirst($key).': '.$choices[$key][$value];
  return $parts?'Safari preferences: '.implode('; ',$parts).'.':'';
 }
-function recommendationEnquiry(string $slug,array $input): string {
+function tripContext(array $input): array {
+ $out=[];
+ foreach(['start','end'] as $key)if(is_string($input[$key]??null)&&validDate($input[$key])&&$input[$key]>=today())$out[$key]=$input[$key];
+ if(isset($out['end'])&&(!isset($out['start'])||$out['end']<=$out['start']))unset($out['end']);
+ if(is_string($input['guests']??null)&&ctype_digit($input['guests'])&&(int)$input['guests']>=1&&(int)$input['guests']<=30)$out['guests']=(string)(int)$input['guests'];
+ return $out;
+}
+function recommendationDetail(string $slug,array $input): string {
  if(!isset(catalogue()[$slug]))throw new InvalidArgumentException('Unknown safari');
- $query=['mode'=>'safari','experience'=>$slug];$note=recommendationNote($input);
+ $query=tripContext($input)+safariPreferences($input);
+ return '/safaris/'.$slug.'/?'.http_build_query($query,'','&',PHP_QUERY_RFC3986);
+}
+function recommendationEnquiry(string $slug,array $input,string $mode='safari'): string {
+ if(!isset(catalogue()[$slug]))throw new InvalidArgumentException('Unknown safari');
+ $query=['mode'=>$mode==='combined'?'combined':'safari','experience'=>$slug]+tripContext($input);$note=recommendationNote($input);
  if($note!=='')$query['notes']=$note;
  return '/enquiry/?'.http_build_query($query,'','&',PHP_QUERY_RFC3986);
 }

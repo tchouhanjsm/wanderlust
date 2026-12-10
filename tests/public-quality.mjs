@@ -1,4 +1,5 @@
 import {chromium} from 'playwright';
+import {publicRoutes} from './route-contract.mjs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
@@ -16,9 +17,9 @@ try{
   const response=await discovery.goto(root+path);assert.equal(response.status(),200,path);
   for(const href of await discovery.locator('a[href^="/"]').evaluateAll(links=>links.map(a=>new URL(a.href).pathname)))if(!seen.has(href))queue.push(href);
  }
- await discovery.close();assert.equal(seen.size,24);
+ await discovery.close();assert.deepEqual([...seen].sort(),[...publicRoutes].sort());
  for(const width of [390,1440]){
-  for(const path of [...seen,'/missing-quality-page/']){
+  for(const path of [...seen,'/safaris/?find=1&time=night&preference=stars&group=family','/safaris/?find=1&time=afternoon&preference=stars','/missing-quality-page/']){
    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',bypassCSP:true});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    const response=await page.goto(root+path,{waitUntil:'networkidle'});
