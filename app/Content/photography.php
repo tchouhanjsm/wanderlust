@@ -15,7 +15,7 @@ function photoAsset(string $slot): ?array {
     return $cache[$slot]=is_array($entry)?validatePhotoEntry($entry,dirname(__DIR__,2).'/public/assets/images'):null;
 }
 function validatePhotoEntry(?array $entry,string $root): ?array {
-    if(!is_array($entry)||empty($entry['alt'])||!is_string($entry['alt'])||trim($entry['alt'])===''||empty($entry['variants'])||!is_array($entry['variants']))return null;
+    if(!is_array($entry)||empty($entry['alt'])||!is_string($entry['alt'])||trim($entry['alt'])===''||strlen($entry['alt'])>300||!preg_match('//u',$entry['alt'])||empty($entry['variants'])||!is_array($entry['variants']))return null;
     $variants=[];
     foreach($entry['variants'] as $width=>$filename){
         if(!is_int($width)||$width<160||$width>2400||!is_string($filename)||!preg_match('~^[a-z0-9-]+(?:/[a-z0-9-]+)*/[a-z0-9-]+\.(?:webp|avif|jpe?g)$~D',$filename))return null;

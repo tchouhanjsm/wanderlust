@@ -15,7 +15,7 @@ foreach(['app','views','public','bin'] as $dir){
 $room=['approved'=>true,'name'=>'Private QA room','description'=>'Private fixture','beds'=>'Fixture','bathroom'=>'Fixture','check_in'=>'Fixture','check_out'=>'Fixture','policies'=>'Fixture','occupancy'=>2,'amenities'=>[]];
 $roomsFile=$release.'/app/Content/rooms.php';
 $roomsSource=file_get_contents($roomsFile);
-file_put_contents($roomsFile,preg_replace('/function roomEntries\(\): array \{return \[\];\}/','function roomEntries(): array {return '.var_export(['private-qa'=>$room],true).';}',$roomsSource,1));
+file_put_contents($roomsFile,str_replace('function roomEntries()','function originalRoomEntries()',$roomsSource)."\nfunction roomEntries(): array {return ".var_export(['private-qa'=>$room],true).";}\n");
 $img=$release.'/public/assets/images/test';
 if(!is_dir($img))mkdir($img,0700,true);
 $fixture=file_get_contents(__DIR__.'/website.php');
@@ -25,7 +25,7 @@ $slots=['home/hero','home/stay','stay/hero','brand/social','rooms/private-qa/her
 foreach(array_keys(catalogue()) as $slug)$slots[]='safaris/'.$slug.'/hero';
 $registry=[];foreach($slots as $slot)$registry[$slot]=['alt'=>'Private synthetic fixture','variants'=>[160=>'test/fixture.jpg']];
 $file=$release.'/app/Content/photography.php';
-file_put_contents($file,preg_replace('/function approvedPhotography\(\): array \{ return \[\]; \}/','function approvedPhotography(): array {return '.var_export($registry,true).';}',file_get_contents($file),1));
+file_put_contents($file,str_replace('function approvedPhotography()','function originalApprovedPhotography()',file_get_contents($file))."\nfunction approvedPhotography(): array {return ".var_export($registry,true).";}\n");
 $origin='https://wanderlust.example';$approvalFile=$tmp.'/approval.json';
 $record=['origin'=>$origin,'release_fingerprint'=>launchFingerprint($release),'approvals'=>[]];
 foreach(launchApprovalRequirements() as $id=>$label)$record['approvals'][$id]=['approved'=>true,'approved_by'=>'QA only','approved_at'=>gmdate('Y-m-d\TH:i:s+00:00',time()-60),'evidence'=>'Synthetic isolated fixture, not real approval'];
