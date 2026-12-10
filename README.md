@@ -6,7 +6,7 @@ A locally led desert experience and guest house website. Safari conversion first
 php tests/run.php
 php -S 127.0.0.1:4173 -t public public/router.php
 ```
-Open http://localhost:4173. No Composer, database, Node runtime or secrets needed. For Apache, set the document root to `public/` and enable mod_rewrite / AllowOverride FileInfo. For Nginx, route non-file requests to public/index.php. Use a supported PHP-FPM/Apache deployment, not the development server. Deploy the entire repository outside the public document root. Preview is noindex until launch approval.
+Open http://localhost:4173. No Composer or Node runtime needed. PHP requires PDO SQLite; cURL for WhatsApp. Booking requests use a private SQLite database. For Apache, set the document root to `public/` and enable mod_rewrite / AllowOverride FileInfo. For Nginx, route non-file requests to public/index.php. Use a supported PHP-FPM/Apache deployment, not the development server. Deploy the entire repository outside the public document root. Preview is noindex until launch approval.
 
 ## Browser QA (optional Node 22)
 ```sh
@@ -27,4 +27,6 @@ Run the PHP server first. CI checks lint, domain logic, HTTP and screenshots at 
 - [SEO](docs/SEO_STRATEGY.md)
 - [Decisions](docs/DECISIONS.md)
 
-Enquiries prepare a draft, not a booking. No invented accommodation details, prices, photos or ratings.
+Forms save booking requests for manual confirmation, not confirmed reservations. No invented accommodation details, prices, photos or ratings.
+
+See [Booking operations](docs/BOOKING_OPERATIONS.md) for mail, WhatsApp, secure storage and staff retrieval.
