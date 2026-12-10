@@ -1,4 +1,4 @@
-<?php nomadIntro('Accommodation · Jaisalmer','Stay in the Golden City.','A base in Jaisalmer before or after your camel safari. Ask about guest house accommodation for your travel dates.','city','stay/hero',[[urlEnquiry('stay'),'Enquire about a stay','button']]); ?>
+<?php nomadIntro('Accommodation · Jaisalmer','A stay in the Golden City.','A guest house in Jaisalmer, for the days before and after your desert adventure.','city','stay/hero',[[urlEnquiry('stay'),'Enquire about a stay','button']]); ?>
 <?php roomCatalogue();photoGallery(['stay/01','stay/02','stay/03'],'Around the guest house'); ?>
 <section class="wrap stay-intro">
  <div><?php kicker('Plan your time in Jaisalmer'); ?><h2>City days, desert nights.</h2><p>Explore Jaisalmer Fort, the sandstone havelis and the lake, then head into the desert. Coordinate your accommodation dates with your safari and onward journey.</p><?php linkTo('/packages/','Explore stay & safari','textlink'); ?></div>

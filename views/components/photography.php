@@ -7,7 +7,7 @@ function photoMarkup(string $slot,bool $priority=false,string $sizes='(max-width
     return true;
 }
 function editorialVisual(string $slot,string $kind,bool $priority=false): void {
-    ?><div class="nomad-poster editorial-visual"><?php if(!photoMarkup($slot,$priority)){nomadArtwork($kind);?><span>WANDERLUST / ILLUSTRATION</span><?php } ?></div><?php
+    ?><div class="nomad-poster editorial-visual"><?php if(!photoMarkup($slot,$priority)){nomadArtwork($kind);?><span>ILLUSTRATION</span><?php } ?></div><?php
 }
 function photoGallery(array $slots,string $heading): void {
     $slots=array_values(array_filter($slots,fn($s)=>photoAsset($s)!==null));if(!$slots)return;
