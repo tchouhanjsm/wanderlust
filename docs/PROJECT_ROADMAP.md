@@ -23,3 +23,6 @@ PR #8 merged; main c06167c tree verified identical to PR #8 head, run 51 passed 
 
 ## Suna content integration stage
 PR #10 merged, tree verified and run 59 passed. Next batch completes photo viewer and content handover inventory without a CMS. Continue only with approved content integration, verified visual corrections and host acceptance. No further feature expansion or design variants; missing photos and actual room details remain external dependencies.
+
+## Corrective stabilization (current)
+See STABILIZATION_DEFECTS.md and CURRENT_STATE.md. Preserve Suna and 24 base public routes, recover approved content and host acceptance without further feature expansion. PR #11 passed; corrective branch integrates its tree so gallery and handover work is not lost. Main remains unchanged until authorized merge.

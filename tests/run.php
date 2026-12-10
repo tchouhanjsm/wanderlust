@@ -47,3 +47,5 @@ require __DIR__.'/content-launch.php';
 check(preg_match('~^/assets/css/base\\.css\\?v=[a-f0-9]{12}$~',assetUrl('/assets/css/base.css'))===1,'Static asset versioning');
 
 require __DIR__.'/commercial.php';
+
+require __DIR__.'/stabilization.php';

@@ -22,7 +22,7 @@ function validatePhotoEntry(?array $entry,string $root): ?array {
         $path='/assets/images/'.$filename;$full=$root.'/'.$filename;
         $base=realpath($root);$real=realpath($full);
         if(!$base||!$real||!str_starts_with($real,$base.DIRECTORY_SEPARATOR))return null;
-        if(!is_file($full)||!is_readable($full)||filesize($full)>600*1024)return null;
+        if(is_link($full)||!is_file($full)||!is_readable($full)||filesize($full)>600*1024)return null;
         $size=@getimagesize($full);
         $mime=match(pathinfo($filename,PATHINFO_EXTENSION)){'jpg','jpeg'=>'image/jpeg','webp'=>'image/webp','avif'=>'image/avif',default=>''};
         if(!$size||$size[0]!==$width||$size[1]<1||($size['mime']??'')!==$mime)return null;

@@ -16,10 +16,10 @@ export async function testCommercial(browser,root){
  await page.getByRole('link',{name:'Add accommodation',exact:true}).click();
  assert.equal(await page.locator('[name=mode]').inputValue(),'combined');
  assert.equal(await page.locator('[name=experience]').inputValue(),'overnight-camel-safari');
- assert.equal(await page.locator('[name=start]').inputValue(),'2099-01-02');
+ assert.equal(await page.locator('[name=safari_date]').inputValue(),'2099-01-02');assert.equal(await page.locator('[name=start]').inputValue(),'');await page.locator('[name=start]').fill('2099-01-01');
  assert.equal(await page.locator('[name=guests]').inputValue(),'3');
- await page.locator('[name=end]').fill('2099-01-05');
- assert.match(await page.locator('[data-request-review]').innerText(),/2099-01-02 to 2099-01-05/);
+ await page.locator('[name=end]').fill('2099-01-05');await page.locator('[name=stay_position]').selectOption('both');
+ assert.match(await page.locator('[data-request-review]').innerText(),/2099-01-01 to 2099-01-05/);
  assert.match(await page.locator('[name=notes]').inputValue(),/Family/);
  await page.screenshot({path:'qa-artifacts/commercial-combined-390.png',fullPage:true});
  await page.goto(root+'/packages/');assert.equal(await page.locator('.finder [name=mode]').inputValue(),'combined');
