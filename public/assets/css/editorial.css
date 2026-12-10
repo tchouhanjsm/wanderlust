@@ -142,4 +142,5 @@ footer .brand span{color:var(--sand)}
 
 /* Finder stays compact; the combined departure field uses ordinary label styling. */
 .finder label[data-combined]{border:0;padding:0;display:flex;flex-direction:column;gap:.35rem}.finder label[data-combined][hidden]{display:none}
-@media(min-width:1051px){.finder form:has([name=mode] option[value=combined]:checked){flex-wrap:wrap}.finder form label[data-combined]{flex:1 1 10rem}}
+@media(min-width:1051px){.finder form:has([name=mode] option[value=combined]:checked){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}.finder form:has([name=mode] option[value=combined]:checked) [data-experience]{grid-column:span 2}.finder form:has([name=mode] option[value=combined]:checked) button{grid-column:span 2}}
+@media(max-width:650px){.finder form label[data-combined]{grid-column:1/-1}}

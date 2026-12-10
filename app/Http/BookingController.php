@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 function bookingContext(string $method): array {
- $v=bookingFields($method==='POST'?$_POST:$_GET);$errors=[];$receipt=null;
+ // Public GET links carry trip preferences only, never contact details or request tokens.
+ $query=array_intersect_key($_GET,array_flip(['mode','experience','start','end','guests','safari_date','stay_position','notes']));
+ $v=bookingFields($method==='POST'?$_POST:$query);$errors=[];$receipt=null;
  header('Cache-Control: no-store, private, max-age=0');
  if(!session_start(['cookie_httponly'=>true,'cookie_samesite'=>'Lax','cookie_secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off','use_strict_mode'=>true])){
   http_response_code(503);$v['csrf']='';$v['nonce']='';return ['v'=>$v,'errors'=>['Booking form temporarily unavailable. Contact us directly.'],'receipt'=>null];

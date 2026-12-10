@@ -135,3 +135,5 @@ Read owner corrective brief, current main and PR #11 directly. Main ebcff0a equa
 
 ## Final context follow-up
 PR #12 merged; verified main f00ae33 identical to head 2eea7ee; run 64 complete success including Chromium, Firefox, storage recovery, accessibility and code-only release. Remaining D08 confirmed by source: date finder omits preferred safari departure and mode switches can relabel or overwrite dates. Add separate optional combined departure in finder and maintain independent arrival/departure state during toggles. New regression and isolated room fixture coverage pending. No theme changes or production access.
+
+- D08 follow-up: preserve separate dates for safari, stay and tour, including edits to combined departure through intermediate mode switches. Finder now transfers its own distinct arrival/checkout and safari departure. Added Chromium/Firefox regressions for repeated toggles and finder handoff. GET enquiry accepts only planning context, not contact details or tokens. Existing notes prefill remains for approved room/tour/recommendation context.

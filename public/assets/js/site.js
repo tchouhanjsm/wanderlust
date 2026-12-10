@@ -1,13 +1,14 @@
 document.querySelectorAll('[data-journey]').forEach(form=>{
- const f=form.elements,mode=f.mode,end=f.end,start=f.start;let previous=mode.value;let stayStart=['stay','combined'].includes(previous)?start.value:'',departure=['safari','tour'].includes(previous)?start.value:'';
+ const f=form.elements,mode=f.mode,end=f.end,start=f.start;let previous=mode.value;
+ const dates={stay:['stay','combined'].includes(previous)?start.value:'',safari:previous==='safari'?start.value:(f.safari_date?.value||''),tour:previous==='tour'?start.value:''};
+ const dateKey=value=>['stay','combined'].includes(value)?'stay':value;
  function sync(){
   const stay=['stay','combined'].includes(mode.value),safari=['safari','combined'].includes(mode.value),combined=mode.value==='combined';
   if(previous!==mode.value){
-   const wasStay=['stay','combined'].includes(previous);
-   if(wasStay)stayStart=start.value;else departure=start.value;
-   if(f.safari_date&&previous==='safari'&&combined)f.safari_date.value=departure;
-   if(f.safari_date&&previous==='combined'&&mode.value==='safari')departure=f.safari_date.value;
-   if(wasStay!==stay)start.value=stay?stayStart:departure;
+   dates[dateKey(previous)]=start.value;
+   if(previous==='combined'&&f.safari_date)dates.safari=f.safari_date.value;
+   if(combined&&f.safari_date)f.safari_date.value=dates.safari;
+   start.value=dates[dateKey(mode.value)]||'';
   }
   previous=mode.value;
   for(const [selector,show] of [['[data-end]',stay],['[data-experience]',safari],['[data-combined]',combined]]){
