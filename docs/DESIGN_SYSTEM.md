@@ -8,3 +8,6 @@ Wide ivory masthead, asymmetric dark desert illustration, horizontal trip finder
 
 ## Shizuka direction
 Japanese-inspired negative space, warm paper #F5F3ED, ink #292C26, moss #353C35, muted terracotta #A65A43. Fine dividers, quieter type and Thar-inspired illustration. No Japanese props or invented destination photography.
+
+## Selected identity — Nomad Club (supersedes Shizuka)
+Owner selected the retro adventure lifestyle direction. Wanderlust remains the public brand; Nomad Club is the internal design name. Clay #A44A31, forest #3E4B3D, sand #E8D3A8, parchment #F3E9D7, ink #3D392C. Bold italic serif wordmark, expressive typography, original travel-poster graphics, consistent numbered safari catalogue, clear enquiry controls. Prior concepts are retained in Git history, not public theme switches. No illustrative artwork implies real property photography.
