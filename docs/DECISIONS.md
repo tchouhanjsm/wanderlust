@@ -8,3 +8,5 @@
 
 - D006: owner requested Japanese-inspired Shizuka visual direction; preserve Jaisalmer identity.
 - D007: no channel manager, durable SQLite for requests and independent email/Meta WhatsApp staff alerts. No inventory promise or automatic confirmation.
+
+- D008: owner selected Nomad Club. Use one design system for all public pages; retire other active previews and remove duplicated CSS/template logic. No changes to booking data or notification adapters in this design batch.
