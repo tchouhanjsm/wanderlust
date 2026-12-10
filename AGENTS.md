@@ -24,3 +24,6 @@ Verify actual main tree and CI artifacts after merge; do not infer deployment or
 
 ## Current colour direction
 Owner approved Jaisalmer sandstone as the public palette, replacing the earlier olive/green direction. Keep the Serenity-inspired editorial layout and use shared palette tokens in base.css; do not reintroduce separate green overrides or theme switching. Keep error/status semantics and readable contrast. Staff workspace is out of scope.
+
+## Current selected direction — Suna
+The owner chose Suna over the earlier brown sandstone palette. Keep the panoramic image above centered paper-backed copy, quiet four-tone identity, reduced dark surfaces, ink primary buttons and restrained gold. Do not add another theme variant; preserve all routes and existing commercial and operational functionality.

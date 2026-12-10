@@ -4,15 +4,15 @@
   <div class="retreat-hero-copy">
    <?php kicker('Jaisalmer · Rajasthan'); ?>
    <h1 id="home-heading">Desert days.<br><em>Starlit nights.</em></h1>
-   <p>Camel safaris in the Thar. Guest house stays in the Golden City. Discover Jaisalmer at your own pace.</p>
+   <p>Camel safaris in the Thar. Guest house stays in the Golden City.</p>
    <div class="actions"><?php linkTo('/safaris/','Explore safaris','button');linkTo('/stay/#rooms','Discover rooms','button outline'); ?></div>
   </div>
  </div>
 </section>
 <section class="wrap retreat-welcome">
  <?php kicker('Welcome to Wanderlust'); ?>
- <h2>Between the dunes<br>and the Golden City.</h2>
- <p>Spend an afternoon on camelback, share dinner in the dunes or sleep beneath the open sky. Return to Jaisalmer for a stay in the city, or plan the two together.</p>
+ <h2>Discover the quiet beauty of the Thar.</h2>
+ <p>An afternoon on camelback, dinner in the dunes, a night beneath the open sky. Explore Jaisalmer at your own pace.</p>
  <?php linkTo('/about/','Meet Wanderlust','textlink'); ?>
 </section>
 <section class="retreat-plan" aria-label="Plan your dates"><?php finder(); ?></section>
