@@ -1,11 +1,28 @@
 <?php
 declare(strict_types=1);
+/** Original, abstract landscape graphics for development. Not property photography. */
 function nomadArtwork(string $kind='desert'): void {
- $palette=match($kind){'night'=>['#39473e','#d6c9a5','#eee0b5','#758170','#566553','#263b32'],'city'=>['#b85e42','#efdbb7','#b85e42','#d7ae78','#a9794e','#6a5940'],default=>['#bc6244','#e8d3a8','#b85a3d','#d3a371','#946142','#3e4b3d']};
+ $palette=match($kind){
+  'night'=>['#384942','#d3c6a5','#c1b596','#869080','#626f60','#455347'],
+  'city'=>['#e3d7c1','#e9ddc7','#c8af87','#bba27e','#927d60','#716a55'],
+  default=>['#d7cab2','#e9dcc3','#d2b381','#c6a77d','#a28d70','#766d56']
+ };
  ?>
- <svg class="poster-art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="600" fill="<?= $palette[0] ?>"/><path d="M83 600V270a217 217 0 0 1 434 0V600Z" fill="<?= $palette[1] ?>"/><circle cx="300" cy="222" r="76" fill="<?= $palette[2] ?>"/>
- <?php if($kind==='city'): ?><g fill="<?= $palette[3] ?>"><path d="M83 600V365h55v-72h45v28h52v-90h54v40h53v-66h57v84h60v-35h58v246Z"/><path d="M83 600V425h434v175Z" fill="<?= $palette[4] ?>"/><g fill="<?= $palette[5] ?>"><?php for($i=0;$i<7;$i++): ?><path d="M<?= 113+$i*56 ?> 460v-24a12 12 0 0 1 24 0v24Z"/><?php endfor; ?></g></g>
- <?php else: ?><path d="M83 395Q190 280 311 390T517 354V600H83Z" fill="<?= $palette[3] ?>"/><path d="M83 458Q203 339 323 464T517 427V600H83Z" fill="<?= $palette[4] ?>"/><path d="M83 522Q196 410 324 527T517 484V600H83Z" fill="<?= $palette[5] ?>"/><?php for($i=0;$i<5;$i++): ?><path d="M83 <?= 528+$i*16 ?>Q196 <?= 410+$i*16 ?> 324 <?= 527+$i*16 ?>T517 <?= 484+$i*16 ?>" fill="none" stroke="#d2af79" opacity=".55"/><?php endfor; ?><?php endif; ?></svg>
+ <svg class="poster-art" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="1000" height="600" fill="<?= $palette[0] ?>"/>
+  <circle cx="685" cy="163" r="79" fill="<?= $palette[1] ?>"/>
+  <?php if($kind==='city'): ?>
+  <path d="M0 355H95V300H140V330H220V238H286V263H345V195H421V240H485V310H550V255H623V278H700V207H774V280H835V340H1000V600H0Z" fill="<?= $palette[3] ?>"/>
+  <path d="M0 430H1000V600H0Z" fill="<?= $palette[4] ?>"/>
+  <g fill="<?= $palette[5] ?>"><?php for($i=0;$i<10;$i++): ?><path d="M<?= 37+$i*99 ?> 466v-36a20 20 0 0 1 40 0v36Z"/><?php endfor; ?></g>
+  <?php else: ?>
+  <path d="M0 365Q185 265 352 339T706 318T1000 297V600H0Z" fill="<?= $palette[2] ?>"/>
+  <path d="M0 434Q238 299 478 403T1000 367V600H0Z" fill="<?= $palette[3] ?>"/>
+  <path d="M0 502Q245 384 482 472T1000 429V600H0Z" fill="<?= $palette[4] ?>"/>
+  <path d="M0 568Q270 461 538 545T1000 492V600H0Z" fill="<?= $palette[5] ?>"/>
+  <g fill="none" stroke="<?= $palette[1] ?>" opacity=".4" stroke-width="1.5"><?php for($i=0;$i<4;$i++): ?><path d="M0 <?= 545+$i*18 ?>Q270 <?= 438+$i*18 ?> 538 <?= 522+$i*18 ?>T1000 <?= 469+$i*18 ?>"/><?php endfor; ?></g>
+  <?php endif; ?>
+ </svg>
  <?php
 }
 function nomadPoster(string $kind,string $label): void { ?><div class="nomad-poster"><?php nomadArtwork($kind); ?><span><?= e($label) ?></span></div><?php }

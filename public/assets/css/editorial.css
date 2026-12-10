@@ -1,5 +1,5 @@
 /* Serenity-inspired Wanderlust editorial direction. One public design, not a theme switch. */
-:root{--ivory:#f6f3eb;--paper:#fffdf8;--ink:#30372d;--earth:#655747;--line:#d2cabb;--sand:#e8dfcd;--clay:#92553b;--forest:#48543f;--serif:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--type-h1:clamp(2.6rem,4.7vw,5rem);--type-h2:clamp(2rem,3.4vw,3.6rem);--type-h3:clamp(1.45rem,2.1vw,2.1rem)}
+:root{--ivory:#f6f3eb;--paper:#fffdf8;--ink:#30372d;--earth:#655747;--line:#d2cabb;--sand:#e8dfcd;--clay:#92553b;--forest:#48543f;--serif:'Iowan Old Style',Baskerville,'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--type-h1:clamp(2.6rem,4.7vw,5rem);--type-h2:clamp(2rem,3.4vw,3.6rem);--type-h3:clamp(1.45rem,2.1vw,2.1rem)}
 body{background:var(--ivory);line-height:1.7}
 .masthead{background:var(--paper);border-bottom:1px solid var(--line)}
 .masthead-inner{min-height:76px}
@@ -86,3 +86,11 @@ footer .brand{color:#fffdf8}
  .study-catalogue article .trip-photo{aspect-ratio:16/10}
  .home-trips .study-catalogue h3{font-size:1.65rem}
 }
+
+/* Match the quiet landscape artwork and maintain useful body text at mobile sizes. */
+.nomad-poster{background:#d7cab2}
+.nomad-poster>span,.room-art-label{background:#414b3b;color:#fffdf8;font-size:.72rem;letter-spacing:.04em}
+.room-enquiry-empty{border-block:1px solid var(--line);border-inline:0;background:transparent}
+.study-catalogue article .trip-inclusions{border-top:0;padding-top:0}
+.retreat-welcome h2,.retreat-spread h2,.retreat-band h2{text-wrap:balance}
+@media(max-width:650px){.retreat-hero-copy h1{font-size:clamp(2.85rem,10.8vw,4.4rem)}.retreat-hero-copy .actions .button{min-height:48px}.retreat-welcome p{max-width:55ch}}
