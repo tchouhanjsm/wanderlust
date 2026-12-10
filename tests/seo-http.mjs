@@ -14,10 +14,22 @@ const sitemap=await get('/sitemap.xml');
 assert.equal(sitemap.status,200);
 assert.match(sitemap.headers.get('content-type'),/application\/xml/);
 const xml=await sitemap.text();
-assert.equal((xml.match(/<loc>/g)||[]).length,20);
+assert.equal((xml.match(/<loc>/g)||[]).length,22);
 for(const path of ['/staff/','/enquiry/','/privacy/','/missing/']){
  assert.ok(!(xml.includes('https://wanderlust.example'+path)),path);
  const response=await get(path);
  assert.equal(response.headers.get('x-robots-tag'),'noindex,nofollow',path);
 }
 console.log('PASS: launch HTTP SEO controls');
+
+const graph=JSON.parse((await (await get('/')).text()).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+assert.ok(graph['@graph'].some(item=>item['@type']==='Organization'));
+const detail=await get('/safaris/overnight-camel-safari/');
+const crumbs=JSON.parse((await detail.text()).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+assert.equal(crumbs['@graph'][0].itemListElement.length,3);
+const alias=await fetch(root+'/safaris?source=legacy',{redirect:'manual'});
+assert.equal(alias.status,301);assert.equal(alias.headers.get('location'),'/safaris/?source=legacy');
+const legacy=await fetch(root+'/index.php',{redirect:'manual'});
+assert.equal(legacy.status,301);assert.equal(legacy.headers.get('location'),'/');
+assert.equal((await get('/unverified-old-page.html')).status,404);
+console.log('PASS: structured data and safe public redirects');
