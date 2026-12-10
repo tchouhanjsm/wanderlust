@@ -1,0 +1,1 @@
+<?php intro('Direct enquiries','Your journey starts here.','Choose your dates and travel preferences. We confirm availability personally.');enquiryForm($context['v'],$context['errors'],$context['receipt']); ?>

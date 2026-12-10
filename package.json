@@ -1,0 +1,1 @@
+{"name":"wanderlust-browser-qa","private":true,"type":"module","scripts":{"qa":"node tests/browser.mjs"}}

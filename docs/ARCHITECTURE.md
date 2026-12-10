@@ -1,0 +1,37 @@
+# Developer architecture
+One PHP app, no framework, one Nomad Club brand. Keep the public document root strictly public/. No secret or database file belongs there.
+
+```
+app/
+  bootstrap.php            explicit load order
+  Domain/                  catalogue, input validation and enquiry text
+  Content/                 tour and guide data
+  Http/                    route registry, dispatcher, booking controller
+  Services/                SQLite persistence and independent notification adapters
+  View/                    escaping, URL helpers, shared layout / rendering
+views/
+  components/              reusable poster, intro, finder, safari catalogue, form
+  pages/                   one template per page type, no database/provider work
+public/
+  index.php                HTTP entry point
+  router.php               local PHP dev router
+  assets/css/              base, marketing, booking, responsive
+  assets/js/               form progressive enhancement
+bin/                       private staff CLI
+storage/                   private runtime database, gitignored
+tests/                     PHP and Playwright regression
+docs/                      decisions, roadmap, content inventory and handover
+```
+
+## Add a page
+1. Add verified content in app/Content or a named page template under views/pages. Do not create a new route for a duplicate topic.
+2. Register title, description and fixed internal template in app/Http/routes.php. Safari detail routes derive from the single catalogue. Never derive a template filename from a request.
+3. Link it from the relevant page or footer; use linkTo/e to escape values.
+4. Use shared poster, finder and enquiry components. Add styles to the matching CSS layer; preserve mobile and keyboard accessibility.
+5. Run php tests/run.php and npm run qa with the local PHP server running. Update the development log and source/content inventory.
+
+## Booking changes
+The controller orchestrates validation, storage and notification. Services retain the original SQLite schema and environment settings; no data relocation or migration needed. Guest information remains outside public/. Do not send live notifications in CI.
+
+## Content and release
+Preview remains noindex. Room categories, photos, rates, actual cancellation terms, privacy retention and provider setup require operator approval. Guides are planning material, not guaranteed itineraries.

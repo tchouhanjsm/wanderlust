@@ -1,0 +1,53 @@
+# Development log
+Append-only project history. Every update records intent, implementation, files, actual verification, limitations and next action. Do not change old evidence to imply later tests were run.
+## 2026-12-10 — Foundation / Golden Silence (first PR)
+- Objective: establish a working, reviewable baseline from the empty repository, not a disconnected design mockup.
+- Implemented: static multi-page site, editorial design tokens, safari catalogue and four detail pages, stay and combined enquiries, date/guest validation, email handoff and cross-links; privacy-safe preview indexing controls; Node build/preview/test scripts and browser QA workflow.
+- Sources: operator website https://wanderlustcamelsafari.com/ (accessed 2026-12-10); room details remain unverified. User's master brief establishes the design and business direction.
+- Files: src/site.mjs, src/style.css, src/enquiry.mjs, src/qa.mjs, scripts/, tests/, .github/workflows/, docs/, README.md, AGENTS.md.
+- Verification: CI configured; no claim of successful browser tests, screenshots, Lighthouse or production acceptance until results are recorded.
+- Decisions: first phase uses dependency-free static rendering and native browser APIs, avoiding external package downloads and server complexity. Photography withheld pending rights/asset verification. No production canonical hostname assumed.
+- Next: inspect CI artifacts at six resolutions, fix visual defects, confirm property assets and room data, then extend catalogue, guide and policy pages.
+
+## 2026-12-10 — QA environment correction
+- Evidence: [Actions run 1](https://github.com/tchouhanjsm/wanderlust/actions/runs/48457229918): all four Node tests passed; build generated 11 pages. Playwright installation failed because ubuntu-latest resolved to unsupported Ubuntu 26.04. No screenshots generated. npm also flagged a high-severity issue in the old QA dependency.
+- Correction: pinned ubuntu-24.04 and updated Playwright to 1.56.1 in .github/workflows/qa.yml. Test and screenshot results for the corrected workflow must be verified independently.
+
+## 2026-12-10 — PHP migration and editorial design V2
+- Previous [CI run 2](https://github.com/tchouhanjsm/wanderlust/actions/runs/48457381319) concluded success for the Node foundation. This is historical evidence, not proof of PHP quality.
+- User requested PHP and the same PR. Replaced static generator with PHP 8.3+ front controller, reusable views, typed catalogue and server-side validation. Node is browser QA only. Removed obsolete Node runtime and build scripts.
+- Homepage: oversized typographic hero with original decorative dune line illustration, embedded trip finder, signature safari feature, editorial itinerary list, distinct stay/combined pathways. Added private and cultural tour enquiry routes, published contact phone/address, and context-specific booking links.
+- Source: https://wanderlustcamelsafari.com/ verified on 2026-12-10 (safari types, published operator email, phone, address). Accommodation information and imagery remain subject to verification; no actual property photos assumed.
+- Security: public-only document root, escaped dynamic text, scalar validation, allowlisted routes, POST to prepare a draft only; no mail sent or data persisted. Preview stays noindex.
+- PHP lint, unit/HTTP and responsive Playwright tests configured. Actual results and manual visual review must be recorded after execution.
+
+### PHP QA evidence and design refinement
+- [Run 3](https://github.com/tchouhanjsm/wanderlust/actions/runs/48459706934) passed PHP lint, domain tests, HTTP/browser QA, enquiry handoff, no-JS submission, invalid date handling, source isolation and responsive overflow checks. Produced 36 screenshots across six pages and six viewport widths.
+- Manually inspected the homepage above-the-fold at 1440, 768 and 390px: clear positioning and primary CTA, cohesive palette, mobile navigation remains visible. Tablet finder controls were too narrow despite passing overflow checks; updated to a three-column grid on tablet and refined mobile CTA spacing in public/assets/site.css (404e996). Re-run required on updated source. Approved authentic photography is still the principal visual gap; decorative art is explicitly illustrative.
+
+## 2026-12-10 — Shizuka visual direction + direct booking
+- Prior PHP run 5 passed: https://github.com/tchouhanjsm/wanderlust/actions/runs/48459953813.
+- Owner requested Japanese-inspired design, JPG preview, no channel manager and email/WhatsApp API.
+- Warm paper, ink/moss, muted red accent, quiet landscape illustration and editorial spacing; Jaisalmer identity retained. No invented photography.
+- Private SQLite persists requests first; session CSRF, nonce, throttle and honeypot. PHP mail and Meta template adapter record independent status, no confirmation/delivery claims. Staff CLI retrieval and provider configuration documented.
+- PHP/browser tests updated including JPG capture and mocked notifications. Live credentials, staff operations, backups, abuse controls and actual provider delivery remain launch gates. Latest CI pending.
+
+### Shizuka verification
+[Run 9](https://github.com/tchouhanjsm/wanderlust/actions/runs/48461148204) passed PHP lint, domain/persistence and mocked notification tests, browser QA, no-JS form, invalid dates, receipt reload and six viewport overflow checks. Generated 36 PNG and 6 JPG captures. Reviewed 1440/768/390 homepage crops; restrained palette and dual commercial CTA visible. Mobile artwork crop and approved real photography remain refinement priorities. No live mail or Meta API delivery verified.
+
+## 2026-12-10 — Owner review: distinct brand options
+- Owner felt Shizuka resembled Garh Jaisal Haveli and requested more premium alternatives. Garh's public homepage is heritage-stay-led; Wanderlust must lead with desert travel and adventure rather than another heritage-hotel identity.
+- Added three independent homepage studies: Thar Expedition (cinematic landscape/oversized serif), Desert Atlas (travel editorial/masthead and split spread), Nomad Club (retro travel poster/strong typography and warm clay). Each changes section rhythm, graphic identity and product composition, not just palette.
+- Explicit allowlisted previews at /?theme=expedition, /?theme=atlas and /?theme=nomad; /?theme=shizuka retains prior baseline. Default and inner routes remain Shizuka pending owner selection. No public default theme switcher. Shared catalogue, booking form and integrations preserved.
+- No new photography, prices, reviews or room details invented; all artwork is illustrative. Browser tests capture viewport and full-page JPGs at desktop, tablet and mobile and test each finder. Latest CI evidence pending.
+
+## 2026-12-10 — Nomad Club selected
+- Design-study CI run 16 passed: https://github.com/tchouhanjsm/wanderlust/actions/runs/48464169323.
+- User chose Nomad Club. Promoted it to the default across homepage, safari catalogue and all five detail pages, stay, combined journeys, tours, contact, enquiry and error page. Refined poster art, itinerary and request panels, catalogue hierarchy, booking finder position, and shared responsive styling. Previous themes retained only in Git history; no theme query switches remain.
+- Existing SQLite booking, receipt, email and Meta notification implementations unchanged. No invented photo, room, rate or review claims. Added route and booking-handoff regression checks plus real JPG capture. Latest CI pending. Remaining: approved photos/content, staff operations, provider configuration, accessibility/performance and release review.
+
+## 2026-12-10 — Modular architecture and bulk page development
+- Nomad-wide CI run 23 passed: https://github.com/tchouhanjsm/wanderlust/actions/runs/48464831124.
+- Atomic refactor in 0d9a3f8: public/index.php is a bootstrap entry point; explicit route registry, controller, Domain, Content, Services, View and named templates. Shared components and four CSS layers. Existing SQLite path/schema and notification code preserved; old flat source paths retired.
+- 22 public routes, 16 page templates including 404. Expanded existing safari, stay, package, tour and contact pages; added three tour details, About, Getting here, field guide + two guides, booking information and preview privacy notice. Operator source rechecked 2026-12-10; actual room inventory and cancellation terms not available.
+- Added template/route and footer checks, crawl of all linked public routes, private path isolation, existing booking and notification regression, responsive screenshots. CI run 24 initiated; result pending. Architecture/handover in docs/ARCHITECTURE.md and README. Staff dashboard and production verification remain separate next work.

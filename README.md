@@ -1,5 +1,39 @@
 # Wanderlust Jaisalmer
+A locally led desert experience and guest house website. Safari conversion first, accommodation second, combined trips third.
 
-Independent guest house and desert experiences in Jaisalmer, Rajasthan.
+## Run (PHP 8.3+)
+```sh
+php tests/run.php
+php -S 127.0.0.1:4173 -t public public/router.php
+```
+Open http://localhost:4173. No Composer or Node runtime needed. PHP requires PDO SQLite; cURL for WhatsApp. Booking requests use a private SQLite database. For Apache, set the document root to `public/` and enable mod_rewrite / AllowOverride FileInfo. For Nginx, route non-file requests to public/index.php. Use a supported PHP-FPM/Apache deployment, not the development server. Deploy the entire repository outside the public document root. Preview is noindex until launch approval.
 
-Development is reviewed through feature branches and pull requests. The initial product foundation will introduce the project charter, design system, development log, and runnable website.
+## Browser QA (optional Node 22)
+```sh
+npm install --no-save --package-lock=false playwright@1.56.1
+npx playwright install chromium
+npm run qa
+```
+Run the PHP server first. CI checks lint, domain logic, HTTP and screenshots at six widths.
+
+## Developer handover
+- Start with [Architecture and page workflow](docs/ARCHITECTURE.md).
+- One route registry: `app/Http/routes.php`; templates: `views/pages/`; shared components: `views/components/`.
+- Catalogue and validation: `app/Domain/`; tours and guides: `app/Content/`; persistence and provider adapters: `app/Services/`.
+- CSS layers: `public/assets/css/`; browser script: `public/assets/js/`. Only `public/` is exposed to the web.
+- Run `find app public views tests bin -name '*.php' -print0 | xargs -0 -n1 php -l` for syntax checks.
+
+## Project record
+- [Development log](docs/DEVELOPMENT_LOG.md)
+- [Product charter](docs/PRODUCT_REQUIREMENTS.md)
+- [Roadmap](docs/PROJECT_ROADMAP.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Content and assets](docs/CONTENT_INVENTORY.md)
+- [Booking architecture](docs/BOOKING_ARCHITECTURE.md)
+- [QA](docs/QA_CHECKLIST.md)
+- [SEO](docs/SEO_STRATEGY.md)
+- [Decisions](docs/DECISIONS.md)
+
+Forms save booking requests for manual confirmation, not confirmed reservations. No invented accommodation details, prices, photos or ratings.
+
+See [Booking operations](docs/BOOKING_OPERATIONS.md) for mail, WhatsApp, secure storage and staff retrieval.
