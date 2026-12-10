@@ -43,3 +43,6 @@ Visit `/staff/` after setting the staff username and password hash, with HTTPS o
 
 ## Verified backups
 Run `php bin/backup.php` from the project root to create a private, integrity-checked SQLite snapshot. Verify with `php bin/backup.php verify /path/to/snapshot.sqlite`. See STAFF_OPERATIONS.md for offline restore, permissions and host scheduling. Existing data directories must be owner-only (0700).
+
+## Website launch readiness
+See docs/PHOTO_ASSETS.md for approved responsive photography and docs/SEO_STRATEGY.md for explicit indexing controls. Default is non-indexed preview; /robots.txt and /sitemap.xml are served dynamically. Do not set WANDERLUST_ENABLE_INDEXING=1 before owner launch approval and a verified HTTPS canonical origin.
