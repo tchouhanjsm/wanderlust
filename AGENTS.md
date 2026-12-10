@@ -12,3 +12,9 @@ Read docs/ARCHITECTURE.md first. Register routes in app/Http/routes.php; one nam
 
 ## Current owner priority — website first (2026-12-10)
 Public-facing Nomad Club website is the only active development focus until launch: page completeness, authentic photography, responsive UI, navigation, concise content, SEO/AEO/GEO, accessibility and performance. Preserve direct enquiry; defer all staff reservation/inventory/calendar/dashboard expansions. PR #2 has since been merged into main; preserve its existing safeguards and tests but do not extend staff operations or make staff workspace configuration a prerequisite for website launch. Read the updated roadmap before selecting the next task.
+
+## Commercial refinement direction (owner brief, 2026-12-10)
+Photography and room facts are not development blockers: complete responsive presentation and decision workflows using explicitly labelled artwork and private test fixtures. Never publish fixture categories or invented business facts. Preserve Nomad Club, existing enquiry/SQLite/staff/security infrastructure, preview indexing protections and all tests. Treat mobile as a separate commercial experience, connect safari, accommodation and combined journeys, and use focused PRs with rendered before/after evidence. Do not merge or deploy without approval.
+
+## Current visual direction (owner-approved Serenity reference)
+Evolve Nomad Club into a quiet, premium boutique-travel editorial identity inspired by Hostinger Serenity Retreat, not a second theme or a builder migration. Preserve all commercial workflows and PHP structure. The editorial stylesheet is the shared final presentation layer; retain accessible responsive layouts, original labelled illustrations until approved photos arrive, and no external font dependency. Do not copy proprietary template code, assets or Bali content.

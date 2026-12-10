@@ -1,1 +1,1 @@
-<?php intro('Direct enquiries','Your journey starts here.','Choose your dates and travel preferences. We confirm availability personally.');enquiryForm($context['v'],$context['errors'],$context['receipt']); ?>
+<?php intro('Direct enquiries','Plan your trip to Jaisalmer.','Share your dates and preferences. Our team will confirm availability, rates and arrangements directly.');enquiryForm($context['v'],$context['errors'],$context['receipt']); ?>
