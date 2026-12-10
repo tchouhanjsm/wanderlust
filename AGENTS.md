@@ -4,3 +4,5 @@ Read the product charter, roadmap, decisions and development log before editing.
 Runtime decision: use PHP 8.3+ with public/ as document root. Node is test tooling only. Keep shared content in app/catalogue.php, rendering in app/views.php, and validation in app/enquiry.php.
 
 Shizuka: Japanese-inspired restraint, authentic Rajasthan content. Direct booking requests are private SQLite records, not confirmed reservations. Provider credentials never in Git, guest data never public, live notifications only with verified configuration and consent.
+
+Latest owner decision overrides earlier theme directions: Nomad Club is the sole active design system. Preserve bold retro travel typography, clay/forest palette and adventure-first hierarchy; do not revive alternate theme switches or Garh Jaisal styling. Maintain shared PHP booking workflow.
