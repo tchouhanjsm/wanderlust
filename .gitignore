@@ -2,3 +2,5 @@ dist/
 node_modules/
 qa-artifacts/
 .env*
+
+php-server.log

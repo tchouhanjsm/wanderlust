@@ -13,3 +13,6 @@ Track qualified enquiry starts and handoffs by journey type once privacy-safe an
 Phase 1 creates a runnable preview with sourced safari products, stay/combined enquiry routes, editorial design, QA and project records. Later: verified photography and rooms, tour catalogue, journal, guide profiles, policies, search authority, availability adapters and payment integration if justified.
 ## Non-negotiables
 No invented reviews, rates, photographs, amenities, room categories, availability or credentials. No thin indexable placeholder pages. No unnecessary complexity. Repository is the single source of truth.
+
+## Implementation update
+PHP 8.3+ server-rendered website selected by owner. Preserve commercial and quality objectives; do not add WordPress or a database unless separately required.

@@ -1,25 +1,30 @@
 # Wanderlust Jaisalmer
+A locally led desert experience and guest house website. Safari conversion first, accommodation second, combined trips third.
 
-Independent guest house and desert experiences. Product objective: direct safari enquiries first, accommodation second, combined journeys third.
-
-## Run locally
-Node.js 22 or newer. No installation required for this initial static foundation.
+## Run (PHP 8.3+)
 ```sh
-npm test
-npm run build
-npm start
+php tests/run.php
+php -S 127.0.0.1:4173 -t public public/router.php
 ```
-Open http://localhost:4173. The build generates `dist/`. Deploy that directory on a static host only after business acceptance.
+Open http://localhost:4173. No Composer, database, Node runtime or secrets needed. For Apache, set the document root to `public/` and enable mod_rewrite / AllowOverride FileInfo. For Nginx, route non-file requests to public/index.php. Use a supported PHP-FPM/Apache deployment, not the development server. Deploy the entire repository outside the public document root. Preview is noindex until launch approval.
+
+## Browser QA (optional Node 22)
+```sh
+npm install --no-save --package-lock=false playwright@1.56.1
+npx playwright install chromium
+npm run qa
+```
+Run the PHP server first. CI checks lint, domain logic, HTTP and screenshots at six widths.
 
 ## Project record
+- [Development log](docs/DEVELOPMENT_LOG.md)
 - [Product charter](docs/PRODUCT_REQUIREMENTS.md)
-- [Development log](docs/DEVELOPMENT_LOG.md) — append every change, evidence and pending work.
 - [Roadmap](docs/PROJECT_ROADMAP.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Content and assets](docs/CONTENT_INVENTORY.md)
 - [Booking architecture](docs/BOOKING_ARCHITECTURE.md)
-- [QA checklist](docs/QA_CHECKLIST.md)
-- [SEO strategy](docs/SEO_STRATEGY.md)
+- [QA](docs/QA_CHECKLIST.md)
+- [SEO](docs/SEO_STRATEGY.md)
 - [Decisions](docs/DECISIONS.md)
 
-This preview does not process payments, check live availability or send enquiries automatically. The published operator email opens in the guest's mail app. No invented rooms, images, prices or reviews. Production indexing is intentionally disabled pending content and deployment approval.
+Enquiries prepare a draft, not a booking. No invented accommodation details, prices, photos or ratings.

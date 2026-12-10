@@ -3,3 +3,5 @@
 - D002: no remote or generated photos without rights; abstract motif in preview, no fake property visuals.
 - D003: use operator-published email handoff; no automated delivery or confirmation claim.
 - D004: keep entire preview noindex until launch review and canonical domain decision.
+
+- D005: user requested PHP on PR #1. Supersedes D001 for runtime; PHP 8.3+, no Composer/database/framework at this stage. Node only for browser QA. Public document root isolates application files. Apache rewrite and local PHP router supplied.

@@ -12,3 +12,11 @@ Append-only project history. Every update records intent, implementation, files,
 ## 2026-12-10 — QA environment correction
 - Evidence: [Actions run 1](https://github.com/tchouhanjsm/wanderlust/actions/runs/48457229918): all four Node tests passed; build generated 11 pages. Playwright installation failed because ubuntu-latest resolved to unsupported Ubuntu 26.04. No screenshots generated. npm also flagged a high-severity issue in the old QA dependency.
 - Correction: pinned ubuntu-24.04 and updated Playwright to 1.56.1 in .github/workflows/qa.yml. Test and screenshot results for the corrected workflow must be verified independently.
+
+## 2026-12-10 — PHP migration and editorial design V2
+- Previous [CI run 2](https://github.com/tchouhanjsm/wanderlust/actions/runs/48457381319) concluded success for the Node foundation. This is historical evidence, not proof of PHP quality.
+- User requested PHP and the same PR. Replaced static generator with PHP 8.3+ front controller, reusable views, typed catalogue and server-side validation. Node is browser QA only. Removed obsolete Node runtime and build scripts.
+- Homepage: oversized typographic hero with original decorative dune line illustration, embedded trip finder, signature safari feature, editorial itinerary list, distinct stay/combined pathways. Added private and cultural tour enquiry routes, published contact phone/address, and context-specific booking links.
+- Source: https://wanderlustcamelsafari.com/ verified on 2026-12-10 (safari types, published operator email, phone, address). Accommodation information and imagery remain subject to verification; no actual property photos assumed.
+- Security: public-only document root, escaped dynamic text, scalar validation, allowlisted routes, POST to prepare a draft only; no mail sent or data persisted. Preview stays noindex.
+- PHP lint, unit/HTTP and responsive Playwright tests configured. Actual results and manual visual review must be recorded after execution.
