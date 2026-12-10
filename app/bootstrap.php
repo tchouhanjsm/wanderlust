@@ -4,6 +4,8 @@ declare(strict_types=1);
 require_once __DIR__.'/Domain/catalogue.php';
 require_once __DIR__.'/Domain/enquiry.php';
 require_once __DIR__.'/Services/booking.php';
+require_once __DIR__.'/Services/request-guard.php';
+require_once __DIR__.'/Services/backup.php';
 require_once __DIR__.'/Services/notifications.php';
 require_once __DIR__.'/Content/journeys.php';
 require_once __DIR__.'/Http/routes.php';
