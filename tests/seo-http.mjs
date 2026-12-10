@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {publicRoutes} from './route-contract.mjs';
 const root='http://127.0.0.1:4174';
 const get=path=>fetch(root+path);
 const page=await get('/safaris/');
@@ -14,7 +15,7 @@ const sitemap=await get('/sitemap.xml');
 assert.equal(sitemap.status,200);
 assert.match(sitemap.headers.get('content-type'),/application\/xml/);
 const xml=await sitemap.text();
-assert.equal((xml.match(/<loc>/g)||[]).length,22);
+assert.equal((xml.match(/<loc>/g)||[]).length,publicRoutes.length-2);
 for(const path of ['/staff/','/enquiry/','/privacy/','/missing/']){
  assert.ok(!(xml.includes('https://wanderlust.example'+path)),path);
  const response=await get(path);
