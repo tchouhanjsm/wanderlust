@@ -5,3 +5,6 @@ Current preview uses explicitly illustrative, abstract topographic linework inst
 
 ## V2 composition
 Wide ivory masthead, asymmetric dark desert illustration, horizontal trip finder, oversized editorial section titles, featured overnight safari contrasted with a concise numbered catalogue. Mobile follows content priority and does not hide commercial navigation. Illustration is a brand graphic, not a photograph. No external font or image dependency in this preview.
+
+## Shizuka direction
+Japanese-inspired negative space, warm paper #F5F3ED, ink #292C26, moss #353C35, muted terracotta #A65A43. Fine dividers, quieter type and Thar-inspired illustration. No Japanese props or invented destination photography.
