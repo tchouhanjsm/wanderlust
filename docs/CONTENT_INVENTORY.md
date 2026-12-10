@@ -8,3 +8,6 @@ Operator source rechecked: https://wanderlustcamelsafari.com/ (published private
 
 ## Website-first safari detail batch
 Operator source rechecked: https://wanderlustcamelsafari.com/ (2026-12-10). `app/Content/safari-facts.php` records published seasonal departure times, returns, riding, meals and outdoor cot arrangements, paraphrased with confirmation caveats. Private arrangements remain individually confirmed. `docs/PHOTO_ASSETS.md` defines image organization; real approved images have not yet been added. Reconfirm timings and accommodation specifics with operator before release.
+
+## Content and launch audit — 2026-12-10
+Rechecked https://wanderlustcamelsafari.com/: published itinerary stages and outdoor sleeping arrangements support the new experience-specific timelines; private details are agreed directly. Source does not identify reliable room types or facilities. The stay page therefore explains planning and enquiries without fabricated room details. Two new original guides: flexible two/three-day Jaisalmer plan (destination names checked against https://www.tourism.rajasthan.gov.in/jaisalmer.html; no fixed hours/price/transport promise), and thoughtful desert travel (editorial advice, not an operator certification). Authentic owner-approved photos remain missing. No third-party hotel claims or photos copied.
