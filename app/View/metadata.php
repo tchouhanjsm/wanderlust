@@ -4,7 +4,7 @@ declare(strict_types=1);
 function canonicalOrigin(): ?string {
     $origin=getenv('WANDERLUST_CANONICAL_ORIGIN')?:'';
     if(!preg_match('~^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}$~iD',$origin))return null;
-    if(str_contains($origin,'..'))return null;
+    $host=substr($origin,8);if(!filter_var($host,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME))return null;
     return strtolower($origin);
 }
 function publicIndexablePath(string $path): bool {
