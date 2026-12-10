@@ -5,3 +5,15 @@
 @media(max-width:900px){.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.info-grid{grid-template-columns:1fr}.guide-strip{display:grid}.choice-grid{gap:.5rem}}
 
 @media(max-width:650px){.nomad-hero{padding-block:1.7rem;gap:1.35rem}.nomad-copy h1{font-size:clamp(3.15rem,11vw,5rem)}.nomad-copy p:not(.kicker){margin-top:1rem;font-size:1rem}.nomad-copy .study-actions{margin-top:1rem}.nomad-inner-hero h1,.intro h1{font-size:clamp(2.4rem,8.5vw,4.2rem)}.nomad-trips,.comparison,.study-stay,.detail{padding-block:2rem}.nomad-inner-hero{padding-block:1.6rem}}
+
+@media(max-width:650px){
+ .masthead-inner{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.45rem;align-items:center}
+ .masthead-inner .brand{font-size:clamp(1.55rem,5.5vw,1.95rem);min-width:0}
+ .masthead-inner .brand small{font-size:.43rem;letter-spacing:.05em}
+ .masthead-inner .nav-cta{grid-column:3;grid-row:1;padding:.55rem;white-space:nowrap}
+ .masthead-inner .nav-toggle{grid-column:2;grid-row:1}
+ .masthead nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:.5rem;gap:0 .6rem}
+ .masthead nav a{min-height:44px;border-bottom:1px solid var(--line);padding:.25rem .15rem}
+ .masthead nav a:last-child{border-bottom:0}
+}
+@media(max-width:350px){.masthead-inner .brand small{display:none}.masthead-inner .nav-cta{font-size:.7rem}}

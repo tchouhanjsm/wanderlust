@@ -43,3 +43,5 @@ check(array_keys(safariFacts())===array_keys(catalogue()),'Every safari has prac
 require __DIR__.'/website.php';
 
 require __DIR__.'/content-launch.php';
+
+check(preg_match('~^/assets/css/base\\.css\\?v=[a-f0-9]{12}$~',assetUrl('/assets/css/base.css'))===1,'Static asset versioning');

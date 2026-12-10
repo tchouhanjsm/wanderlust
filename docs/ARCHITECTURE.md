@@ -48,3 +48,9 @@ Preview remains noindex. Room categories, photos, rates, actual cancellation ter
 
 ## Guest content and launch audit
 `app/Content/experience.php` owns each safari's fit, timeline, practical answer and related experience, plus stay planning. `views/components/experience.php` renders these using shared styles. `app/Content/journeys.php` is the registry for four guides and three tour pages. `app/Http/redirects.php` owns explicit public aliases; do not use a wildcard redirect. Structured data remains in the launch-gated metadata module. Tests: content-launch.php, seo-http.mjs and browser.mjs. Public booking services are unchanged.
+
+## Public quality and launch readiness
+Shared layout uses assetUrl() content hashes on CSS/JS; no build step or production Node dependency. Mobile menu is a progressive enhancement; HTML navigation remains available without JS. Photo validation is request-local and weight-limited. bin/website-preflight.php is a read-only diagnostic, not a deployment tool. Axe and Playwright remain test-only.
+
+### Future multilingual routing
+Keep English routes canonical. When approved translations exist, add explicit locale-prefixed route registrations (e.g. /fr/guide/...), a translated route/title/description registry, localized templates or content fields, correct HTML lang and reciprocal hreflang only for real equivalent pages. Do not serve English under translated URLs, infer language from IP, create empty language links or auto-redirect crawlers. Localized enquiry labels must preserve existing backend field values and security. No untranslated routes or language selector added before real content is approved.

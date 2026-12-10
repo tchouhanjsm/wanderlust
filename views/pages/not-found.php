@@ -1,1 +1,2 @@
-<?php intro('404','A little off the trail.','Return to the homepage to find your next journey.'); ?><div class="wrap section"><?php linkTo('/','Back to homepage','button'); ?></div>
+<?php intro('404','A little off the trail.','This page may have moved. Find the journey you were looking for, or contact us directly.'); ?>
+<section class="wrap section"><div class="recovery-links"><?php foreach(['/safaris/'=>'Explore desert safaris','/stay/'=>'Find a place to stay','/tours/'=>'Discover Jaisalmer','/contact/'=>'Contact Wanderlust'] as $href=>$label): ?><?php linkTo($href,$label,'button outline'); ?><?php endforeach; ?></div><p class="recovery-home"><?php linkTo('/','Back to homepage','textlink'); ?></p></section>
